@@ -1,0 +1,11 @@
+# The image only copies docker_setup/ and docker-entrypoint.sh. Keep secrets,
+# session state and large folders out of the build context too.
+.git
+node_modules
+*.log
+.DS_Store
+.env.claude
+.env*.local
+.claude-container-config/
+reference-projects
+TEMPFILES/

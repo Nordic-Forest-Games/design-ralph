@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# misc
+.DS_Store
+*.log
+__pycache__/
+
+# secrets
+.env.claude
+.env*.local
+
+# claude container persistent config (credentials, history, sessions)
+/.claude-container-config
+
+# claude code session-local state (lock files, per-machine settings)
+/.claude/scheduled_tasks.lock
+/.claude/settings.local.json
+# subagent git worktrees (Agent isolation: "worktree")
+/.claude/worktrees/
+
+# scratch space (untracked working files)
+/TEMPFILES
+
+# shared reference projects (symlink to ../reference-projects, outside git)
+/reference-projects
