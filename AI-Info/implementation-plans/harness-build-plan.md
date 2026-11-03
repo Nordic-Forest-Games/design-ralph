@@ -1,8 +1,10 @@
 # Harness build plan
 
-Oct 29, 2026 · @Cia
+Oct 29, 2026 · revised Nov 3, 2026 · @Cia
 
-The plan ends at v1.0: a harness you install on a fresh server and use to take a new Next.js + MySQL app from design to deploy. Seven phases (0–6) get there, three more (7–9) come after.
+The plan ends at v1.0: a harness you install on a fresh server and use to take a new Next.js + MySQL app from design to deploy. Six phases (0–5) get there, three more (6–8) come after.
+
+The target is `AI-Info/founder-vision.md`. Where the two disagree, the vision wins and this plan changes. Process weight is INVICTUS's: grill-me, write-a-prd, prd-to-issues, the loop. A piece of RealEstate AI's pipeline comes in only when it is cheap.
 
 ## Decisions already made
 
@@ -12,78 +14,84 @@ These hold unless a phase produces evidence against them.
 | --- | --- |
 | Purpose | Build new web apps from design to deploy. Not used on Klara or INVICTUS |
 | Users | You first. Locked-down enterprise mode for non-developers comes after v1.0 |
-| App stack | Next.js + MySQL, from one template with auth and server-side authorization |
-| Harness stack | TypeScript throughout: Node orchestrator, Next.js UI, MySQL for queue and events |
-| Repos | Framework repo `harness/` (pnpm workspace). Each app is its own sibling repo with a `harness.config.ts` |
-| Distribution | npm packages + worker OCI image with the same version tag; `next` and `latest` channels |
-| Queue | MySQL rows, claims with `SKIP LOCKED` + leases, dependencies as rows instead of parsed markdown |
-| Integration | Git master per app: rebase, gate, push. Only the gate pushes, enforced by a pre-receive token |
-| Engines | Adapter interface. Claude Agent SDK and Pi first; your own inner loop is optional |
+| Product shape | One service, many projects you switch between. Each project is one app repo. Each feature gets one chat that runs grill-me, design, design tests, the PRD and the slices |
+| App stack | Next.js + MySQL, from one template with auth, server-side authorization and the design kit |
+| Harness stack | TypeScript throughout: Node orchestrator, a Next.js UI built from the same template, MySQL for slices, queue and events |
+| Repos | This repo (DesignRalph) is the framework repo, a pnpm workspace. Each app is its own repo with a `harness.config.ts` |
+| Form factor | A Docker compose service used in the browser, on your machine or a server. No Mac app: a server keeps the loop running overnight, and the same compose file runs on Docker Desktop |
+| Distribution | npm packages + one OCI image (previews and workers) with the same version tag; `next` and `latest` channels |
+| Design lane | Frontend first, then the backend by the Ralph loop. The chat edits the real app at the latest main. New UI is real components. Data and actions the backend lacks come from stub functions that read `.json` files. When the chat ends, the frontend is done and lands on main with its stubs. Everything on main is visible |
+| Design tests | Playwright tests written in the feature chat, with their own test data. Workers never edit them. A slice is done when its design tests and its other acceptance criteria pass |
+| Slices | MySQL rows, not GitHub issues. Claims with `SKIP LOCKED` + leases, dependencies as rows |
+| Integration | Trunk: main only. Rebase, gate, push. Only the gate pushes, enforced by a pre-receive token. Each slice lands as one commit, and the worker resolves its own rebase conflicts in the same iteration |
+| Engines | Adapter interface. Claude Code CLI headless (`claude -p`) and Pi with OpenAI (the INVICTUS Pi lane). Engine per role in `harness.config.ts`: chat on Claude, loop on Pi by default. The Agent SDK only on the API-key lane; your own inner loop is optional |
+| Credentials | Broker per worker. Your own apps: the Claude subscription through the official `claude` CLI only, or Pi on a ChatGPT login. Anyone else: API key (Anthropic, Bedrock, OpenRouter). Never both set |
+| Decision profiles | TBD |
 | Kill policy | In the iteration runner: soft kill at a seam (time, context, compaction) + hard container kill |
 | Sandboxes | Interface. Docker now, gVisor next, Kata/Firecracker only for multi-tenant |
-| Credentials | Broker per worker: subscription token for your apps, API key (Anthropic, Bedrock, OpenRouter) for anyone else. Never both set |
-| Loops | Fast design loop (seconds) and slow build loop (hours), joined by "lock design" and a router |
-| Telemetry | Every event tagged with project, harness\_version, engine, model and mode, in one central store |
-| Self-building | The harness repo has its own queue, worked by the last stable harness release |
+| Telemetry | Every event tagged with project, feature, harness\_version, engine, model and mode, in one central store |
+| Self-building | The harness repo is a project inside a running release of the harness. The code being changed never runs the loop that changes it |
 
 ## Architecture
 
-Three places run code: the browser, the harness app and the agent containers. MySQL and git only hold state, and every model call leaves the host.
+Three places run code: the browser, the harness app and the containers. MySQL and git only hold state, and every model call leaves the host.
 
-&#91;embedded content: where code runs · one host, two outside services\]
+&#91;embedded content: where code runs · one host, three outside services\]
 
 ```mermaid
 flowchart LR
-  B["Browser<br/>chat + preview"]
+  B["Browser<br/>projects, chat, preview, tweaks"]
   subgraph host["Your Docker host"]
-    H["Harness app<br/>UI, orchestrator, grill-me"]
-    DB[("MySQL<br/>queue, events")]
-    PV["Preview containers<br/>design agent + next dev"]
+    H["Harness app<br/>UI, orchestrator, preview proxy"]
+    DB[("MySQL<br/>harness DB, one DB per container")]
+    PV["Preview containers<br/>one per open chat: next dev + chat agent"]
     W["Worker containers<br/>one per slice, full app"]
-    G[("Git repos<br/>bare repo per app; only the gate pushes master")]
+    G[("Git repos<br/>bare repo per app; only the gate pushes main")]
   end
-  M["Model API<br/>every agent"]
+  M["Model APIs<br/>Claude via the CLI, OpenAI via Pi"]
+  GH["GitHub<br/>push mirror"]
   AH["App hosting<br/>the released app"]
-  B --> H
+  B <--> H
   H --> DB
-  H -->|starts and stops| PV
+  H -->|"starts, stops, streams the chat"| PV
   H -->|starts and stops| W
-  H -->|"design branch, plan.md"| G
-  G -->|pull| PV
+  PV -->|"design branch; approve goes through the gate"| G
   W <-->|"pull, push via the gate"| G
-  PV -->|live preview| B
-  H -->|"grill-me, authoring"| M
+  PV --> M
   W --> M
+  G --> GH
   G --> AH
 ```
 
-The harness app starts and stops both kinds of container and pushes the design branch and plan. Containers pull from git, workers push to master only through the gate, and releases go from git to app hosting.
+The harness app is the only thing that talks to Docker, and it proxies each preview to the browser. The chat agent runs inside its preview container, next to the `next dev` it edits, so a change shows in the preview within seconds.
 
-&#91;embedded content: two loops · design in seconds, build in hours\]
+&#91;embedded content: feature chat and build loop · one chat per feature, slices in the background\]
 
 ```mermaid
 flowchart TD
-  subgraph fast["Fast loop: seconds, while you watch"]
-    C["Chat panel<br/>click to comment, type"] --> D["Design agent<br/>one session, design/ only"] --> P["Live preview<br/>next dev, reloads in seconds"]
+  subgraph chat["Feature chat: one per feature, while you watch"]
+    GR["Grill-me<br/>questions, recommended answers"] <--> DS["Design<br/>real app, stubs, variants, tweaks"]
+    DS --> DT["Design tests<br/>Playwright, own test data"]
+    DT --> PR["PRD and slices<br/>each slice replaces stubs"]
   end
-  A["Authoring agent<br/>PRD, questions, slices"]
-  Q["Slice queue<br/>MySQL rows with leases"]
-  subgraph slow["Slow loop: hours, unattended"]
-    W["Worker iteration<br/>plan, RED, GREEN, review"] --> GT["Done gate<br/>rebase, tests, push"] --> CV["Checkpoint view<br/>commit graph, cost, inbox"]
+  PR -->|"approve: one commit"| MAIN["main<br/>frontend with stubs"]
+  PR -->|approve| Q["Slice queue<br/>MySQL rows with leases"]
+  subgraph build["Build loop: hours, unattended"]
+    WK["Worker<br/>real backend, own unit tests"] --> GT["Gate<br/>design tests, criteria, one commit"]
   end
-  D -->|lock design| A
-  A --> Q
-  Q -->|next ready slice| W
-  CV -->|your answers| C
+  Q -->|next ready slice| WK
+  GT --> MAIN
+  GT --> SV["Status view<br/>slices, stubs left"]
+  GT -->|"blocked: question"| GR
 ```
 
-Locking a design hands it to authoring. A failed gate sends the slice to your inbox, and your answer or a new chat request goes back into the loop through the router.
+Approving a chat puts the frontend on main and the slices in the queue in one step. Each slice turns stubs into a real backend and lands as one commit. A blocked slice asks its question in the chat it came from.
 
 &#91;embedded content: framework and apps · the improvement loop\]
 
 ```mermaid
 flowchart LR
-  R["Framework repo<br/>orchestrator, UI, skills"] --> REL["Release<br/>npm packages + worker image"] --> APPS["Your apps<br/>pinned version, own config"]
+  R["Framework repo<br/>orchestrator, UI, skills"] --> REL["Release<br/>npm packages + image"] --> APPS["Your apps<br/>pinned version, own config"]
   APPS -->|every iteration| EV["Event store<br/>tagged project and version"]
   EV --> RT["Retro job<br/>one change with a check"]
   RT --> FQ["Framework queue<br/>built by last stable release"]
@@ -97,117 +105,299 @@ Apps upgrade only through a release: `next` on one app first, then `latest`. The
 ```mermaid
 flowchart LR
   BR["Credential broker<br/>one per worker"]
-  BR --> SUB["Subscription token<br/>Claude setup-token, Codex login"] --> OWN["Your own apps<br/>personal use is allowed"]
+  BR --> SUB["Subscription login<br/>claude CLI, Pi on ChatGPT"] --> OWN["Your own apps<br/>personal use only"]
   BR --> KEY["API key<br/>Anthropic, Bedrock, OpenRouter"] --> OTH["Other users<br/>clients, enterprise tenants"]
   KEY -.- NOTE["Set next to an OAuth token, the API key wins and is billed"]
 ```
 
 All workers on one subscription share its rate limits, so the scheduler pauses the queue on rate-limit errors instead of retrying.
 
+A Claude subscription login works only in Anthropic's own `claude` CLI. Anthropic's terms (Feb 2026) limit consumer OAuth to Claude Code and claude.ai, and the Agent SDK docs forbid offering claude.ai login in SDK-built agents. So the Agent SDK and Pi never get a Claude subscription token. Pi on a ChatGPT login is reported as allowed by OpenAI, but runs on a private Codex backend that can change without notice. Re-check both before Phase 1.
+
+## The feature chat
+
+One chat per feature. It runs in the feature's preview container and keeps one engine session from the first message to approved slices.
+
+| Stage | What happens | Output |
+| --- | --- | --- |
+| Start | "New feature" in a project. The harness opens `design/<slug>` off the latest main and starts a preview | Chat and preview |
+| Grill | grill-me walks the decision tree one branch at a time, with a recommended answer for each question | Decision log: `D<n>. Q → A → Why` |
+| Design | In the same conversation, the agent builds the UI in the real app: 2–3 variants as a select tweak, tweaks for quick changes, and a declared stub for every data need or action the backend lacks | UI code, stub functions, stub JSON |
+| Design tests | Each agreed behavior becomes a Playwright test: go here, do this, the value should say Y. Each test brings its own test data with known answers. The agent runs it against the stubs to prove its steps work; value assertions may fail there | `tests/design/<slug>/` |
+| PRD | write-a-prd from the decision log, the stub list and the tests | `docs/features/<slug>/prd.md` and `decisions.md` |
+| Slices | prd-to-issues cuts vertical slices. Each slice replaces one or more stubs with the real backend, owns the design tests it must turn green, and lists its other acceptance criteria and `blocked_by` | Draft slices |
+| Approve | One button at the end of the chat: bake the tweaks, squash the branch to one commit, rebase, run the lock gate, push to main, queue the slices | Frontend on main with its stubs, slices ready |
+
+After approve:
+- Questions from blocked slices come back into the same chat.
+- The chat can reopen design. The change lands as another commit, and new stubs become new slices.
+- A chat that ends with no stubs needs no slices, and approve lands it. This replaces the old router between the design and build lanes.
+
+### Overlay in the preview
+
+| Feature | How |
+| --- | --- |
+| Tweaks | `useTweak(key, spec)` in components: slider, toggle, select, color, text. The design kit draws the popup panel and writes the values to `tweaks.json`; changes apply live, with no agent turn. Approve bakes them into code, so main never holds a tweak |
+| Variants | One `select` tweak inside the real page, not a separate canvas |
+| Click to select | Design-mode builds stamp each element with `data-src="file:line"`. A click sends it and the component name to the chat input; shift-click picks several |
+| Inline text edit | Writes straight to the stub JSON, with no agent turn |
+| Stub outline | Stubbed parts are outlined in design mode, so you see what is real |
+| History | One commit per agent turn on the design branch; undo goes back to a turn |
+
+The agent exposes 2–5 tweaks on each new component and never asks you for a value a tweak could set. Panel state stays out of the chat prompt: Claude Design users report the agent mixing tweak values up with chat instructions.
+
+### Stub data and test data
+
+| | Stub data | Test data |
+| --- | --- | --- |
+| Purpose | What the preview shows while the backend doesn't exist | Known inputs and answers for design tests: 1500 + 200 → 1700 |
+| Lives in | `stubs/<slug>/*.json`, read only through stub functions | `tests/design/<slug>/data/*.json` |
+| Used by | The preview | Design tests: the Arrange step types it in or loads it, the Assert step checks its expected values |
+| Lifetime | Deleted when a slice replaces the stub | Permanent |
+
+Assertions never use stub data. A test arranges its data through the UI, or through the app's test seed step, which each slice extends for its own tables.
+
+There is no `.fixme`. Each slice lists the design tests it owns, and the gate runs only the tests of done slices plus the current one. The test files stay byte for byte as approved, so the integrity check is a hash compare.
+
 ## How the harness gets built
 
-Your existing Ralph loop builds Phases 0–2. From Phase 3 on, the harness builds itself, and a real new app (the pilot) runs on it.
+Nothing is nested. There are two separate things:
+- **The running service:** a release image, say v0.1, running with Docker compose on your host. It never runs from a working copy.
+- **The harness repo:** this repo. The service registers it as a project like any app, keeps its own bare repo, and push-mirrors it to GitHub. Code0 in the dev container is just another clone: `git pull` shows what the loop did.
 
-1. **Bootstrap (Phases 0–2).** Copy `ralph/`, the hooks and the skills from INVICTUS into `harness/bootstrap/`, with GitHub issues as the queue as today. Delete the folder when Phase 2 is done.
-2. **Self-hosting (from Phase 3).** Tag v0.2 after Phase 2. From then on, the harness repo's queue is worked by the last tagged release, never by the code being changed.
-3. **Pilot app (from Phase 3).** Pick one real new app. It runs on `latest`. From Phase 3 on, a phase is done only when its criteria pass on the pilot, not just on the sample app.
-4. **Playground.** A throwaway app that runs `next` builds and dev-mode experiments.
+The steps:
 
-Until Phase 4 replaces them, you author the harness's own PRDs and slices with your current grill-me, write-a-prd and prd-to-issues skills.
+1. **Bootstrap (Phases 0–3).** Copy `ralph/`, the hooks, the skills and the Pi lane from INVICTUS into `bootstrap/`, with GitHub issues as the queue as today. The bootstrap loop runs on both engines: `RALPH_ENGINE=claude` and `RALPH_ENGINE=pi`. Delete the folder when Phase 3 is done.
+
+   The Pi lane is INVICTUS's `.pi/` (see its `README.md`). Claude's files stay the single source and `.pi/` only adapts them:
+   - `skills/`, `prompts/` and `agents/` are symlinks into `.claude/`
+   - `extensions/claude-hooks` runs the hooks from `.claude/settings.json` on Pi events, which gives Pi the seam kill and the commit gate
+   - `extensions/ralph-subagents` is the `subagent` tool: a fresh `pi` child per task, killed with its parent
+   - `extensions/skill` and `extensions/command-arguments` make `/ralph-tdd 95`-style prompts work as in Claude
+   - `settings.json` pins the OpenAI model and thinking level. The ChatGPT login lives in the shared `pi-agent` volume
+
+   Pi and its volume are already in this repo's dev container (`docker_setup/setup-pi.sh`, `update-pi.sh`).
+2. **Frontend first (Phase 0).** This terminal is the chat, and `next dev` in the dev container is the preview. The whole harness frontend is designed with stubs and lands on main. The Ralph loop then builds the backend behind it, phase by phase, so the stubs left show how far the roadmap has got.
+3. **Design on itself (from v0.1).** v0.1 runs on the host, and harness features are designed in its own chats. Until Phase 2, their slices go to GitHub issues for the bootstrap loop.
+4. **Build on itself (from v0.3).** The harness repo's queue is worked by the last tagged release, never by the code being changed.
+5. **Release cycle.** Tag, build the image, then `harness upgrade` restarts the service on the new tag. The data volumes (MySQL, repos, chat sessions) persist.
+6. **Pilot app (from Phase 1).** Pick one real new app. It is designed in v0.1, built by the TypeScript loop from Phase 2, and runs on `latest`. From Phase 1 on, a phase is done only when its criteria pass on the pilot, not just on the sample app.
+7. **Playground.** A throwaway app that runs `next` builds and dev-mode experiments.
+
+Until Phase 1 ships the chat, you author with the ported skills in this terminal.
+
+## Repo layout
+
+| Path | Holds |
+| --- | --- |
+| `packages/orchestrator` | Scheduler, sandbox provider, engine adapters, preview manager, chat sessions, gate runner, API |
+| `packages/ui` | The harness web app, built from the template |
+| `packages/design-kit` | Design mode, stub helper, tweak hook and panel, source stamping, design-test helpers |
+| `packages/skills` | Skills the harness runs in chats and workers: grill-me, feature-chat, write-a-prd, prd-to-issues, ralph-tdd, the workers. Linked into this repo's `.claude/skills`, so this terminal and the bootstrap loop use the same files |
+| `packages/cli` | The `harness` command |
+| `packages/config` | The `harness.config.ts` schema |
+| `packages/worker-image` | The one OCI image for previews and workers |
+| `templates/next-mysql` | The app template |
+| `fixtures/sample-app` | Made from the template, with seeded slices |
+| `bootstrap/` | The INVICTUS loop and Pi lane, deleted after Phase 3 |
+
+## Data model
+
+The harness database:
+
+| Table | Holds |
+| --- | --- |
+| `project` | Repo, template version, engine per role |
+| `feature` | Project, slug, stage (designing, building, done), chat session |
+| `decision` | Feature, number, question, answer, why |
+| `design_test` | Feature, file, title, owning slice, hash at approve |
+| `prd` | Feature, version, markdown |
+| `slice` | Feature, title, body, acceptance criteria, stubs it replaces, size, status, attempts |
+| `slice_dep` | `blocked_by` edges |
+| `claim` | Lease, worker, heartbeat |
+| `question` | Blocked slice, question, answer |
+| `event` | Event schema v1 |
+
+In each app repo: `docs/features/<slug>/{prd,decisions}.md`, `stubs/<slug>/` and `tests/design/<slug>/`. Workers read the PRD and decisions through git; the orchestrator hands them the slice.
+
+## The gate
+
+The gate runs in the worker container after each slice, in this order. Any failure parks the slice.
+
+1. Squash the slice to one commit and rebase on main. The worker resolves conflicts in the same iteration; after N conflicts the slice is blocked.
+2. Typecheck, lint and unit tests.
+3. Design tests unchanged: every file under `tests/design/` matches its hash at approve.
+4. Design tests pass in real mode: those of done slices plus this slice's, with this slice's stubs gone.
+5. Each other acceptance criterion names the test that proves it, and that test passes.
+6. Stubs: the slice removed the stubs it owns.
+7. Test integrity (from Phase 3): no deleted or skipped tests and no fewer assertions, unless you approved it.
+8. Push to main with the gate token and the slice trailer.
+
+The lock gate at approve runs step 2 and the existing design tests.
 
 ## Phase overview
 
-&#91;embedded content: roadmap · 10 phases, v1.0 after Phase 6\]
+&#91;embedded content: roadmap · 9 phases, v1.0 after Phase 5\]
 
 ```mermaid
 flowchart TD
-  P0["Phase 0 · Foundations<br/>Repo, app template, event schema, bootstrap loop"] --> G0{"Ready to build<br/>Template app passes its gate"}
-  G0 --> P1["Phase 1 · One unattended slice<br/>Scheduler, Docker worker, Claude adapter, gate runner, CLI"] --> G1{"First unattended slice<br/>10 slices done, pass rate ≥ 0.9"}
-  G1 --> P2["Phase 2 · Fleet and kill policy<br/>Parallel workers, seam and context kills, Pi adapter"] --> G2{"Builds itself (v0.2)<br/>4 workers, 50 runs, no flakes"}
-  G2 --> P3["Phase 3 · Off the terminal<br/>Board, overview, logs, inbox, commit graph; pilot app"] --> G3{"Daily work in the UI (v0.3)<br/>A week without terminal or GitHub"}
-  G3 --> P4["Phase 4 · Authoring front door<br/>Grill, PRD and slices in the UI, slice linter"] --> G4{"Queue kept fed (v0.4)<br/>Queue time under 2× work time"}
-  G4 --> P5["Phase 5 · Design first<br/>Chat, live preview, lock design, router"] --> G5{"Starts in the canvas (v0.5)<br/>Locked design in one sitting"}
-  G5 --> P6["Phase 6 · Release and v1.0<br/>Release job, review bot, deploy, init and upgrade"] --> G6{"v1.0 distributable<br/>Fresh VPS to live app via README"}
+  P0["Phase 0 · Foundations and frontend<br/>Skills, design kit, bootstrap loop, whole frontend with stubs"] --> G0{"End goal visible<br/>Whole frontend clickable with stubs"}
+  G0 --> P1["Phase 1 · Feature chat<br/>Projects, preview, chat, overlay, design tests, approve"] --> G1{"Starts in the browser (v0.1)<br/>Pilot feature from first message to approved slices"}
+  G1 --> P2["Phase 2 · One unattended slice<br/>MySQL queue, worker, both engines, gate, status view"] --> G2{"Built unattended (v0.2)<br/>A pilot feature built, no stubs left"}
+  G2 --> P3["Phase 3 · Fleet and kill policy<br/>Parallel workers, seam and context kills, metrics"] --> G3{"Builds itself (v0.3)<br/>4 workers, 50 runs, no flakes"}
+  G3 --> P4["Phase 4 · Off the terminal<br/>Inbox, commit graph, overview, logs"] --> G4{"Daily work in the UI (v0.4)<br/>A week without terminal or GitHub"}
+  G4 --> P5["Phase 5 · Release and v1.0<br/>Release job, review bot, deploy, init and upgrade"] --> G5{"v1.0 distributable<br/>Fresh VPS to live app via README"}
   subgraph after["After v1.0"]
-    P7["Phase 7 · Models and self-improvement<br/>Model per role, cross-project retro, canary releases"] --> G7{"Self-improving<br/>A retro change improves a metric"}
-    G7 --> P8["Phase 8 · Lockdown mode<br/>No web tools, default-deny egress, package allowlist, OIDC"] --> G8{"Enterprise pilot<br/>Red-team checklist passes"}
-    G8 --> P9["Phase 9 · Scale-out<br/>Several hosts, microVM provider, Forgejo"] --> G9{"More hosts<br/>Second host, no core changes"}
+    P6["Phase 6 · Models and self-improvement<br/>Model per role, cross-project retro, canary releases"] --> G6{"Self-improving<br/>A retro change improves a metric"}
+    G6 --> P7["Phase 7 · Lockdown mode<br/>No web tools, default-deny egress, package allowlist, OIDC"] --> G7{"Enterprise pilot<br/>Red-team checklist passes"}
+    G7 --> P8["Phase 8 · Scale-out<br/>Several hosts, microVM provider, Forgejo"] --> G8{"More hosts<br/>Second host, no core changes"}
   end
-  G6 --> P7
+  G5 --> P6
 ```
 
-Each diamond is a gate. The next phase starts only when its criteria pass, from Phase 3 on with the pilot app.
+Each diamond is a gate. The next phase starts only when its criteria pass, from Phase 1 on with the pilot app.
 
-## Phases 0–2: the headless core
+## Phase 0: Foundations and the harness frontend
 
-These three phases replace `ralph-loop.sh`, the picker and the done/blocked scripts with TypeScript, with no UI yet.
+Goal: the base every later phase builds on, and the whole harness frontend with stubs, so the end goal is visible before the backend is built.
+
+**Order of work**
+
+Frontend first, then the backend by the Ralph loop.
+
+1. Port grill-me, write-a-prd and prd-to-issues from INVICTUS into `packages/skills`, with the INVICTUS paths removed and the decision log kept. Write the `feature-chat` skill. Done interactively in this terminal.
+2. Copy the bootstrap loop and the Pi lane, and run one slice on each engine.
+3. Build the workspace, the template's frontend and design kit v0 interactively, and make `packages/ui` from them.
+4. The frontend design session: the whole harness frontend in `packages/ui`, with stubs (below).
+5. Write the PRDs and slices for the backend behind it with the ported skills, Phase 1's first, and queue them for the bootstrap loop.
+6. The bootstrap loop builds the backend: the template's auth, MySQL and gate, the event schema and the migrations, then Phase 1.
+
+**Build**
+
+- `feature-chat` skill, running the stages in *The feature chat*. From RealEstate AI's `ralph-design` it takes only:
+  - three different variants before any critique
+  - every faked mechanism declared as a stub
+  - the five states: empty, loading, error, partial, success
+  - precedence: your words, then the existing system, then the agent's taste
+
+  From Anthropic's `frontend-design` it takes the quality floor and the list of generic-UI tells. No nodes, track claims, flags or branch scripts.
+- Workspace with the packages in *Repo layout*. Vitest, CI, Changesets
+- App template `templates/next-mysql`: Next.js, MySQL, auth, roles, server-side authorization, database access only from server code, Vitest, Playwright, a `gate` script, a test seed step, the design kit
+- Design kit v0:
+  - design mode
+  - a stub helper (one function per data need or action) and the stub outline
+  - `useTweak` with an in-page panel that writes `tweaks.json` through a route that exists only in design mode
+  - `data-src` stamping. Alt-click copies `file:line` until Phase 1's chat can receive it
+  - design-test conventions: folders, test data, tags
+- `fixtures/sample-app` made from the template, plus 10 seeded slices of about 15 minutes each
+- Event schema v1 as TypeScript types + MySQL tables: your current event phases plus project, feature, harness\_version, engine, model, mode, cost and context tokens
+- Harness database migrations for the tables in *Data model*
+
+**The frontend design session**
+
+- This terminal is the chat, running Claude Code with `feature-chat`. `next dev` in the dev container is the preview at `localhost:3000`. The container already runs with `--network host`; on Docker Desktop for Mac, host networking must also be on (Settings → Resources → Network).
+- Screens: the projects list and switching, a project's main view, the feature chat with preview, overlay and stages, the status view, the inbox, the overview, settings and credentials.
+- Output: every screen with stubs, plus the decision log and the design tests, landed on main like any approved chat.
+
+**Deliverable:** the whole harness frontend clickable with stubs, and a template whose gate passes.
+
+**Done when**
+
+- [ ] Every screen in `founder-vision.md` can be reached in `packages/ui`, with stub data
+- [ ] `docker compose up` starts the template app + MySQL, and its gate script passes
+- [ ] Event schema v1 is written down and the migrations apply to an empty MySQL
+- [ ] The bootstrap loop has closed at least one harness slice on each engine
+
+## Phase 1: Feature chat
+
+Goal: design a feature in the browser, from first message to approved slices, in one chat.
+
+**Build**
+
+- Harness app in `packages/ui` with a single-user login. Projects list: create a project from the template, and switch between ongoing projects
+- Preview manager: one preview container per open chat, from image v0 (Node, git, Claude Code, Playwright browsers, skills).
+  - It runs `next dev` in design mode against its own database, cloned from the app's migrated and seeded template.
+  - The harness proxy routes it to the browser, HMR websockets included.
+  - It stops when idle and restarts when the chat opens.
+- A main view per project: the app at main, with the stub outlines on or off
+- Chat sessions: the chat agent runs in the preview container on the Claude CLI and streams to the browser over SSE.
+  - Its session files live on a volume per feature, so a chat survives restarts.
+  - A stop button kills the current turn.
+  - Questions with options render as buttons.
+- The overlay from *Overlay in the preview*, with click-to-select sending to the chat input
+- Fence: a PreToolUse hook lets the chat agent write only frontend code, stubs, design tests and `docs/features/<slug>/`. Backend files are blocked
+- Approve as described in *The feature chat*. Until Phase 2, slices go to GitHub issues for the bootstrap loop through prd-to-issues' `create-slices.py`
+- Preview containers get the Claude login from one read-only volume; the full broker comes in Phase 2
+- Release v0.1 as an image, run it on the host, and register this repo and the pilot app
+
+**Deliverable:** v0.1. Features start in the browser.
+
+**Done when**
+
+- [ ] A pilot feature goes from first message to approved slices in one chat, with each change visible in the preview within seconds
+- [ ] A tweak changes the preview live with no agent turn, and approve bakes its value into the code
+- [ ] The approved feature is on main with its stubs, and every design test is owned by a slice
+- [ ] One harness feature is designed in v0.1 itself and built by the bootstrap loop
+- [ ] Switching between two projects keeps each one's chats and previews
+
+## Phase 2: One unattended slice
+
+Goal: the loop in TypeScript. Slices from MySQL, one worker, both engines, the gate and the push to main.
 
 &#91;embedded content: one iteration · claim to push, with kill points\]
 
 ```mermaid
 flowchart LR
-  CL["Claim slice<br/>with a lease"] --> SB["Start sandbox<br/>fresh container"] --> EN["Engine session<br/>plan, RED, GREEN"]
+  CL["Claim slice<br/>with a lease"] --> SB["Start sandbox<br/>fresh container"] --> EN["Engine session<br/>plan, RED, GREEN, replace stubs"]
   EN -->|after each step| SC["Seam check<br/>deadline, context"]
   SC -->|keep going| EN
   SC --> ST["Stop at seam<br/>back to ready, work kept"]
   ST -->|next iteration| CL
   EN --> GT{"Gate passes?"}
-  GT -->|passes| PC["Push and close<br/>only the gate"]
-  GT -->|fails| PK["Park and ask<br/>question to inbox"]
+  GT -->|passes| PC["Squash, push, close<br/>only the gate"]
+  GT -->|fails| PK["Park and ask<br/>question to the chat"]
 ```
 
 The seam check runs only when no subagent is live and the tree is clean. If a session hangs, the hard ceiling kills the container and the expired lease returns the slice to ready.
 
-### Phase 0: Foundations
-
-Goal: the base every later phase builds on. Nothing runs unattended yet.
-
 **Build**
 
-- `harness/` pnpm workspace: `cli`, `orchestrator`, `ui`, `config`, `worker-image`. Vitest, CI, Changesets
-- App template `templates/next-mysql`: Next.js, MySQL, auth, roles, server-side authorization, database access only from server code, Vitest, Playwright, a `gate` script
-- `fixtures/sample-app` made from the template, plus 10 seeded slices of about 15 minutes each
-- Event schema v1 as TypeScript types + MySQL tables: your current event phases plus project, harness\_version, engine, model, mode, cost and context tokens
-- Harness database migrations: project, issue, issue\_dep, claim, event
-- The bootstrap loop copied in
-
-**Deliverable:** a repo where `pnpm test` passes and the template app runs.
-
-**Done when**
-
-- [ ] `docker compose up` starts the template app + MySQL, and its gate script passes
-- [ ] Event schema v1 is written down and the migrations apply to an empty MySQL
-- [ ] The bootstrap loop has closed at least one harness issue
-
-### Phase 1: One unattended slice
-
-Goal: one worker, one engine, the whole loop from claim to push in TypeScript.
-
-**Build**
-
+- Approve writes the PRD, decisions, design tests and slices to MySQL instead of GitHub. A review step in the chat lets you edit, drop or approve slices before they queue
+- Slice linter before queueing. It flags:
+  - a design test that no slice owns
+  - a slice with no stub and no criterion
+  - an unlisted prerequisite: a file or table that another open slice creates
+  - an oversized slice
 - Scheduler: claims a ready slice whose dependencies are done (`SKIP LOCKED`), lease + heartbeat, reclaims expired leases
-- `SandboxProvider` interface with `DockerProvider` (dockerode). Worker image v0: Node, git, Claude Code, Playwright browsers, skills
-- `Engine` interface + Claude Agent SDK adapter. Iteration runner. Cost per iteration from the SDK result, and a budget cap
-- Ported skills: ralph-tdd, the RED/GREEN worker, the e2e worker
-- Gate runner: done (rebase, gate, push, close) and blocked (park branch, `needs_human`, a question)
-- Bare git repo per app on the host. The pre-receive hook accepts master pushes only with the gate token and an issue trailer
-- Credential broker with the subscription lane only
+- `SandboxProvider` interface with `DockerProvider` (dockerode). Image v1 adds Pi and the Pi lane's extensions
+- `Engine` interface with two adapters: the Claude CLI (`claude -p --output-format stream-json`) and Pi. Iteration runner. Cost per iteration from the engine's result, and a budget cap
+- Ported skills: ralph-tdd, the RED/GREEN worker, the e2e worker. A worker:
+  - reads its slice, the PRD, the decisions and the design tests it owns
+  - replaces its stubs, and may add its own unit tests
+  - never edits design tests. A hook blocks it and the gate checks it
+- Gate runner: *The gate*. When blocked, it parks the branch, sets `needs_human` and posts the question in the feature chat
+- Bare git repo per app on the host, push-mirrored to GitHub. The pre-receive hook accepts main pushes only with the gate token and a slice trailer
+- Credential broker with the subscription lane: the `claude` CLI login and Pi's ChatGPT login
+- Status view v0. Per project, it shows features by stage, slices by status, stubs left and design tests passing
 - CLI: `harness run --project`, `harness slice add <file.json>`, `harness status`
 
-**Deliverable:** the CLI runs one worker overnight on the sample app.
+**Deliverable:** v0.2. One worker runs overnight on the pilot.
 
 **Done when**
 
-- [ ] All 10 seeded slices reach done with no manual step
+- [ ] All slices of a pilot feature reach done with no manual step, and the feature has no stubs left
+- [ ] All 10 seeded sample-app slices reach done
 - [ ] Gate pass rate is at least 0.9, and every iteration has a recorded cost
-- [ ] A slice with a missing prerequisite ends as blocked, with a parked branch and a question
+- [ ] A worker's edit to a design test fails the gate
+- [ ] A slice with a missing prerequisite ends as blocked, with a parked branch and its question in the feature chat
 - [ ] Killing the orchestrator mid-run and restarting it loses no work (the lease is reclaimed)
+- [ ] Each engine (Claude CLI, Pi) has finished at least one slice
 
-Not yet: parallel workers, UI, Pi.
+Not yet: parallel workers.
 
-### Phase 2: Fleet and kill policy
+## Phase 3: Fleet and kill policy
 
-Goal: several workers at once, killed only at safe points, on two engines.
+Goal: several workers at once, killed only at safe points. From here the harness builds itself.
 
 **Build**
 
@@ -216,94 +406,46 @@ Goal: several workers at once, killed only at safe points, on two engines.
 - One database per worker, cloned from a migrated template and dropped on exit. Fixed ports inside the container, Playwright in the same container
 - Hooks report to the orchestrator over HTTP, not through marker files
 - Test-integrity check in the gate: deleted or skipped tests, or fewer assertions, fail the gate unless approved
-- Rate-limit errors pause the queue. A retry cap per slice: blocked after N failed gates
-- Pi adapter behind the same `Engine` interface
+- Rate-limit errors pause the queue, per engine. A retry cap per slice: blocked after N failed gates or N rebase conflicts
 - Metrics ported from `ralph_flow.py`: queue\_h, work\_h, gate pass rate, kill rates, cost per slice, per project and in total
 
-**Deliverable:** v0.2, which can build the harness itself.
+**Deliverable:** v0.3, which builds the harness itself.
 
 **Done when**
 
 - [ ] 4 workers, 50 iterations: no port or shared-database flakes
-- [ ] Every iteration has an outcome class, and no subagent work is lost to a kill
-- [ ] Each engine has finished at least one slice
+- [ ] Every iteration has an outcome class, and no subagent work is lost to a kill, on both engines
 - [ ] Two projects run overnight at the same time, and both finish their slices
-- [ ] `bootstrap/` is deleted and v0.2 works the harness repo's own queue
+- [ ] `bootstrap/` is deleted and v0.3 works the harness repo's own queue
 
-## Phases 3–5: from terminal to design first
+## Phase 4: Off the terminal
 
-The UI comes before authoring and design, so you leave the terminal early. Authoring comes before the canvas because the canvas's output (a locked design) needs a defined place to go.
-
-### Phase 3: Off the terminal
-
-Goal: run and follow all daily work from the browser.
+Goal: run and follow all daily work from the browser, and keep the queue fed.
 
 **Build**
 
-- Next.js UI in `packages/ui`, served by the harness app, with a single-user login. It reads slice state and events from MySQL and the commit graph from git. Every action goes through the orchestrator's API
-- Projects list and a slice board per project: ready, in progress, done, blocked
+- Needs-human inbox, replacing `decision-ui`: every open question across features on one page. Each answer goes to its feature chat, and the slice returns to ready
 - Commit graph with one lane per worker, an overnight timeline, and an iteration drill-down: diff, gate log, cost, transcript summary
-- Needs-human inbox, replacing `decision-ui`: answer several questions on one page. Each answer is attached to its slice, which returns to ready
 - Overview across all projects: slices done, in progress and blocked, queue and work time, gate pass rate, kill rates, and cost per slice, per project and per day
 - Iteration log, searchable across projects: events, gate output, transcript summary
 - Start, pause and stop loops. Live updates over SSE
-- Pilot app chosen and registered. Its first slices are written as JSON with the old skills until Phase 4
 
-**Deliverable:** v0.3, with the UI as your daily surface.
+**Deliverable:** v0.4, with the UI as your daily surface.
 
 **Done when**
 
 - [ ] A week of running the pilot and the harness itself without opening a terminal or GitHub for daily work
 - [ ] A blocked slice is answered in the inbox and reaches done with no other intervention
 - [ ] For any night and any project, the overview shows what finished, what blocked and what it cost, without opening a log file
+- [ ] Median queue time on the pilot is below twice the median work time (INVICTUS: 3.56 h in the queue vs 0.71 h of work)
 
-### Phase 4: Authoring front door
-
-Goal: shorten the time slices wait in the queue, the measured bottleneck (INVICTUS: 3.56 h in the queue vs 0.71 h of work).
-
-**Build**
-
-- Grill-me as structured questions in the UI, answered in batches on one page. The answers become the PRD's decision log
-- write-a-prd and prd-to-issues as structured output: slices with `blocked_by`, acceptance criteria as checkable statements, a size estimate
-- Slice linter before queueing: unlisted prerequisites (files or tables another open slice creates), oversized slices, missing acceptance criteria
-- Review screen: read the PRD and its slices, then edit, drop or approve slices before they are queued
-- Slices are generated as soon as a PRD section is locked, not after the whole PRD
-
-**Deliverable:** v0.4, from idea to queued slices without leaving the UI.
-
-**Done when**
-
-- [ ] A pilot feature goes from idea to queued slices entirely in the UI
-- [ ] Median queue time on the pilot is below twice the median work time
-- [ ] Two weeks with no slice blocked for an unlisted prerequisite
-
-### Phase 5: Design first
-
-Goal: every app and feature starts from a design you can see and click.
-
-**Build**
-
-- Preview sandbox: `next dev` against seeded MySQL, started on demand, stopped when idle
-- Design agent: one long-lived engine session that may only touch `design/` and the component kit. Each turn is committed to a `design/*` branch
-- Chat panel next to the preview iframe, a click-to-comment overlay, design versions as branches
-- "Lock design" starts authoring with the screens attached, so each slice references a screen
-- Router: visual changes go to the design lane, behavior or data changes become new slices
-- Screenshot comparison of built screens against the locked design (advisory, not a gate yet)
-
-**Deliverable:** v0.5. A new app starts in the canvas.
-
-**Done when**
-
-- [ ] A new pilot screen goes from blank to locked design in one sitting, with each change visible within seconds
-- [ ] Locking produces slices that each reference a screen, and the comparison report covers every built screen
-
-## Phase 6: Release and v1.0
+## Phase 5: Release and v1.0
 
 Goal: ship a running app from the UI, and make the harness installable on a new server. This phase completes the distributable product.
 
 **Build: release**
 
-- Release job: build the app image from master, run the full suite, the review bot and an anonymous-access probe, tag, then wait for approval in the UI
+- Release job: build the app image from main, run the full suite, the review bot and an anonymous-access probe, tag, then wait for approval in the UI
 - Review bot: read-only, a different model family from the builder. It files follow-up slices or sends a slice to `needs_human`, and its precision is tracked
 - Deploy to a container on the same host with domain + TLS, and rollback to the previous tag
 
@@ -311,8 +453,8 @@ Goal: ship a running app from the UI, and make the harness installable on a new 
 
 - `npx @you/harness init` creates a new app from the template, with `harness.config.ts`
 - `harness up`: a compose file with the harness app, MySQL and the git server
-- Credential setup in the UI (Claude setup-token, Codex login), with a warning before expiry
-- npm packages + worker image published with the same tag, `next` and `latest` channels, and `harness upgrade` with config migrations
+- Credential setup in the UI (Claude login, ChatGPT login for Pi), with a warning before expiry
+- npm packages + image published with the same tag, `next` and `latest` channels, and `harness upgrade` with config migrations
 - Central telemetry for all projects. A README and a getting-started guide
 
 **Deliverable:** v1.0.
@@ -323,13 +465,13 @@ Goal: ship a running app from the UI, and make the harness installable on a new 
 - [ ] On a fresh VPS, a new app goes from `init` to a deployed first feature by following only the README
 - [ ] An upgrade from 1.0 to 1.0.1 is applied to the pilot with `harness upgrade`
 
-## After v1.0: Phases 7–9
+## After v1.0: Phases 6–8
 
 These phases add model choice, enterprise lockdown and more hosts. None of them is needed to use the harness on your own new apps.
 
-### Phase 7: Models and self-improvement
+### Phase 6: Models and self-improvement
 
-- Model per role in `harness.config.ts`: design, authoring, worker, reviewer
+- Model per role in `harness.config.ts`: chat, authoring, worker, reviewer. The engine per role exists from Phase 1
 - OpenRouter and Ollama models through the Pi adapter. Your own inner agent loop as an optional third adapter
 - Cross-project retro: picks one bottleneck, proposes one change with a falsifiable check, and records it as an experiment that ships on `next` first
 
@@ -338,21 +480,21 @@ These phases add model choice, enterprise lockdown and more hosts. None of them 
 - [ ] A retro-proposed change has improved a metric on a project other than the one it came from
 - [ ] Cost per accepted slice has been compared across at least two models
 
-### Phase 8: Lockdown mode (enterprise)
+### Phase 7: Lockdown mode (enterprise)
 
 - gVisor runtime for every sandbox
-- Worker image with managed settings that deny WebFetch and WebSearch
+- Image with managed settings that deny WebFetch and WebSearch
 - Default-deny network egress, with a proxy that allows only the model endpoint, git and the package registry
 - Verdaccio with no uplink as the package allowlist
 - API-key lane only, OIDC login, separate tenants, a budget per tenant, an audit log
-- A non-developer mode of the UI: canvas, inbox and checkpoints only
+- A non-developer mode of the UI: chat, preview, inbox and status only
 
 **Done when**
 
 - [ ] A written red-team checklist passes: no web tools, no direct egress, no unapproved package installs
 - [ ] One friendly office runs a pilot
 
-### Phase 9: Scale-out
+### Phase 8: Scale-out
 
 - The scheduler places sandboxes on several hosts
 - Kata/Firecracker or a managed provider behind `SandboxProvider`
@@ -367,15 +509,19 @@ These phases add model choice, enterprise lockdown and more hosts. None of them 
 
 These keep later phases cheap and the loop safe without supervision.
 
-- **Only the gate pushes master.** Agents never push, change labels, merge or deploy.
+- **Only the gate pushes main.** Agents never push main, change labels, merge or deploy.
 - **The loop never edits the harness it runs on.** Framework changes reach apps only through a release.
-- **Code enters and leaves a sandbox through git.** No bind mounts of host folders, no Docker socket inside a worker.
+- **Code enters and leaves a container through git.** No bind mounts of host folders. Only the harness app talks to Docker; no Docker socket inside a preview or worker.
+- **Design tests come only from the feature chat.** Workers never edit them, and the gate compares their hashes.
+- **The chat writes frontend only.** The fence hook blocks backend files during design.
+- **Assertions never use stub data.** Design tests carry their own test data.
+- **No pixel or screenshot gates.** The approved UI is the code on main, and design tests check its behavior. Screenshots are only for the agent's own critique.
 - **Hooks report over HTTP.** No marker files, so a hook works across a VM boundary.
-- **MySQL is a network service.** One server, one database per worker.
+- **MySQL is a network service.** One server, one database per container.
 - **Images are plain OCI images** built from a Dockerfile.
-- **One credential per worker.** `ANTHROPIC_API_KEY` is never set next to an OAuth token.
+- **One credential per worker.** `ANTHROPIC_API_KEY` is never set next to an OAuth token, and `OPENAI_API_KEY` never next to Pi's ChatGPT login: without the login Pi quietly falls back to the key and bills the API.
 - **The event schema only grows.** Fields are added, never renamed or removed.
-- **Gates don't depend on the model.** A weaker model shows up as gate failures, not as broken code on master.
+- **Gates don't depend on the model.** A weaker model shows up as gate failures, not as broken code on main.
 - **Phase done = criteria checked in the event log**, then a tag and a changelog.
 
 ## Open decisions
@@ -384,10 +530,16 @@ Each one is settled at the start of the phase that needs it.
 
 | Decision | Options | Settle by |
 | --- | --- | --- |
-| Server for Phases 1–6 | Your existing Hetzner box, or a new VPS sized after the Phase 2 memory measurement | Phase 1 |
-| Claude adapter internals | Agent SDK `query()` in process, or the `claude -p` CLI | Phase 1 |
-| Pilot app | Which new app runs on the harness from Phase 3 | Phase 3 |
-| Package registry | GitHub Packages or Verdaccio (needed in Phase 8 anyway) | Phase 6 |
-| Package and CLI name | The npm scope and command name | Phase 6 |
-| Git server | Bare repos, or Forgejo once more than one person uses a project | Phase 6 or 9 |
-| Enterprise inference | Anthropic API, Bedrock/Vertex in region, or a local model through Pi | Phase 8 |
+| UI kit for the template | Tailwind + shadcn/ui, or another component kit | Phase 0, step 3 |
+| Server for the running service | Your existing Hetzner box, or a new VPS sized after the Phase 3 memory measurement | Phase 1 |
+| Pilot app | Which new app runs on the harness from Phase 1 | Phase 1 |
+| Chat transport | `claude -p --resume` per message, or one long-lived `--input-format stream-json` process per chat | Phase 1 |
+| Preview routing | A subdomain per preview through the harness proxy, or a port per preview | Phase 1 |
+| Pi headless mode | Print mode per iteration, or RPC mode | Phase 2 |
+| Decision profiles | TBD | TBD |
+| Release branch | How unfinished features are kept from users, for example a release branch. Until then everything on main is visible | Phase 5 |
+| Trunk safety | Whether trunk-only breaks main too often, and what to add if it does (for example a pre-merge integration run) | When the event log shows it |
+| Package registry | GitHub Packages or Verdaccio (needed in Phase 7 anyway) | Phase 5 |
+| Package and CLI name | The npm scope and command name | Phase 5 |
+| Git server | Bare repos with a GitHub mirror, or Forgejo once more than one person uses a project | Phase 5 or 8 |
+| Enterprise inference | Anthropic API, Bedrock/Vertex in region, or a local model through Pi | Phase 7 |
