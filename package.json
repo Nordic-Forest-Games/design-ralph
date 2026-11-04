@@ -11,9 +11,10 @@
     "lint:fix": "biome check --write .",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test",
+    "test:bootstrap": "./bootstrap/check.sh",
     "test:design": "pnpm -r --workspace-concurrency=1 --if-present test:design",
     "test:e2e": "pnpm -r --workspace-concurrency=1 --if-present test:e2e",
-    "gate": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:design",
+    "gate": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:bootstrap && pnpm test:design",
     "changeset": "changeset"
   },
   "devDependencies": {

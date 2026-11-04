@@ -57,7 +57,9 @@
       "!**/docs",
       "!**/stubs",
       "!**/tweaks.json",
-      "!**/*.md"
+      "!**/*.md",
+      "!**/.pi",
+      "!**/bootstrap"
     ]
   },
   "javascript": {

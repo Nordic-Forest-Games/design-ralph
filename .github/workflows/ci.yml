@@ -18,6 +18,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
         working-directory: templates/next-mysql
-      - run: pnpm gate
+      # pnpm gate minus test:bootstrap, whose Pi tests need the dev container's pi binary.
+      - run: pnpm lint && pnpm typecheck && pnpm test && pnpm test:design
       # The design kit's browser checks: CI only, so the local gate stays fast.
       - run: pnpm test:e2e
