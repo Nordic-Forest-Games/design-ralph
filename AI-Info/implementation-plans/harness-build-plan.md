@@ -179,7 +179,7 @@ The steps:
    - `settings.json` pins the OpenAI model and thinking level. The ChatGPT login lives in the shared `pi-agent` volume
 
    Pi and its volume are already in this repo's dev container (`docker_setup/setup-pi.sh`, `update-pi.sh`).
-2. **Frontend first (Phase 0).** This terminal is the chat, and `next dev` in the dev container is the preview. The whole harness frontend is designed with stubs and lands on main. The Ralph loop then builds the backend behind it, phase by phase, so the stubs left show how far the roadmap has got.
+2. **Frontend first (Phase 0).** This terminal is the chat, and `next dev` in the dev container is the preview. Design the feature chat screen first, with stubs, and land it on main with its PRD and slices. The bootstrap loop builds the foundations and then that working chat in Phase 1. The other screens are designed inside it, not a prerequisite for using it.
 3. **Design on itself (from v0.1).** v0.1 runs on the host, and harness features are designed in its own chats. Until Phase 2, their slices go to GitHub issues for the bootstrap loop.
 4. **Build on itself (from v0.3).** The harness repo's queue is worked by the last tagged release, never by the code being changed.
 5. **Release cycle.** Tag, build the image, then `harness upgrade` restarts the service on the new tag. The data volumes (MySQL, repos, chat sessions) persist.
@@ -243,7 +243,7 @@ The lock gate at a chat's finish runs step 2 and the existing design tests.
 
 ```mermaid
 flowchart TD
-  P0["Phase 0 · Foundations and frontend<br/>Skills, design kit, bootstrap loop, whole frontend with stubs"] --> G0{"End goal visible<br/>Whole frontend clickable with stubs"}
+  P0["Phase 0 · Foundations and chat design<br/>Skills, design kit, bootstrap loop, chat screen with stubs"] --> G0{"Ready to build the chat<br/>Chat designed and its backend slices queued"}
   G0 --> P1["Phase 1 · Feature chat<br/>Projects, preview, chat, overlay, design tests, finish"] --> G1{"Starts in the browser (v0.1)<br/>Pilot feature from first message to queued slices"}
   G1 --> P2["Phase 2 · One unattended slice<br/>MySQL queue, worker, both engines, gate, status view"] --> G2{"Built unattended (v0.2)<br/>A pilot feature built, no stubs left"}
   G2 --> P3["Phase 3 · Fleet and kill policy<br/>Parallel workers, seam and context kills, metrics"] --> G3{"Builds itself (v0.3)<br/>4 workers, 50 runs, no flakes"}
@@ -261,17 +261,17 @@ Each diamond is a gate. The next phase starts only when its criteria pass, from 
 
 ## Phase 0: Foundations and the harness frontend
 
-Goal: the base every later phase builds on, and the whole harness frontend with stubs, so the end goal is visible before the backend is built.
+Goal: the foundations and the designed feature chat screen, with stubs and queued backend slices. Get to the first usable chat without waiting for the rest of the harness frontend.
 
 **Order of work**
 
 Frontend first, then the backend by the Ralph loop.
 
 1. Port grill-me from INVICTUS, and merge its write-a-prd and prd-to-issues into `prd-to-slices`, in `packages/skills`, with the INVICTUS paths removed and the decision log kept. Write the `feature-chat` skill, its `frontend-builder` subagent and its design-test format. Done interactively in this terminal.
-2. Copy the bootstrap loop and the Pi lane, and run one slice on each engine.
-3. Build the workspace, the template's frontend and design kit v0 interactively, and make `packages/ui` from them.
-4. The frontend design session: the whole harness frontend in `packages/ui`, with stubs (below), the feature chat screen first.
-5. Each design chat ends with its PRD and slices, queued for the bootstrap loop. The chat screen's slices (chat transport, preview, click-to-select) go first, so the working chat arrives soonest and the rest of the harness can be designed in it.
+2. Port the INVICTUS loop into `bootstrap/` and its Pi adapters into `.pi/`, and run one slice on each engine. Pi reads the same skills, prompts, agents and hooks as Claude. The port can proceed while step 1 is being validated.
+3. Build the workspace, the template's frontend and design kit v0 interactively, and make `packages/ui` from them. This can run in parallel with the bootstrap port, in another clone.
+4. Design the feature chat screen in `packages/ui`, with stubs (below), plus only the navigation needed to reach it. Do not wait for the projects, status, inbox, overview or settings designs.
+5. Finish that chat with its PRD and slices, queued for the bootstrap loop. Build the minimum foundations, then prioritize chat transport, preview and click-to-select in Phase 1. Design the remaining screens inside the working chat.
 6. The bootstrap loop builds the backend: the template's auth, MySQL and gate, the event schema and the migrations, then Phase 1.
 
 **Build**
@@ -298,14 +298,14 @@ Frontend first, then the backend by the Ralph loop.
 **The frontend design session**
 
 - This terminal is the chat, running Claude Code with `feature-chat`. `next dev` in the dev container is the preview at `localhost:$((3000 + RALPH_LOOP_ID))`. Every port a clone binds on the host is a base plus `RALPH_LOOP_ID`, which `run-claude.sh` takes from the clone folder's trailing number, as in INVICTUS (3000 + id) and RealEstate (D17), so sibling clones never collide. The container already runs with `--network host`; on Docker Desktop for Mac, host networking must also be on (Settings → Resources → Network).
-- Screens, the feature chat first: the feature chat with preview, overlay and stages, the projects list and switching, a project's main view, the status view, the inbox, the overview, settings and credentials.
-- Output: every screen with stubs, plus the decision log and the design tests, landed on main like any finished chat.
+- First screen: the feature chat with preview, overlay and stages, and the minimal navigation needed to open it. The projects list and switching, a project's main view, status, inbox, overview, settings and credentials remain the frontend roadmap; their full designs do not block Phase 1.
+- Output: the chat screen with stubs, decision log, design tests, PRD and backend slices, landed on main like any finished chat.
 
-**Deliverable:** the whole harness frontend clickable with stubs, and a template whose gate passes.
+**Deliverable:** the chat screen clickable with stubs and its backend slices queued, plus the foundations and a template whose gate passes. Phase 1 builds the usable chat before the remaining screens are designed; those are designed inside v0.1 and implemented in their owning phases.
 
 **Done when**
 
-- [ ] Every screen in `founder-vision.md` can be reached in `packages/ui`, with stub data
+- [ ] The feature chat screen can be reached in `packages/ui`, with stub data, and its PRD and backend slices are queued; the other screen designs are not a Phase 0 gate
 - [ ] `docker compose up` starts the template app + MySQL, and its gate script passes
 - [ ] Event schema v1 is written down and the migrations apply to an empty MySQL
 - [ ] The bootstrap loop has closed at least one harness slice on each engine
@@ -313,6 +313,8 @@ Frontend first, then the backend by the Ralph loop.
 ## Phase 1: Feature chat
 
 Goal: design a feature in the browser, from first message to queued slices, in one chat.
+
+Build the first usable chat (start/stream/stop, preview and selection) before designing the rest of the frontend. Use it to design the remaining screens, including the projects and login flows needed to complete v0.1. This intermediate milestone is not the full Phase 1 release gate.
 
 **Build**
 
