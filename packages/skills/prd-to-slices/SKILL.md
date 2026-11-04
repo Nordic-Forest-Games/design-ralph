@@ -1,6 +1,7 @@
 ---
 name: prd-to-slices
-description: Write a feature's PRD from its locked decisions, stubs and design tests, then cut it into thin vertical slices sized for parallel Ralph loops, and file them as GitHub issues. Use at stage 3 of a feature chat, or when the user wants a PRD, wants a PRD sliced, or wants implementation issues for a feature. Do NOT use while questions are still open: grill first (grill-me).
+description: >-
+  Write a feature's PRD from its locked decisions, stubs and design tests, then cut it into thin vertical slices sized for parallel Ralph loops, and file them as GitHub issues. Use at stage 3 of a feature chat, or when the user wants a PRD, wants a PRD sliced, or wants implementation issues for a feature. Do NOT use while questions are still open: grill first (grill-me).
 ---
 
 # PRD to slices
