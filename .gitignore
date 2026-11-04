@@ -24,3 +24,8 @@ __pycache__/
 
 # shared reference projects (symlink to ../reference-projects, outside git)
 /reference-projects
+
+# bootstrap loop state (shared flow logs under bootstrap/logs/ stay tracked)
+/bootstrap/.*
+/.pi/runtime/
+/.playwright-mcp/
