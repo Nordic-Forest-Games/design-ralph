@@ -16,7 +16,7 @@ For a project I should see the main branch of the app and everything currently b
 
 As soon as I make changes, they are made in the frontend only, with synthesized data stored in `.json` files. No backend work at this stage, just explaining what the user should see.
 
-There should be a /grill-me session in the app (the grill-me skill in the reference projects). It talks me through the entire feature and, as we chat, helps me create the UI for it together, maybe as several prototypes like Claude Design does. The point is getting the UI right first.
+There should be a /grill-me session in the app (the grill-me skill in the reference projects). It talks me through the entire feature and, as we chat, helps me create the UI for it together, with variants as select options in a popup overlay. The point is getting the UI right first.
 
 It should help me make decisions so I don't have to make as many myself. I'm not sure how to do this. Maybe different sets of choices load from a profile, like "fast and dirty, make it work and then we improve it", or "low tech debt", or something else.
 
@@ -83,7 +83,7 @@ INVICTUS was a good mid-level effort that still went fast to develop. Klara was 
 | R6 | Per project, I see main and everything currently in development |
 | R7 | One chat per feature (one PRD). Grill-me, design, tests, PRD and slices all happen in it, as interactive development |
 | R8 | The chat works on the real app at the latest main. New changes are frontend only, with stub data in `.json` files shown as an overlay on top of the real app |
-| R9 | The chat can show several prototypes side by side, as Claude Design does |
+| R9 | Variants are select options in the overlay panel, not prototypes side by side |
 | R10 | Quick changes through agent-made sliders and options in a popup overlay, as in Claude Design |
 | R11 | From the chat and the stub, Playwright tests of the feature's behavior are designed, with their own test data (known inputs and answers). The implementing AI does not write them |
 | R12 | When the chat ends, the frontend is essentially done. The backend build only develops the data source and/or functionality behind it |
