@@ -83,7 +83,7 @@ Pass a CSS value through a custom property on the element, so the rule stays in 
 
 - **Keys look like `<slug>.<what>`.** The panel writes changed values to `tweaks.json` at the app root, which git ignores. Its route is `src/app/design-kit/tweaks/route.ts`, a 404 outside design mode.
 - **`useTweak` is a client hook.** For variants inside a server component, wrap the switch in a small client component.
-- **Expose 2–5 tweaks on each new component**, on the values the user is most likely to nudge: spacing, density, emphasis, and which variant. Never ask the user for a value a tweak could set.
+- **Expose at most two tweaks per box**, on the values the user is most likely to nudge: spacing, density, emphasis. Each tweak is more to build and more to read in the panel. Never ask the user for a value a tweak could set.
 - **Don't feed panel values into the conversation.** The user moves them while you talk, and mixing them up with chat instructions is a known failure. Read `tweaks.json` only when you bake.
 
 ## Bake

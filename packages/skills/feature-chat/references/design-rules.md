@@ -5,7 +5,7 @@ These rules hold for every screen a feature chat builds. Read them once before b
 ## Whose call it is
 
 - **The user's words come first, then the existing system, then your taste.** The system fills gaps; your taste never overrides it. When two of them conflict, say so instead of picking one quietly.
-- **Ask about direction, decide craft yourself.** Changing a shared component or a theme token is direction: report it as a question. Layout inside one screen is craft: decide it, and report the call.
+- **The user decided the structure in the wireframe; you fill one box.** Where a box sits, how big it is and what it holds are theirs. How the items inside it look and are spaced is craft: decide it, and report the call. An element, route, dependency or piece of copy the brief doesn't name is direction, and so is a change to a shared component or a theme token: report it as a question. An addition nobody asked for is a decision taken from the user.
 
 ## Build from the real thing
 
@@ -17,9 +17,11 @@ These rules hold for every screen a feature chat builds. Read them once before b
 
 ## Variants
 
-The first screen of a new surface gets three variants before any critique, as one `select` tweak. They must differ in approach (structure, what comes first, density), not in padding. Showing one design first fixes everyone on it, and generated designs make that measurably worse (CHI 2024, arXiv:2403.11164).
+Build a variant only when the brief asks for one, as one `select` tweak. Variants of structure belong in the wireframe, where they are a few boxes. When you build one, it must differ in approach (what comes first, density), not in padding. Showing one design first fixes everyone on it, and generated designs make that measurably worse (CHI 2024, arXiv:2403.11164).
 
 ## States and copy
+
+These belong to the states pass (1c). Before it, build the success state at desktop width: the user reviews states and mobile in their own pass, and building them earlier is work on boxes that may still change.
 
 - Design all five states: empty, loading, error, partial, success. Generated UI almost always shows only success. Every stub can be switched into each state from the overlay.
 - No dead ends. An error says what went wrong and what to do next, without apologising. An empty screen invites the action that fills it.
@@ -28,7 +30,7 @@ The first screen of a new surface gets three variants before any critique, as on
 ## The floor
 
 Hold these quietly:
-- responsive down to mobile width
+- responsive down to mobile width, in the states pass
 - a visible `:focus-visible` ring
 - `prefers-reduced-motion` respected
 - status never shown by colour alone: add a label, icon or shape too
@@ -49,9 +51,5 @@ If your output shows one of these, you built from a generic default instead of f
 - ALL-CAPS eyebrows above headings, "A · B · C" taglines, trailing "→"
 
 Spend boldness in one place, and cut decoration that doesn't serve the feature.
-
-## Look at it
-
-Screenshot your own render and look at it before you report. A screenshot is for your own critique, never something a check depends on.
 
 Sources: Anthropic's `frontend-design` skill (Sep 2026), and RealEstate AI's `ralph-design` skill with its `quality-floor.md`.

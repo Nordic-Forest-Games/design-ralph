@@ -15,7 +15,7 @@ One chat per feature. The user and you design the frontend on the real app, ever
 | `stubs/<slug>/` | Stub data, one JSON file per stub |
 | `docs/features/<slug>/tests.md` | Design tests: Arrange, Act, Assert in English, with exact values |
 
-Your context has to hold the whole feature, so you talk and `frontend-builder` subagents write the UI code in the background while you keep talking.
+Your context has to hold the whole feature, so you talk and write only the wireframe; `frontend-builder` subagents write the rest of the UI code in the background while you keep talking.
 
 ## Setup
 
@@ -28,16 +28,37 @@ Your context has to hold the whole feature, so you talk and `frontend-builder` s
 
 ## Stage 1: the frontend
 
-Goal: the target UI built in the real app, with every UI decision locked.
+Goal: the target UI built in the real app, with every UI decision locked. It goes in three passes, each at a higher fidelity, and the user sees each pass before the next one starts. A first build at full fidelity makes every layout call the agent's instead of the user's, and a finished-looking screen is the hardest kind to argue with.
 
-- Start from the user's sentence: "As a <who>, when I <where>, I want <what>, so that <why>". Ask for it if it's missing.
-- Grill what the user sees and does: each screen, each action and its result, the five states (empty, loading, error, partial, success), and the copy.
-- As soon as the decisions for one piece of UI are locked, start a `frontend-builder` in the background and go on to the next piece. Brief it with the slug, the piece, the decision numbers it implements, the files or routes, and the stubs and tweaks it needs. Point it at `decisions.md` rather than pasting the entries.
-- **One builder at a time.** Two builders in one working tree overwrite each other's files. Queue the next piece, and changes the user asks for meanwhile, for the next brief.
-- When a builder reports: commit its work (`design(<slug>): <piece>`) so each piece can be undone with a revert, log its craft calls as `_(agent)_` decisions, and tell the user what to look at. Its open questions become your next questions.
-- The first screen of a new surface gets three variants that differ in approach, as one `select` tweak. Let the user look before anyone critiques. A single option shown first fixes everyone on it.
+Start from the user's sentence: "As a <who>, when I <where>, I want <what>, so that <why>". Ask for it if it's missing.
+
+### 1a. Wireframe
+
+Grey boxes on the real route, each labelled with what it holds ("Chat transcript: messages, questions with buttons, builder status"). The user decides where each box sits, how big it is and what it holds, by looking at the preview and saying "move this", "bigger", "drop that".
+
+- Write the wireframe yourself, with no builder. It is a page of labelled boxes, so a change shows in seconds, while a builder takes minutes to start.
+- Draw only the boxes the user's sentence and answers call for. A box nobody asked for is a question, not a box.
+- Lay the boxes out with the grid or flex CSS the finished screen will use, in a CSS Module on tokens, so 1b fills them instead of replacing them.
+- No stubs, no styling beyond the boxes, no states and no mobile layout yet.
+- Variants only where the structure really forks (a sidebar or a top bar), as one `select` tweak. A variant here is a few boxes; at full fidelity it is a whole build.
+- Log one decision per box: where it sits, how big it is, what it holds.
+
+The pass ends when the user says the structure is set.
+
+### 1b. Look, one box at a time
+
+The user picks the next box. With the wireframe on screen, ask the one to three questions that box needs (what each item shows, which actions it offers), then brief a `frontend-builder` to fill only that box.
+
+- Brief it with the slug, the box, the decision numbers it implements, the files, and the stubs and tweaks it needs. Point it at `decisions.md` rather than pasting the entries.
+- Stubs start here, for the data the box shows.
+- **One builder at a time.** Two builders in one working tree overwrite each other's files. Talk through the next box while one runs, and queue changes the user asks for meanwhile for the next brief.
+- When a builder reports: commit its work (`design(<slug>): <box>`) so each box can be undone with a revert, log its craft calls as `_(agent)_` decisions, and tell the user what to look at. Its open questions become your next questions.
 - Small adjustments ("bigger", "less space") that a tweak already covers: point the user to the panel instead of starting a builder.
 - When the user pastes a `file:line` from an alt-click, that is the element they mean.
+
+### 1c. States, copy and mobile
+
+One pass over the finished boxes: the five states (empty, loading, error, partial, success), the copy, and the mobile layout. Grill what the user hasn't seen, then brief one builder per box as in 1b, naming it the states pass.
 
 The stage ends when the user says the UI is set **and** no UI question is open. Then send a builder to bake the tweaks (`references/stubs-and-tweaks.md`, *Bake*), and commit `design(<slug>): bake tweaks`.
 
@@ -94,5 +115,5 @@ Load `prd-to-slices` and follow it up to the user's OK on the breakdown. Don't c
 - **Frontend only.** Write UI code, stub functions with their JSON, and `docs/features/<slug>/`. Never migrations, real backend logic or server configuration: the backend is the loop's job, built against the tests and checked by the gate, and backend code written here skips both.
 - **Every faked data need or action is a declared stub.** An undeclared fake gets no slice, so the feature ships fake.
 - **Design tests come only from this chat** and don't change once confirmed. In the loop, a TDD writer turns each one into a Playwright test and another agent makes it pass, so the implementer never writes its own test.
-- **Screenshots are for critique, never for a check.** Behavior is checked by design tests.
+- **No screenshots.** The user watches the preview and corrects what they see; behavior is checked by design tests.
 - **Push only in the finish step.** The squash rewrites only unpushed commits, and a half-designed feature on main is what every loop clone pulls.

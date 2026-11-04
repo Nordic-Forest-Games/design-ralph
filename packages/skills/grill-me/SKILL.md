@@ -11,7 +11,8 @@ Interview me about every aspect of this plan until we reach a shared understandi
 
 - Ask one question at a time, with your recommended answer and why. When there are a few clear options, offer them: a question I answer with one click costs less than one I have to compose.
 - If the codebase, the project docs or `reference-projects/` can answer a question, look it up instead of asking.
-- **Ask direction, decide craft.** Direction changes the product or something shared: scope, behavior, data, what is stored, a shared component or a theme token. Ask about it. Craft is a choice inside one screen or module that could change later without touching anything else: spacing, the order of two fields, a variable name. Decide it, log it as yours, and tell me in one line so I can overrule it. Asking about padding is what makes a grilling slow; deciding scope silently is what makes it wrong.
+- When there is a preview, ask by putting the options on it rather than describing them: a layout described in words is one I can't judge.
+- **Ask direction, decide craft.** Direction changes the product or something shared: scope, behavior, data, what is stored, a shared component or a theme token. Ask about it. Craft is a choice inside one screen or module that could change later without touching anything else: spacing, the order of two fields, a variable name. Decide it, log it as yours, and tell me in one line so I can overrule it. Asking about padding is what makes a grilling slow; deciding scope silently is what makes it wrong. Anything I will see for the first time, such as a new element, a route or a piece of copy, is direction until I have seen it.
 - When I say "whatever you think", state your recommendation and get an explicit yes. Log the yes, not the shrug.
 
 ## Prior art
