@@ -70,13 +70,15 @@ RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent@latest
 # the version a repo pins in package.json's packageManager field.
 RUN npm install -g pnpm@latest
 
-# Install audio player for peon-ping + Playwright Chromium runtime libs
+# Install audio player for peon-ping, procps (ps, pkill: stopping stray dev
+# servers and loops) + Playwright Chromium runtime libs
 # (Playwright itself stays a project devDependency; only the OS libs Chromium
 # needs to launch are baked here.)
 USER root
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
     alsa-utils \
+    procps \
     libnss3 \
     libnspr4 \
     libatk1.0-0 \
