@@ -1,0 +1,75 @@
+.list {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height);
+  margin: 0;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+  transition-property: color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+.tab:hover:not([data-disabled]),
+.tab[data-active] {
+  color: var(--color-text);
+}
+
+/* Inset, so the scrolling list doesn't clip it. */
+.tab:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+.tab[data-disabled] {
+  color: var(--color-text-subtle);
+  cursor: not-allowed;
+}
+
+/* The active tab is marked by this bar and by its brighter text, not by colour alone. */
+.indicator {
+  position: absolute;
+  bottom: 0;
+  left: var(--active-tab-left);
+  z-index: -1;
+  width: var(--active-tab-width);
+  height: 2px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  transition-property: left, width;
+  transition-duration: var(--duration-normal);
+  transition-timing-function: var(--ease-out);
+}
+
+.panel {
+  padding-top: var(--space-4);
+  outline: 0;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}

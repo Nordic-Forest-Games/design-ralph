@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+.env*.local
+
+# design mode: tweak values are baked before a feature lands, so main never holds them
+tweaks.json

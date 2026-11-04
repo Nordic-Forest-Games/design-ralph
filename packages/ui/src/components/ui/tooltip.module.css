@@ -1,0 +1,29 @@
+.positioner {
+  z-index: var(--z-popover);
+}
+
+/* Inverted, so it reads as a label rather than a panel in both themes. */
+.popup {
+  max-width: min(16rem, var(--available-width));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  box-shadow: var(--shadow-md);
+  transform-origin: var(--transform-origin);
+  transition-property: opacity, scale;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.96;
+}
+
+.popup[data-instant] {
+  transition-property: none;
+}
