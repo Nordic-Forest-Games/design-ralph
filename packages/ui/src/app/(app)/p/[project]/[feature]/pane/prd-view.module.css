@@ -1,0 +1,48 @@
+.prd {
+  max-width: 52rem;
+  min-width: 0;
+}
+
+.slices {
+  margin-top: var(--space-5);
+}
+
+.heading {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+}
+
+.wrap {
+  composes: tableWrap from "../shared/markdown.module.css";
+}
+
+.table {
+  composes: table from "../shared/markdown.module.css";
+}
+
+/* The title is the row's header, but it reads as content, not as a column heading. */
+.table tbody th {
+  background: none;
+  color: var(--color-text);
+  font-weight: var(--weight-normal);
+  white-space: normal;
+}
+
+.key {
+  margin-right: var(--space-2);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Why a person is needed: a second line under the title, in the title's column. */
+.reason {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.numbers {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

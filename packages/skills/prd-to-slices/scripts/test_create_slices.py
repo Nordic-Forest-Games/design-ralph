@@ -151,6 +151,21 @@ class CreateSlicesTest(unittest.TestCase):
         self.assertIn(fragment, result.stderr)
         self.assertEqual(self.gh_calls(), [])
 
+    # App inside a package
+
+    def test_feature_in_a_package_reads_there_and_renders_repo_paths(self) -> None:
+        package = self.root / "packages" / "ui"
+        package.mkdir(parents=True)
+        (self.root / "docs").rename(package / "docs")
+        (self.root / "stubs").rename(package / "stubs")
+        self.feature = package / "docs" / "features" / SLUG
+        self.spec = self.feature / "slices.toml"
+        result = self.run_cli("--out", str(self.out))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        body = (self.out / "slice01.md").read_text(encoding="utf-8")
+        self.assertIn(f"`packages/ui/docs/features/{SLUG}/prd.md`", body)
+        self.assertIn(f"then delete `packages/ui/stubs/{SLUG}/get-totals.json`.", body)
+
     # Preview
 
     def test_preview_renders_each_slice_without_github(self) -> None:

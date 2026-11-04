@@ -1,0 +1,238 @@
+slug = "001-feature-chat-screen"
+
+[[slice]]
+key = 1
+title = "MySQL foundation, paths, registry and test seed step"
+type = "AFK"
+blocked_by = []
+decisions = [86, 98, 109, 110, 111, 113, 114]
+stories = [25]
+what = "Give the harness a database and the shared pieces every later slice builds on. Add a repo-root `compose.yaml` with a MySQL 8.4 service on host port 3306 + RALPH_LOOP_ID and a root `pnpm db:up`. In `packages/ui`: add the `mysql2` and `smol-toml` dependencies; a `server-only` connection module reading `DATABASE_URL`; numbered `.sql` migrations under `packages/ui/migrations/` with a runner that applies them in order and records each in `schema_migration` (`pnpm --filter @harness/ui db:migrate`); the first migration creating `project` (slug, repo), `feature` (project, number, slug, title, chat session id, created) and `chat_event` (feature, sequence, kind, JSON payload, created). Add the paths module mapping a `FeatureRef` to its working tree under `HARNESS_DATA_DIR` (D98), and the in-memory process registry on `globalThis` (D114) with typed slots for a feature's chat process, preview process and port, and SSE connections, left empty here. Make design tests run against a throwaway migrated database created in Playwright global setup (turn off `reuseExistingServer`, which would reuse a server without that database), and add `tests/design/seed.ts` with a reset helper (D113). Make `pnpm gate`, in the root and in `packages/ui`, bring MySQL up first, and give CI (`.github/workflows/ci.yml`) a MySQL 8.4 service (`docker compose up -d --wait` is idempotent), give the compose port a `${RALPH_LOOP_ID:-0}` fallback, and git-ignore `packages/ui/data/`. Vitest collects only `src/**` and `scripts/**`, so put the tests there. Document `db:up`, `db:migrate` and `DATABASE_URL` in `packages/ui/CLAUDE.md`'s commands table."
+before = "The chat screen runs on stubs; the repo has no database."
+after = "Later slices add rows to these tables, extend the seed step, and fill the registry's slots."
+stubs = []
+design_tests = []
+acceptance = [
+  "A Vitest test applies the migrations to an empty database, then applies them again with no change, and finds the three tables and `schema_migration` with one row per file.",
+  "A Vitest test of the paths module maps `{ project: 'demo', feature: '001-a-b-c' }` to `<HARNESS_DATA_DIR>/projects/demo/features/001-a-b-c` and defaults `HARNESS_DATA_DIR` to `./data`.",
+  "A Vitest test shows the registry returns the same instance across two imports.",
+  "`pnpm gate` passes with the design tests running against the throwaway database.",
+]
+mocks = "None: tests use the compose MySQL with a throwaway database per test file."
+prior = [
+  "Colocated Node script tests — `packages/ui/scripts/check-css.test.ts` — the shape for the runner's tests.",
+  "Design test server in real mode — `packages/ui/playwright.config.ts` — add global setup and the database URL to its `webServer.env`.",
+  "Server-only data module — `packages/ui/src/lib/auth/session.ts` — starts with `import 'server-only'`.",
+]
+
+[[slice]]
+key = 2
+title = "Features in the database and harness:add-feature"
+type = "AFK"
+blocked_by = [1]
+decisions = [7, 88, 93, 94, 95, 98, 106, 107, 108]
+stories = [1, 2, 3, 25, 26]
+what = "Make the chat screen's route and `/` resolve real features. Replace `getFeature` (the `feature` row by project and feature slug, its title, or null) and `getLatestFeature` (the feature with the latest `chat_event`, else the newest by creation, or null), keeping `requireSession()` first. Add `pnpm --filter @harness/ui harness:add-feature <project> <repo> <feature>`: insert the project once (slug, repo path or URL) and the feature (number from its slug, title from the slug's words), clone the repo at main into the working tree (D98), install with the app's package manager, create `preview_<project>_<number>` and run the app's migrate and seed scripts against it (D95). Refuse a duplicate feature or a slug that isn't three digits plus at least three words, with a one-line error. Extend `tests/design/seed.ts` with a helper that adds a project and a feature with an empty working tree."
+before = "The developer runs harness:add-feature in a terminal, or opens a chat URL."
+after = "`/` redirects to the feature's chat, and the chat screen finds its feature; an unknown URL shows the 404."
+stubs = ["001-feature-chat-screen/get-feature", "001-feature-chat-screen/get-latest-feature"]
+design_tests = []
+acceptance = [
+  "A Vitest test: with features A (created first, one chat_event an hour ago) and B (created later, none), `getLatestFeature` returns A; with no chat_event at all it returns B; with no features it returns null.",
+  "A Vitest test: `getFeature` returns the title for a known project and feature and null for an unknown one.",
+  "A Vitest test runs `harness:add-feature demo <local bare repo> 001-greeting-banner-text` and finds the rows, the cloned working tree and the preview database; a second run fails with a one-line error and changes nothing.",
+  "A Vitest test shows both functions throw \"You're signed out. Sign in again to keep going.\" when `getSession()` returns null.",
+]
+mocks = "The project repo is a local bare git repo created by the test. Its package.json scripts for install, migrate and seed are fixtures that only touch a marker file."
+prior = [
+  "The stubbed functions and their types — `packages/ui/src/lib/features/feature.ts`, `packages/ui/src/lib/features/types.ts` — replace the bodies, keep the signatures.",
+  "Access check — `packages/ui/src/lib/features/access.ts` — `requireSession()` stays the first line.",
+  "Colocated script tests — `packages/ui/scripts/check-css.test.ts`.",
+]
+
+[[slice]]
+key = 3
+title = "Records tabs read the working tree"
+type = "AFK"
+blocked_by = [1]
+decisions = [14, 15, 16, 17, 18, 19, 36, 38, 39, 73, 87, 112]
+stories = [7, 8, 9, 10, 11]
+what = "Make the Decisions, Tests and PRD tabs show the feature's real files. Replace `getDecisions`, `getDesignTests` and `getPrd` with parsers over the working tree (paths module): `docs/features/<feature>/decisions.md` (entries starting `**D<n>.**`, with `Q:`, `→ A:` and `→ Why:` parts, `_(agent)_` as `byAgent`), `tests.md` (sections starting `## T<n>.` with `**Arrange:**`, `**Act:**`, `**Assert:**`, title verbatim per D36), and `prd.md` plus `slices.toml` (parsed with `smol-toml`; each slice's key, title, type, `hitl_reason`, design tests and blockers). A missing file is the empty state (empty list, or null PRD); a missing `slices.toml` beside a `prd.md` gives `slices: []`; an unreadable or malformed file throws, which the tab shows as its error."
+before = "The developer opens a feature's chat."
+after = "Switching to Decisions, Tests or PRD shows the files as the agent last wrote them."
+stubs = ["001-feature-chat-screen/get-decisions", "001-feature-chat-screen/get-design-tests", "001-feature-chat-screen/get-prd"]
+design_tests = []
+acceptance = [
+  "A Vitest test parses a decisions.md with a user entry, an `_(agent)_` entry and a multi-line answer into `Decision[]` with the exact question, answer, why and `byAgent`.",
+  "A Vitest test parses a tests.md with two tests into `DesignTest[]` with titles verbatim and the three parts.",
+  "A Vitest test parses prd.md + a slices.toml with an AFK and a HITL slice blocked by `#118` into `Prd`, including `hitlReason`; without slices.toml it returns `slices: []`.",
+  "A Vitest test: each function returns the empty state when its file is missing and throws on a malformed file.",
+]
+mocks = "Files are written to a temporary HARNESS_DATA_DIR by the test."
+prior = [
+  "The record types and stubs — `packages/ui/src/lib/features/records.ts`, `packages/ui/src/lib/features/types.ts`.",
+  "A real parser of the same files — `packages/skills/prd-to-slices/scripts/create-slices.py` (`parse_decisions`, `parse_tests`) — mirror its patterns.",
+  "The file formats — `packages/ui/docs/features/001-feature-chat-screen/decisions.md`, `tests.md`, `prd.md`, `slices.toml` — use them as test fixtures.",
+]
+
+[[slice]]
+key = 4
+title = "Preview runtime on local processes"
+type = "AFK"
+blocked_by = [1]
+decisions = [21, 37, 57, 66, 72, 76, 85, 90, 95, 100, 101, 114]
+stories = [4, 5, 6]
+what = "Run each feature's preview as a local `next dev`. Add a `PreviewRuntime` interface and its local-process implementation: start `next dev` in the working tree with `DESIGN_MODE=1`, a free port from the pool of 100 at 5100 + RALPH_LOOP_ID × 100, the preview database's URL (D95) and `DESIGN_KIT_PARENT_ORIGIN` set to the harness's origin; record the process and port in the registry. Status is `starting` until the port answers HTTP, `running` with `http://<harness host>:<port>` as the URL, or `failed` with the last non-empty stderr line, or \"Didn't answer on port <port> within 60 s.\" (D101). Replace `getPreview` (returns the status, starting the preview if none runs) and `restartPreview` (stop if running, start again, possibly on another port). Free a port when its process exits."
+before = "The developer opens a feature's chat; the Preview tab is selected."
+after = "The tab shows Starting the preview…, then the app in the iframe, or the failed view with Restart preview."
+stubs = ["001-feature-chat-screen/get-preview", "001-feature-chat-screen/restart-preview"]
+design_tests = []
+acceptance = [
+  "A Vitest test starts the runtime with a stand-in server and sees `starting`, then `running` with the pool's first port.",
+  "A Vitest test with a stand-in that prints `Error: Cannot find module 'next'` to stderr and exits sees `failed` with exactly that line; one that never listens sees the 60-second message (fake timers).",
+  "A Vitest test: two features get different ports; after one stops, its port is handed out again.",
+  "A Vitest test: `restartPreview` on a running preview ends the old process and returns `starting`.",
+]
+mocks = "`next dev` is replaced by a small Node script that listens on the given port, or fails, as the test chooses; the command is injectable."
+prior = [
+  "The preview stubs and `FeaturePreview` — `packages/ui/src/lib/features/preview.ts`, `packages/ui/src/lib/features/types.ts`.",
+  "The kit's parent-origin env var — `packages/design-kit/src/server.tsx`, `packages/design-kit/src/pick.ts`.",
+]
+
+[[slice]]
+key = 5
+title = "Chat sessions on the scripted engine"
+type = "AFK"
+blocked_by = [1]
+decisions = [27, 58, 59, 60, 65, 80, 86, 92, 96, 102, 104, 106, 114]
+stories = [12, 14, 15, 22]
+what = "Run a feature's chat through an engine and record it. Add the engine interface (start in a working tree, resume a session id, send a user message, interrupt, answer a permission request by its request id, and a stream of events) and the scripted engine (D102): answers listed user messages, matched on the typed text, with listed text, can keep a turn open until interrupted, and emits the same event shapes as Claude's stream-json. Add the session manager: one engine process per feature in the registry, started on the first need; it writes user messages (the first prefixed `/feature-chat <feature>: `, picks appended as `Picked: <component> (<file:line>)` lines), queues them while a turn runs, sends `interrupt` on stop, and appends every user action and engine event to `chat_event` in order, storing the session id on the feature row. Replace `getChatState`, `sendMessage` (server-side limits from `limits.ts`) and `stopTurn`. Extend `tests/design/seed.ts` so a test selects the scripted engine and its script for a feature."
+before = "The developer types a message in the composer and presses Enter."
+after = "The message reaches the agent and every event is in chat_event, ready for the transcript."
+stubs = ["001-feature-chat-screen/get-chat-state", "001-feature-chat-screen/send-message", "001-feature-chat-screen/stop-turn"]
+design_tests = []
+acceptance = [
+  "A Vitest test: the first message \"Hello\" reaches the scripted engine as `/feature-chat 001-greeting-banner-text: Hello`, the second as typed, and a message with one pick ends with `Picked: AppLayout (packages/ui/src/app/(app)/layout.tsx:17)`.",
+  "A Vitest test: a message sent while a turn runs returns `queued: true` and reaches the engine after the turn's result; `getChatState` reports `turnRunning` true, then false.",
+  "A Vitest test: `stopTurn` mid-turn interrupts the scripted engine and the next message still reaches the same session; `stopTurn` when idle succeeds and does nothing.",
+  "A Vitest test: `sendMessage` refuses 10,001 characters and 11 picks with the exact messages from `limits.ts`, and writes nothing to chat_event.",
+  "A Vitest test: chat_event holds the user rows and engine events in sequence order.",
+]
+mocks = "The scripted engine is the only engine here; the Claude CLI engine is slice 7."
+prior = [
+  "The composer stubs and types — `packages/ui/src/lib/features/composer.ts`, `composer-actions.ts`, `types.ts`.",
+  "Limits — `packages/ui/src/lib/features/limits.ts` — reuse `sendMessageLimitError`.",
+  "The transport's events and control requests — `AI-Info/implementation-plans/harness-build-plan.md`, Phase 1 *Chat sessions* and *Chat transport spike*.",
+]
+
+[[slice]]
+key = 6
+title = "Transcript folded from chat events"
+type = "AFK"
+blocked_by = [5]
+decisions = [23, 24, 25, 30, 42, 48, 51, 78, 86, 99]
+stories = [12, 14, 16, 17, 18]
+what = "Replace `getTranscript`: read the feature's `chat_event` rows in sequence and fold them into `TranscriptEntry`s per D99 — user messages (with picks, queued until the engine took them up, without D96's prefix), agent messages (unfinished `writing` while the turn is open, `stopped` when it was interrupted), builder entries from `frontend-builder` subagent starts and their task events (running, done, failed with the reason, stopped when the session ended first, with `elapsedSeconds`), question entries from `AskUserQuestion` permission requests (answered once an answer row exists), and work entries grouping consecutive other tool uses between two messages. Text deltas are not stored."
+before = "The developer opens or reloads a feature's chat."
+after = "The transcript shows the whole conversation so far, in order."
+stubs = ["001-feature-chat-screen/get-transcript"]
+design_tests = []
+acceptance = [
+  "A Vitest test per D99 rule folds recorded event rows into the expected entries: a user message with a pick, a finished and an interrupted agent message, a builder that is done, one that failed with its reason and one stopped by a session end, an open and an answered question, and a work entry of three steps.",
+  "A Vitest test: the first user message shows its typed text without the `/feature-chat` prefix.",
+]
+mocks = "Event rows are inserted directly; the scripted engine from slice 5 records realistic ones for one test."
+prior = [
+  "The transcript types — `packages/ui/src/lib/features/types.ts` (`TranscriptEntry` and its members), `packages/ui/src/lib/features/transcript.ts`.",
+  "Example entries — `packages/ui/stubs/001-feature-chat-screen/get-transcript.json` — the shapes the UI renders (not test data).",
+]
+
+[[slice]]
+key = 7
+title = "Claude CLI engine"
+type = "AFK"
+blocked_by = [5]
+decisions = [85, 89, 96, 97, 99]
+stories = [12, 15, 16]
+what = "Implement the engine interface on the Claude Code CLI: spawn `claude -p --input-format stream-json --output-format stream-json --permission-prompt-tool stdio` with partial messages on, in the working tree, on the host's login; write user messages and `interrupt` control requests to stdin; answer `can_use_tool` requests with `updatedInput`; parse stdout lines into the interface's events (text deltas, assistant messages, tool uses, `task_started`/`task_notification`, permission requests, results, the session id); resume with `--resume <session id>`. Make it the default engine for features the seed step didn't set to scripted."
+before = "A feature's chat starts or resumes."
+after = "The real agent answers in the chat, and the session manager records its events as for the scripted engine."
+stubs = []
+design_tests = []
+acceptance = [
+  "A Vitest test runs the engine against a fake `claude` on PATH that replays recorded stream-json lines, and gets the expected events in order, including a text delta, a tool use, a task start and notification, a permission request and a result with the session id.",
+  "A Vitest test checks the exact argv, including `--resume <id>` when resuming, and that an interrupt writes the control request line.",
+]
+mocks = "`claude` is a fake executable on PATH replaying recorded lines; no test calls a real model."
+prior = [
+  "Flags, control requests and observed events — `AI-Info/implementation-plans/harness-build-plan.md`, Phase 1 *Chat sessions* and *Chat transport spike*.",
+  "The fake-executable-on-PATH test pattern — `packages/skills/prd-to-slices/scripts/test_create_slices.py` (its `gh` stub).",
+]
+
+[[slice]]
+key = 8
+title = "Live updates over SSE"
+type = "AFK"
+blocked_by = [2, 6]
+decisions = [27, 42, 56, 60, 65, 78, 89, 114]
+stories = [12, 13, 14, 15]
+what = "Make the chat screen update without a reload. Add an SSE route under the chat's route that, per open tab, streams the feature's text deltas, new or changed transcript entries, and `ChatState` changes from the session manager, and registers the connection in the registry. Subscribe the existing client components (`shared/chat-session.tsx`, `chat/transcript-frame.tsx`, the composer) so a streaming agent message grows in place with Writing…, new entries append, queued labels clear, and Stop shows and hides with the turn; optimistic messages reconcile with the stored ones. Turn T1 and T2 green."
+before = "The developer sends a message and waits for the reply."
+after = "The reply streams in; Stop and queued messages behave as the user sees them in T2."
+stubs = []
+design_tests = [1, 2]
+acceptance = [
+  "T1 and T2 pass in real mode.",
+  "A Vitest test of the SSE route: a subscriber receives a delta, an entry and a chat-state event, in order, for its feature only.",
+]
+mocks = "The scripted engine, selected and scripted by the seed step."
+prior = [
+  "The client components to subscribe — `packages/ui/src/app/(app)/p/[project]/[feature]/shared/chat-session.tsx`, `chat/transcript-frame.tsx`, `composer/composer.tsx`.",
+  "Route handlers in this Next.js — read `node_modules/next/dist/docs/` for route handlers and streaming responses before writing the route.",
+]
+
+[[slice]]
+key = 9
+title = "Answer the agent's questions"
+type = "AFK"
+blocked_by = [6]
+decisions = [23, 43, 44, 48, 52, 64, 100]
+stories = [16]
+what = "Replace `answerQuestion`: validate the answer against the question entry (only its options; `Other` text 1 to 10,000 characters), record it as an answer row in chat_event, and once every question of the permission request has an answer, answer the engine's pending request with `updatedInput.answers` keyed by question text (several labels joined for multi-select, plus the Other text). A request that is no longer pending, or a question answered already, fails with D48's message."
+before = "The agent asks a question; the card shows its options."
+after = "The card collapses to the answer and the agent continues its turn."
+stubs = ["001-feature-chat-screen/answer-question"]
+design_tests = []
+acceptance = [
+  "A Vitest test with the scripted engine asking two questions in one request: answering the first records it and sends nothing; answering the second sends `updatedInput.answers` with both, keyed by question text.",
+  "A Vitest test: an option not in the question, empty Other text, and a second answer are refused; a gone request fails with \"The agent isn't waiting for this answer any more. Send it as a message instead.\"",
+  "A Vitest test: a multi-select answer with two labels and Other text reaches the engine with all three.",
+]
+mocks = "The scripted engine, scripted to raise an AskUserQuestion permission request."
+prior = [
+  "The question types and stub — `packages/ui/src/lib/features/transcript.ts`, `transcript-actions.ts`, `types.ts` (`QuestionEntry`, `AnswerQuestionInput`).",
+  "Answer shape — `AI-Info/implementation-plans/harness-build-plan.md`, Phase 1 *Chat sessions* (`updatedInput.answers`, keyed by question text).",
+]
+
+[[slice]]
+key = 10
+title = "Reconnect, resume and idle stop"
+type = "AFK"
+blocked_by = [4, 7, 8]
+decisions = [57, 67, 81, 89, 91, 114]
+stories = [5, 20, 23]
+what = "Keep a chat alive across drops and stop what nobody uses. When a feature's chat process exits unexpectedly, set its connection to `reconnecting` and resume it with `--resume <session id>`; if that fails, `disconnected`. Replace `reconnectChat` (start the resume, return `reconnecting` at once). Messages sent meanwhile stay queued and go out once connected. Stream connection and preview status changes over the SSE route too. Idle stop: after 10 minutes with no SSE connection, no running turn and no running builder, stop the feature's chat process and preview; opening the chat starts both again (preview `starting`, chat resumed)."
+before = "The chat process has crashed, or the developer left the chat for a while."
+after = "The banner shows reconnecting, then disappears; or after idling, the next open starts the preview and resumes the chat."
+stubs = ["001-feature-chat-screen/reconnect-chat"]
+design_tests = []
+acceptance = [
+  "A Vitest test kills the scripted engine's process: the state goes `reconnecting`, the session resumes with the same id, and a message queued meanwhile reaches it.",
+  "A Vitest test where resume fails ends `disconnected`; `reconnectChat` then returns `reconnecting` and succeeds on the next try.",
+  "A Vitest test with fake timers: with no SSE connection and nothing running, both processes stop after 10 minutes and not before; a running builder or an open connection prevents it.",
+]
+mocks = "The scripted engine and the stand-in preview server; fake timers for the idle clock."
+prior = [
+  "Resume behavior and the no-idle-stop-while-a-task-runs rule — `AI-Info/implementation-plans/harness-build-plan.md`, Phase 1 *Chat sessions*.",
+  "The connection banner's states — `packages/ui/src/app/(app)/p/[project]/[feature]/composer/connection-banner.tsx`.",
+]

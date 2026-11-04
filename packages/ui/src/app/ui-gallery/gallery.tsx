@@ -1,6 +1,7 @@
 'use client'
 import { type ReactNode, useState } from 'react'
 import {
+  Badge,
   Button,
   Checkbox,
   Combobox,
@@ -22,6 +23,8 @@ import {
   PopoverTrigger,
   Select,
   type SelectItem,
+  Skeleton,
+  Spinner,
   Switch,
   Tab,
   Tabs,
@@ -116,6 +119,44 @@ function Gallery() {
             Disabled
           </Button>
         </Row>
+      </Section>
+
+      <Section
+        name="Badge"
+        note="accent · neutral · success · warning · danger, always with a text label"
+      >
+        <Row>
+          <Badge tone="accent">agent</Badge>
+          <Badge tone="neutral">AFK</Badge>
+          <Badge tone="success">Done</Badge>
+          <Badge tone="warning">HITL</Badge>
+          <Badge tone="danger">Failed</Badge>
+        </Row>
+      </Section>
+
+      <Section
+        name="Spinner"
+        note="sm sits in a status row at icon size, md stands alone; always beside a text label"
+      >
+        <Row>
+          <Spinner />
+          <Spinner size="md" />
+        </Row>
+      </Section>
+
+      <Section
+        name="Skeleton"
+        note="grey bars in the shape of what is loading; sized by the caller, always beside a text label"
+      >
+        <div className={styles.skeletonDemo}>
+          <Skeleton className={styles.skeletonTitle} />
+          <Skeleton />
+          <Skeleton />
+          <Skeleton className={styles.skeletonShort} />
+        </div>
+        <div className={styles.skeletonDemo}>
+          <Skeleton className={styles.skeletonControl} />
+        </div>
       </Section>
 
       <Section name="Field" note="Input and Textarea, with description, error and disabled">

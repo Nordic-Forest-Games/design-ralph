@@ -32,6 +32,7 @@ class Slice(TypedDict):
 class Feature(TypedDict):
     slug: str
     root: Path
+    prefix: str  # the app root relative to the repo root, "" or "packages/ui/"
     decisions: dict[int, str]
     stories: dict[int, str]
     tests: dict[int, str]
@@ -103,6 +104,14 @@ def repo_root(spec_path: Path) -> Path:
     return Path(result.stdout.strip())
 
 
+def app_root(spec_path: Path) -> Path:
+    """The app holding docs/features/<slug>/: the repo root, or a package inside it."""
+    feature_dir = spec_path.resolve().parent
+    if feature_dir.parent.name == "features" and feature_dir.parent.parent.name == "docs":
+        return feature_dir.parent.parent.parent
+    return repo_root(spec_path)
+
+
 def parse_decisions(text: str) -> dict[int, str]:
     """Entries start with **D<n>.** and run to the next entry or heading."""
     return {
@@ -135,7 +144,7 @@ def parse_tests(text: str) -> dict[int, str]:
 
 
 def read_feature(spec_path: Path, slug: str) -> Feature:
-    root = repo_root(spec_path)
+    root = app_root(spec_path)
     feature_dir = root / "docs" / "features" / slug
     files = {name: feature_dir / name for name in ("decisions.md", "prd.md")}
     for path in files.values():
@@ -147,8 +156,9 @@ def read_feature(spec_path: Path, slug: str) -> Feature:
         for path in stub_dir.rglob("*.json")
     } if stub_dir.is_dir() else set()
     tests_path = feature_dir / "tests.md"
+    prefix = root.relative_to(repo_root(spec_path)).as_posix()
     return Feature(
-        slug=slug, root=root,
+        slug=slug, root=root, prefix="" if prefix == "." else f"{prefix}/",
         decisions=parse_decisions(files["decisions.md"].read_text(encoding="utf-8")),
         stories=parse_stories(files["prd.md"].read_text(encoding="utf-8")),
         tests=parse_tests(tests_path.read_text(encoding="utf-8")) if tests_path.is_file() else {},
@@ -281,12 +291,12 @@ def issue_title(slug: str, item: Slice) -> str:
 
 def render_slice(item: Slice, feature: Feature, numbers: dict[int, int]) -> str:
     """Render the issue body. The '## Blocked by' block keeps the format the loop's picker parses."""
-    slug = feature["slug"]
+    slug, prefix = feature["slug"], feature["prefix"]
     blocked = ", ".join(blocked_refs(item, numbers))
     slice_type = f"HITL — {item['hitl_reason']}" if item["type"] == "HITL" else item["type"]
     stubs = "\n".join(
         f"- `{stub}`: replace the body of the function that calls `stub('{stub}')`, "
-        f"then delete `stubs/{stub}.json`."
+        f"then delete `{prefix}stubs/{stub}.json`."
         for stub in item["stubs"]
     ) or "None: this slice replaces no stub."
     tests = "\n\n".join(
@@ -300,8 +310,8 @@ def render_slice(item: Slice, feature: Feature, numbers: dict[int, int]) -> str:
     )
     return "\n".join([
         "## Parent PRD", "",
-        f"`docs/features/{slug}/prd.md`, with the full decision log in "
-        f"`docs/features/{slug}/decisions.md`.", "",
+        f"`{prefix}docs/features/{slug}/prd.md`, with the full decision log in "
+        f"`{prefix}docs/features/{slug}/decisions.md`.", "",
         "## What to build", "", item["what"], "",
         "## Stubs to replace", "", stubs, "",
         "## Design tests to turn green", "", tests, "",
@@ -458,7 +468,7 @@ HELP = """Workflow
 Run from the app repo; the spec must be inside it. Needs Python 3.11+, git,
 and gh authenticated for the repo (gh auth status).
 
-What it reads (from the repo root)
+What it reads (from the app root: the directory holding docs/features/, the repo root or a package)
   docs/features/<slug>/decisions.md   entries starting **D<n>.**
   docs/features/<slug>/prd.md         stories numbered at line start: "3. As a ..."
   stubs/<slug>/**/*.json              stub ids: <slug>/<path without .json>

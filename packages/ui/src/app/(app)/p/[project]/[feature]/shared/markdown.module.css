@@ -1,0 +1,135 @@
+.prose {
+  min-width: 0;
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+.prose h1 {
+  font-size: var(--text-xl);
+}
+
+.prose h2 {
+  font-size: var(--text-lg);
+}
+
+.prose h3,
+.prose h4 {
+  font-size: var(--text-md);
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote {
+  margin: 0 0 var(--space-3);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: var(--space-5);
+}
+
+.prose li + li {
+  margin-top: var(--space-1);
+}
+
+.prose blockquote {
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.prose hr {
+  margin: var(--space-5) 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.prose pre {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-sunken);
+}
+
+.prose code,
+.inline code {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-sunken);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+
+/* GFM tables scroll sideways instead of squeezing their columns. */
+.tableWrap {
+  margin: 0 0 var(--space-3);
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Chat scale: after the rules above, so it wins at equal specificity. */
+.compact h1,
+.compact h2,
+.compact h3,
+.compact h4 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-md);
+}
+
+.compact p,
+.compact ul,
+.compact ol,
+.compact blockquote,
+.compact pre,
+.compact .tableWrap {
+  margin-bottom: var(--space-2);
+}
+
+.compact > :last-child {
+  margin-bottom: 0;
+}

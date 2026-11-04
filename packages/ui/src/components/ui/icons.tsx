@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 
-/* Small 16px glyphs the ui components draw with. Internal: not exported from the index. */
+/* Small 16px glyphs the ui components draw with. Screens take them from the index. */
 
 type IconProps = ComponentProps<'svg'>
 

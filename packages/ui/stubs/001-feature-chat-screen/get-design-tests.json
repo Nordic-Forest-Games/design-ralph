@@ -1,0 +1,52 @@
+{
+  "success": [
+    {
+      "number": 1,
+      "title": "Lines add up into the total (D1, D2, D6)",
+      "arrange": "Invoice 1042 has no lines.",
+      "act": "On `/invoices/1042`, type \"Design\" in Description and \"1500\" in Amount, and press \"Add line\". Then type \"Hosting\" and \"200\", press \"Add line\", and reload.",
+      "assert": "The lines read \"Design 1 500,00 kr\", then \"Hosting 200,00 kr\". \"Total\" shows \"1 700,00 kr\"."
+    },
+    {
+      "number": 2,
+      "title": "Each line is rounded before it is summed (D2)",
+      "arrange": "Invoice 1042 has no lines.",
+      "act": "On `/invoices/1042`, add \"Part A\" with amount \"10.005\", then \"Part B\" with amount \"10.005\".",
+      "assert": "The lines read \"Part A 10,01 kr\" and \"Part B 10,01 kr\". \"Total\" shows \"20,02 kr\", not \"20,01 kr\"."
+    },
+    {
+      "number": 3,
+      "title": "A negative amount is refused (D4)",
+      "arrange": "Invoice 1042 has one line, \"Design\" at 1500.",
+      "act": "On `/invoices/1042`, type \"Refund\" in Description and \"-200\" in Amount, and press \"Add line\".",
+      "assert": "\"Amount can't be negative\" shows under Amount. The lines still read only \"Design 1 500,00 kr\", and \"Total\" shows \"1 500,00 kr\"."
+    },
+    {
+      "number": 4,
+      "title": "Only workspace members see an invoice (D7)",
+      "arrange": "Invoice 1042 belongs to the workspace \"Lindqvist Design\". You are signed in as a user who is not a member of it.",
+      "act": "Open `/invoices/1042`.",
+      "assert": "The page shows \"Not found\". No line, amount or \"Total\" is on the page."
+    }
+  ],
+  "empty": [],
+  "partial": [
+    {
+      "number": 1,
+      "title": "Lines add up into the total (D1, D2, D6)",
+      "arrange": "Invoice 1042 has no lines.",
+      "act": "On `/invoices/1042`, type \"Design\" in Description and \"1500\" in Amount, and press \"Add line\". Then type \"Hosting\" and \"200\", press \"Add line\", and reload.",
+      "assert": "The lines read \"Design 1 500,00 kr\", then \"Hosting 200,00 kr\". \"Total\" shows \"1 700,00 kr\"."
+    },
+    {
+      "number": 2,
+      "title": "Each line is rounded before it is summed (D2)",
+      "arrange": "Invoice 1042 has no lines.",
+      "act": "On `/invoices/1042`, add \"Part A\" with amount \"10.005\", then \"Part B\" with amount \"10.005\".",
+      "assert": "The lines read \"Part A 10,01 kr\" and \"Part B 10,01 kr\". \"Total\" shows \"20,02 kr\", not \"20,01 kr\"."
+    }
+  ],
+  "error": {
+    "error": "Couldn't read tests.md."
+  }
+}

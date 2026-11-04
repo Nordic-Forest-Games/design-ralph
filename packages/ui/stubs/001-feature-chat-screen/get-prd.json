@@ -1,0 +1,49 @@
+{
+  "success": {
+    "markdown": "## Problem Statement\n\nA freelancer adds the lines of an invoice one at a time and has no way to see what the invoice adds up to. They sum it by hand before sending, and a wrong total has already gone to a client.\n\n## Solution\n\nUnder the last line of an invoice, the page shows a **Total** that is always the sum of the stored lines, each rounded to 2 decimals first. Adding a line updates it at once.\n\n## User Stories\n\n1. As a **freelancer** on an invoice, I want **the total under the last line**, so that **I can check it before sending**.\n2. As a **freelancer**, I want **each line rounded before it is summed**, so that **the total matches the figures printed on the lines**.\n3. As a **freelancer**, I want **a negative amount refused**, so that **a typo can't silently lower the total**.\n4. As a **workspace member**, I want **outsiders to get \"Not found\"**, so that **they can't learn my invoices exist**.\n\n## Stubs (the backend contract)\n\n| Stub id | Function | What the real thing must do | Slice |\n| --- | --- | --- | --- |\n| `003-invoice-line-totals/add-invoice-line` | `addInvoiceLine` | Inserts into `invoice_line`; refuses a negative amount with \"Amount can't be negative\". | 1 |\n| `003-invoice-line-totals/get-invoice-totals` | `getInvoiceTotals` | Sums `invoice_line.amount` for the invoice, each line rounded to 2 decimals before summing. | 2 |\n| `003-invoice-line-totals/get-invoice` | `getInvoice` | Returns the invoice with its lines, or null for a non-member. | 3 |\n\n## Design tests\n\n`tests.md`: T1-T4. Slice 1 owns T3, slice 2 owns T1 and T2, and slice 3 owns T4.\n\n## Out of Scope\n\n- Editing or deleting a line (D5).\n- Discounts, tax and other currencies.\n",
+    "slices": [
+      {
+        "key": 1,
+        "title": "Add invoice lines",
+        "type": "AFK",
+        "designTests": [
+          3
+        ],
+        "blockedBy": []
+      },
+      {
+        "key": 2,
+        "title": "Show the invoice total",
+        "type": "AFK",
+        "designTests": [
+          1,
+          2
+        ],
+        "blockedBy": [
+          1
+        ]
+      },
+      {
+        "key": 3,
+        "title": "Hide invoices from non-members",
+        "type": "HITL",
+        "hitlReason": "Needs a second SSO test account in the identity provider, which only a human can create.",
+        "designTests": [
+          4
+        ],
+        "blockedBy": [
+          1,
+          "#118"
+        ]
+      }
+    ]
+  },
+  "empty": null,
+  "partial": {
+    "markdown": "## Problem Statement\n\nA freelancer adds the lines of an invoice one at a time and has no way to see what the invoice adds up to. They sum it by hand before sending, and a wrong total has already gone to a client.\n\n## Solution\n\nUnder the last line of an invoice, the page shows a **Total** that is always the sum of the stored lines, each rounded to 2 decimals first. Adding a line updates it at once.\n\n## User Stories\n\n1. As a **freelancer** on an invoice, I want **the total under the last line**, so that **I can check it before sending**.\n2. As a **freelancer**, I want **each line rounded before it is summed**, so that **the total matches the figures printed on the lines**.\n3. As a **freelancer**, I want **a negative amount refused**, so that **a typo can't silently lower the total**.\n4. As a **workspace member**, I want **outsiders to get \"Not found\"**, so that **they can't learn my invoices exist**.\n\n## Stubs (the backend contract)\n\n| Stub id | Function | What the real thing must do | Slice |\n| --- | --- | --- | --- |\n| `003-invoice-line-totals/add-invoice-line` | `addInvoiceLine` | Inserts into `invoice_line`; refuses a negative amount with \"Amount can't be negative\". | 1 |\n| `003-invoice-line-totals/get-invoice-totals` | `getInvoiceTotals` | Sums `invoice_line.amount` for the invoice, each line rounded to 2 decimals before summing. | 2 |\n| `003-invoice-line-totals/get-invoice` | `getInvoice` | Returns the invoice with its lines, or null for a non-member. | 3 |\n\n## Design tests\n\n`tests.md`: T1-T4. Slice 1 owns T3, slice 2 owns T1 and T2, and slice 3 owns T4.\n\n## Out of Scope\n\n- Editing or deleting a line (D5).\n- Discounts, tax and other currencies.\n",
+    "slices": []
+  },
+  "error": {
+    "error": "Couldn't read prd.md."
+  }
+}

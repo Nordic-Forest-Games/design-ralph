@@ -1,0 +1,6 @@
+{
+  "success": { "turnRunning": true, "connection": "connected" },
+  "empty": { "turnRunning": false, "connection": "connected" },
+  "partial": { "turnRunning": false, "connection": "reconnecting" },
+  "error": { "error": "Couldn't reach the chat session manager." }
+}

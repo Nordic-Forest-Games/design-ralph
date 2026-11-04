@@ -1,0 +1,6 @@
+{
+  "success": null,
+  "error": {
+    "error": "Couldn't stop the agent. Try again in a moment."
+  }
+}

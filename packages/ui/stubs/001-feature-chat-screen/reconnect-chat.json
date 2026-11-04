@@ -1,0 +1,4 @@
+{
+  "success": "reconnecting",
+  "error": { "error": "Couldn't reconnect to the chat. Try again in a moment." }
+}

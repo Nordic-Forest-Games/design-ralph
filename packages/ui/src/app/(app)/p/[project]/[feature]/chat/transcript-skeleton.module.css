@@ -1,0 +1,69 @@
+/* Against the composer, like a short chat; the top of a tall skeleton is cut, not scrolled. */
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+  padding-right: var(--space-2);
+  overflow: hidden;
+}
+
+.label {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.entries,
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The message gap the transcript is baked to (D68). */
+.entries {
+  gap: var(--space-4);
+}
+
+.text {
+  gap: var(--space-2);
+}
+
+/* The size of a question card at its default padding. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+/* The user's message: a right-aligned bubble, two lines tall. */
+.bubble {
+  align-self: flex-end;
+  width: 65%;
+  height: var(--space-7);
+  border-radius: var(--radius-md);
+}
+
+.title {
+  width: 70%;
+  height: var(--space-4);
+}
+
+.option {
+  height: var(--control-height);
+  border-radius: var(--radius-md);
+}
+
+.line {
+  width: 100%;
+}
+
+.lineShort {
+  width: 60%;
+}

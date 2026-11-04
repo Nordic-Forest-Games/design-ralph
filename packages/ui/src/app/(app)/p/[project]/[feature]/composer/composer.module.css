@@ -1,0 +1,43 @@
+.composer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Many picks scroll instead of pushing the transcript out of the column. */
+.picks {
+  max-height: 6.5rem;
+  overflow-y: auto;
+}
+
+/* Two classes, to beat the shared Textarea's own height and resize whatever order the CSS loads in. */
+.composer .input {
+  min-height: 2.5rem;
+  resize: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  width: var(--text-md);
+  height: var(--text-md);
+  /* Sits on the first line's centre: (line height - icon) / 2. */
+  margin-top: calc((var(--text-sm) * var(--leading-normal) - var(--text-md)) / 2);
+}

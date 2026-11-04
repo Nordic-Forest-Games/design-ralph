@@ -1,0 +1,57 @@
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 52rem;
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.cards,
+.document {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* The size of a record card at its default padding and gap. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.document {
+  gap: var(--space-2);
+}
+
+.id {
+  width: 2rem;
+}
+
+.title {
+  width: 60%;
+  height: var(--space-4);
+}
+
+.heading {
+  width: 35%;
+  height: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.line {
+  width: 100%;
+}
+
+.lineShort {
+  width: 70%;
+}

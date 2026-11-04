@@ -1,0 +1,54 @@
+.screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26rem;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: var(--space-2);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+/* The pane and the chat are the grid's items on desktop; the slots only exist for the mobile switch. */
+.slot {
+  display: contents;
+}
+
+.switch {
+  display: none;
+}
+
+/* One column below 48rem: the switch, then whichever of the chat and the pane it shows. */
+@media (width < 48rem) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .switch {
+    display: block;
+  }
+
+  /* Two classes, to beat the Tabs component's own tab rules whatever order the CSS loads in. */
+  .switch .switchTab {
+    flex-grow: 1;
+    justify-content: center;
+  }
+
+  /* One cell the size of the free height: the pane or the chat fills it. */
+  .slot {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .screen[data-view="chat"] .paneSlot,
+  .screen[data-view="pane"] .chatSlot {
+    display: none;
+  }
+}

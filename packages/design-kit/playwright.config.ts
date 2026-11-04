@@ -18,6 +18,7 @@ export default defineConfig({
     cwd: '../../templates/next-mysql',
     url: `http://localhost:${port}/sign-in`,
     reuseExistingServer: !process.env.CI,
-    env: { DESIGN_MODE: '1' },
+    // The framing page's origin, as the harness sets it for a preview's `next dev` (D90).
+    env: { DESIGN_MODE: '1', DESIGN_KIT_PARENT_ORIGIN: `http://localhost:${port}` },
   },
 })

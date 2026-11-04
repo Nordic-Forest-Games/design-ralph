@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react'
 
 export { isDesignMode } from './mode'
+export { type DesignKitPickMessage, isPickMessage, PICK_MESSAGE_TYPE } from './pick'
 export type { StubInfo, StubState } from './stub-states'
 export { Stubbed } from './stubbed'
 export type { TweakSpec, TweakValue } from './tweak-spec'

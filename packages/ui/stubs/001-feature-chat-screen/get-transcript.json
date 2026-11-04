@@ -1,0 +1,264 @@
+{
+  "success": [
+    {
+      "kind": "user",
+      "id": "e01",
+      "text": "I want the invoice page to show a total. I add the lines there and I check the sum before I send the invoice.",
+      "status": "read"
+    },
+    {
+      "kind": "agent",
+      "id": "e02",
+      "markdown": "Here's what I take from that:\n\n- The total belongs on `/invoices/[id]`, next to the lines you add\n- It has to equal what is printed on the lines\n\nTwo things change how it works, so I need your call on them before I draw anything."
+    },
+    {
+      "kind": "question",
+      "id": "e03",
+      "requestId": "req_01",
+      "question": "Where should the total show on the invoice page?",
+      "options": [
+        {
+          "label": "Under the last line",
+          "description": "A \"Total\" row that closes the list of lines, right where you look after adding one.",
+          "recommended": true
+        },
+        {
+          "label": "In the page header",
+          "description": "Always in view, but away from the lines it adds up."
+        },
+        {
+          "label": "Both",
+          "description": "A header total and a row under the lines. Two places that must always agree."
+        }
+      ],
+      "answer": { "kind": "option", "label": "Under the last line" }
+    },
+    {
+      "kind": "question",
+      "id": "e04",
+      "requestId": "req_01",
+      "question": "Can a line have a negative amount?",
+      "options": [
+        {
+          "label": "No, refuse it",
+          "description": "\"Add line\" says why and the total can only grow.",
+          "recommended": true
+        },
+        {
+          "label": "Yes, as a discount",
+          "description": "A negative line lowers the total. Easy to add by mistake."
+        }
+      ],
+      "answer": {
+        "kind": "other",
+        "text": "Not in this feature. Discounts come later as their own thing, so refuse it for now."
+      }
+    },
+    {
+      "kind": "work",
+      "id": "e05",
+      "steps": [
+        { "tool": "Read", "detail": "src/app/invoices/[id]/page.tsx" },
+        { "tool": "Read", "detail": "src/app/invoices/[id]/invoice-lines.tsx" },
+        { "tool": "Read", "detail": "src/app/invoices/[id]/invoice-lines.module.css" },
+        { "tool": "Grep", "detail": "invoice_line in src/lib" },
+        { "tool": "Read", "detail": "src/lib/invoices/types.ts" },
+        { "tool": "Edit", "detail": "docs/features/003-invoice-line-totals/decisions.md" }
+      ]
+    },
+    {
+      "kind": "agent",
+      "id": "e06",
+      "markdown": "Logged as **D1** to **D4**. I'm having a builder add the total row now. The total is read from the server together with the lines, so it can't disagree with them after a reload.\n\nFor a sample invoice the lines end like this:\n\n| Line | Amount |\n| --- | --- |\n| Design | 1 200,00 kr |\n| Build | 1 100,00 kr |\n| **Total** | **2 300,00 kr** |"
+    },
+    {
+      "kind": "builder",
+      "id": "e07",
+      "box": "Invoice lines",
+      "status": "done",
+      "elapsedSeconds": 94,
+      "lookAt": "Open `/invoices/inv_2041`. The Total row sits under the last line."
+    },
+    {
+      "kind": "builder",
+      "id": "e15",
+      "box": "Invoice summary",
+      "status": "failed",
+      "elapsedSeconds": 52,
+      "reason": "The build stopped on a type error in `invoice-summary.tsx`: `dueDate` doesn't exist on type `Invoice`."
+    },
+    {
+      "kind": "work",
+      "id": "e08",
+      "steps": [
+        { "tool": "Bash", "detail": "pnpm lint" },
+        { "tool": "Bash", "detail": "pnpm typecheck" },
+        {
+          "tool": "Bash",
+          "detail": "curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/invoices/inv_2041"
+        },
+        { "tool": "Edit", "detail": "docs/features/003-invoice-line-totals/decisions.md" }
+      ]
+    },
+    {
+      "kind": "builder",
+      "id": "e16",
+      "box": "Print layout",
+      "status": "stopped",
+      "elapsedSeconds": 18
+    },
+    {
+      "kind": "user",
+      "id": "e09",
+      "text": "That works. Now the form for adding a line. It should refuse a negative amount.",
+      "picks": [
+        { "src": "packages/ui/src/app/invoices/[id]/invoice-lines.tsx:48", "component": "InvoiceLines" }
+      ],
+      "status": "read"
+    },
+    {
+      "kind": "agent",
+      "id": "e10",
+      "markdown": "On it. I've started a builder on the form. While it runs, two questions about how lines look:"
+    },
+    {
+      "kind": "builder",
+      "id": "e11",
+      "box": "Add line form",
+      "status": "running",
+      "elapsedSeconds": 41
+    },
+    {
+      "kind": "question",
+      "id": "e12",
+      "requestId": "req_02",
+      "question": "How does a long description look in a line?",
+      "options": [
+        {
+          "label": "Wrap onto a second row",
+          "description": "The amount stays on the first row, aligned right. No text is hidden.",
+          "recommended": true
+        },
+        {
+          "label": "Cut off with an ellipsis",
+          "description": "One row per line, but the rest of the text is hidden."
+        }
+      ],
+      "answer": { "kind": "option", "label": "Wrap onto a second row" }
+    },
+    {
+      "kind": "question",
+      "id": "e13",
+      "requestId": "req_02",
+      "question": "What does the invoice show before its first line is added?",
+      "options": [
+        {
+          "label": "A hint row",
+          "description": "\"No lines yet\" where the lines will be, and no Total row.",
+          "recommended": true
+        },
+        {
+          "label": "A Total row of 0,00 kr",
+          "description": "The Total row is always there, even with nothing to add up."
+        },
+        {
+          "label": "Nothing",
+          "description": "The page stays blank until the first line exists."
+        }
+      ],
+      "answer": null
+    },
+    {
+      "kind": "question",
+      "id": "e17",
+      "requestId": "req_02",
+      "question": "Which fields does the Add line form ask for?",
+      "multiSelect": true,
+      "options": [
+        {
+          "label": "Description",
+          "description": "Free text, shown on the line. Wraps when it is long.",
+          "recommended": true
+        },
+        {
+          "label": "Amount",
+          "description": "In kr with a decimal comma. Negative amounts are refused.",
+          "recommended": true
+        },
+        {
+          "label": "Quantity",
+          "description": "Multiplies the amount, so the line total is quantity times amount."
+        },
+        {
+          "label": "Date",
+          "description": "When the work was done. Not used in the total."
+        }
+      ],
+      "answer": null
+    },
+    {
+      "kind": "user",
+      "id": "e14",
+      "text": "Make the Total row bold, and keep it visible on a narrow screen.",
+      "status": "queued"
+    }
+  ],
+  "empty": [],
+  "partial": [
+    {
+      "kind": "user",
+      "id": "e01",
+      "text": "I want the invoice page to show a total. I add the lines there and I check the sum before I send the invoice.",
+      "status": "read"
+    },
+    {
+      "kind": "agent",
+      "id": "e02",
+      "markdown": "Here's what I take from that:\n\n- The total belongs on `/invoices/[id]`, next to the lines you add\n- It has to equal what is printed on the lines\n\nTwo things change how it works, so I need your call on them before I draw anything."
+    },
+    {
+      "kind": "question",
+      "id": "e03",
+      "requestId": "req_01",
+      "question": "Where should the total show on the invoice page?",
+      "options": [
+        {
+          "label": "Under the last line",
+          "description": "A \"Total\" row that closes the list of lines, right where you look after adding one.",
+          "recommended": true
+        },
+        {
+          "label": "In the page header",
+          "description": "Always in view, but away from the lines it adds up."
+        },
+        {
+          "label": "Both",
+          "description": "A header total and a row under the lines. Two places that must always agree."
+        }
+      ],
+      "answer": {
+        "kind": "option",
+        "label": "Under the last line"
+      }
+    },
+    {
+      "kind": "agent",
+      "id": "e06",
+      "markdown": "Logged as **D1** to **D3**. I'm having a builder add the total row now. The total is read from the server together with the lines, so it",
+      "unfinished": "stopped"
+    },
+    {
+      "kind": "user",
+      "id": "e18",
+      "text": "Stop. Put the total in the page header instead.",
+      "status": "read"
+    },
+    {
+      "kind": "agent",
+      "id": "e19",
+      "markdown": "Understood, the header it is. I'll change D1 so the log says the same, then start a builder on",
+      "unfinished": "writing"
+    }
+  ],
+  "error": { "error": "Couldn't read the chat session's events." }
+}

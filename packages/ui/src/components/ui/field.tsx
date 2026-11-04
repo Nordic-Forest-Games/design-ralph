@@ -69,8 +69,7 @@ export function Input({ className, ...props }: InputProps) {
   return <BaseInput className={`${styles.control} ${className ?? ''}`} {...props} />
 }
 
-export interface TextareaProps extends Omit<BaseInput.Props, 'className' | 'render'> {
-  rows?: number
+export interface TextareaProps extends Omit<ComponentProps<'textarea'>, 'className'> {
   className?: string
 }
 
@@ -79,7 +78,8 @@ export function Textarea({ rows = 3, className, ...props }: TextareaProps) {
     <BaseInput
       render={<textarea rows={rows} />}
       className={`${styles.control} ${styles.textarea} ${className ?? ''}`}
-      {...props}
+      // Base UI types its Input as an <input>; rendered as a <textarea>, it takes textarea props.
+      {...(props as BaseInput.Props)}
     />
   )
 }

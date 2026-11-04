@@ -1,0 +1,12 @@
+{
+  "success": {
+    "kind": "user",
+    "id": "e15",
+    "text": "Make the Total row bold.",
+    "picks": [],
+    "status": "read"
+  },
+  "error": {
+    "error": "Couldn't send your message. Try again in a moment."
+  }
+}

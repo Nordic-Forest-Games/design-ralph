@@ -1,0 +1,64 @@
+/* Fills the pane like the iframe does, with its border, so the pane doesn't change shape when the preview comes up. */
+.area {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  outline: 0;
+}
+
+.starting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.failed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 28rem;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-lg);
+}
+
+/* The preview's last line, as it wrote it: monospace, wrapped, never cut. */
+.errorLine {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+}
+
+.failure {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.failureIcon {
+  flex-shrink: 0;
+  width: var(--text-md);
+  height: var(--text-md);
+  /* Sits on the first line's centre: (line height - icon) / 2. */
+  margin-top: calc((var(--text-sm) * var(--leading-normal) - var(--text-md)) / 2);
+}

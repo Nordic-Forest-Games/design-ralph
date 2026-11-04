@@ -1,0 +1,87 @@
+{
+  "success": [
+    {
+      "number": 1,
+      "question": "Where do the line totals show?",
+      "answer": "On `/invoices/[id]`, in a \"Total\" row under the last line. The invoice list does not show totals in this feature.",
+      "why": "The user adds lines on this page and wants to check the sum before sending the invoice.",
+      "byAgent": false
+    },
+    {
+      "number": 2,
+      "question": "How is each amount rounded before the lines are summed?",
+      "answer": "Each line is rounded to 2 decimals, half up, and then the rounded lines are summed.",
+      "why": "The user's words: \"the total must equal what's printed on the lines, to the öre\".",
+      "byAgent": false
+    },
+    {
+      "number": 3,
+      "question": "How is an amount written?",
+      "answer": "In the invoice's currency with the symbol after the number, a space between thousands and a comma before the decimals: \"1 700,00 kr\".",
+      "why": "Every invoice in the app is in one currency, and the user's invoices are Swedish.",
+      "byAgent": true
+    },
+    {
+      "number": 4,
+      "question": "Can a line have a negative amount?",
+      "answer": "No. \"Add line\" refuses it and shows \"Amount can't be negative\" under Amount.",
+      "why": "Discounts are a separate feature. A negative line would silently lower the total.",
+      "byAgent": false
+    },
+    {
+      "number": 5,
+      "question": "Can the user edit or delete a line?",
+      "answer": "Not in this feature: lines can only be added.",
+      "why": "The user wants the total working first; editing and deleting come in the next feature.",
+      "byAgent": false
+    },
+    {
+      "number": 6,
+      "question": "When does the total update?",
+      "answer": "As soon as \"Add line\" succeeds. The total is read from the server with the lines, never summed in the browser.",
+      "why": "A sum in the browser could disagree with the stored lines after a reload, which is the one thing this feature must never do.",
+      "byAgent": true
+    },
+    {
+      "number": 7,
+      "question": "Who can see an invoice's lines and total?",
+      "answer": "Only members of the invoice's workspace. Anyone else gets the \"Not found\" page, the same as for an invoice that doesn't exist.",
+      "why": "The user's words: \"an outsider shouldn't even learn that the invoice exists\".",
+      "byAgent": false
+    },
+    {
+      "number": 8,
+      "question": "How does a long description look in a line?",
+      "answer": "It wraps onto a second row inside its line instead of cutting off; the amount stays on the first row, aligned right.",
+      "why": "The user reads descriptions to check them against the client's brief, so none of the text can be hidden.",
+      "byAgent": true
+    }
+  ],
+  "empty": [],
+  "partial": [
+    {
+      "number": 1,
+      "question": "Where do the line totals show?",
+      "answer": "On `/invoices/[id]`, in a \"Total\" row under the last line. The invoice list does not show totals in this feature.",
+      "why": "The user adds lines on this page and wants to check the sum before sending the invoice.",
+      "byAgent": false
+    },
+    {
+      "number": 2,
+      "question": "How is each amount rounded before the lines are summed?",
+      "answer": "Each line is rounded to 2 decimals, half up, and then the rounded lines are summed.",
+      "why": "The user's words: \"the total must equal what's printed on the lines, to the öre\".",
+      "byAgent": false
+    },
+    {
+      "number": 3,
+      "question": "How is an amount written?",
+      "answer": "In the invoice's currency with the symbol after the number, a space between thousands and a comma before the decimals: \"1 700,00 kr\".",
+      "why": "Every invoice in the app is in one currency, and the user's invoices are Swedish.",
+      "byAgent": true
+    }
+  ],
+  "error": {
+    "error": "Couldn't read decisions.md."
+  }
+}

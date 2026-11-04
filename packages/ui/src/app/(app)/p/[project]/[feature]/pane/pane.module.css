@@ -1,0 +1,25 @@
+.pane {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+}
+
+/*
+ * The panels never set `display`, so Base UI's `hidden` still hides the inactive ones.
+ * Two classes, to beat the Tabs component's own panel padding whatever order the CSS loads in.
+ */
+.pane .panel {
+  min-width: 0;
+  min-height: 0;
+  padding-top: var(--space-3);
+}
+
+.pane .preview {
+  overflow: hidden;
+}
+
+.pane .record {
+  overflow: auto;
+  padding-bottom: var(--space-5);
+}

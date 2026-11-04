@@ -1,3 +1,4 @@
+export { Badge, type BadgeProps } from './badge'
 export { Button, type ButtonProps } from './button'
 export { Checkbox, type CheckboxProps } from './checkbox'
 export { Combobox, type ComboboxItem, type ComboboxProps } from './combobox'
@@ -19,6 +20,14 @@ export {
   type TextareaProps,
 } from './field'
 export {
+  AlertIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronUpDownIcon,
+  MinusIcon,
+  XIcon,
+} from './icons'
+export {
   Menu,
   MenuItem,
   type MenuItemProps,
@@ -29,6 +38,8 @@ export {
 } from './menu'
 export { Popover, PopoverPopup, type PopoverPopupProps, PopoverTrigger } from './popover'
 export { Select, type SelectItem, type SelectProps } from './select'
+export { Skeleton, type SkeletonProps } from './skeleton'
+export { Spinner, type SpinnerProps } from './spinner'
 export { Switch, type SwitchProps } from './switch'
 export {
   Tab,

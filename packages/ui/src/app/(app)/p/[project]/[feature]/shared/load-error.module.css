@@ -1,0 +1,31 @@
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: 52rem;
+  min-width: 0;
+}
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-danger);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--text-md);
+  height: var(--text-md);
+  /* Sits on the first line's centre: (line height - icon) / 2. */
+  margin-top: calc((var(--text-md) * var(--leading-normal) - var(--text-md)) / 2);
+}
+
+/* Muted: the message above already carries the alert icon and the colour. */
+.again {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

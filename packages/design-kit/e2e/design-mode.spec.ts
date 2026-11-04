@@ -56,3 +56,59 @@ test('the tweak route saves and reads tweaks.json', async ({ request }) => {
   const cleared = await request.post('/design-kit/tweaks', { data: { unset: ['e2e.gap'] } })
   expect(await cleared.json()).not.toHaveProperty(['e2e.gap'])
 })
+
+test('alt-click in a frame posts the pick to the parent, and shift marks it as an add', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.evaluate(() => {
+    const picks: unknown[] = []
+    Object.assign(window, { picks })
+    window.addEventListener('message', (event) => picks.push(event.data))
+    const frame = document.createElement('iframe')
+    frame.src = '/'
+    frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:2147483647'
+    document.body.append(frame)
+  })
+  const link = page.frameLocator('iframe').getByRole('link', { name: 'App' })
+  await link.click({ modifiers: ['Alt'] })
+  await link.click({ modifiers: ['Alt', 'Shift'] })
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { picks: unknown[] }).picks.length))
+    .toBe(2)
+  const picks = await page.evaluate(() => (window as unknown as { picks: unknown[] }).picks)
+  expect(picks).toMatchObject([
+    {
+      type: 'design-kit:pick',
+      src: expect.stringMatching(/layout\.tsx:\d+$/),
+      component: 'AppLayout',
+      add: false,
+    },
+    { type: 'design-kit:pick', add: true },
+  ])
+})
+
+test('a pick is posted only to the origin DESIGN_KIT_PARENT_ORIGIN names', async ({
+  page,
+  baseURL,
+}) => {
+  // The server runs with DESIGN_KIT_PARENT_ORIGIN set to baseURL (playwright.config.ts). A framing
+  // page on any other origin gets nothing: the pick is not posted to every origin.
+  const { port } = new URL(baseURL ?? '')
+  await page.goto(`http://parent.localhost:${port}/`)
+  await page.evaluate(() => {
+    const picks: unknown[] = []
+    Object.assign(window, { picks })
+    window.addEventListener('message', (event) => picks.push(event.data))
+    const frame = document.createElement('iframe')
+    frame.src = '/'
+    frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:2147483647'
+    document.body.append(frame)
+  })
+  const frame = page.frameLocator('iframe')
+  await frame.getByRole('link', { name: 'App' }).click({ modifiers: ['Alt'] })
+  // The pick is posted before the source is copied, so the toast says the click was handled.
+  await expect(frame.locator('[data-design-kit]').getByText(/layout\.tsx:\d+$/)).toBeVisible()
+  const picks = await page.evaluate(() => (window as unknown as { picks: unknown[] }).picks)
+  expect(picks).toEqual([])
+})

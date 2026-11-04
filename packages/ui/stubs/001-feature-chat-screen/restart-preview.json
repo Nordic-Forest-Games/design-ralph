@@ -1,0 +1,8 @@
+{
+  "success": {
+    "status": "starting"
+  },
+  "error": {
+    "error": "Couldn't restart the preview. Try again in a moment."
+  }
+}

@@ -1,6 +1,6 @@
 'use client'
 import { Button } from '@/components/ui'
-import styles from './page.module.css'
+import styles from './error.module.css'
 
 export default function ErrorPage({ error, retry }: { error: unknown; retry: () => void }) {
   return (

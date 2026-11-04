@@ -3,6 +3,7 @@ import { useRouter } from 'next/navigation'
 import { type ReactNode, useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import { createPortal } from 'react-dom'
 import { OVERLAY_CSS, PAGE_CSS } from './overlay-css'
+import { postPick } from './pick'
 import { STUB_STATE_COOKIE, type StubInfo, type StubState, type StubStates } from './stub-states'
 import type { TweakSpec, TweakValues } from './tweak-spec'
 import { useTweakPanel } from './tweaks'
@@ -12,9 +13,19 @@ const OUTLINE_KEY = 'design-kit.outline'
 
 /**
  * The design-mode overlay: the tweak panel, stub states, stub outlines, and alt-click to copy an
- * element's `file:line`. Lives in a shadow root so the app's CSS and the panel's never meet.
+ * element's `file:line` (and, in a frame, to post it to the parent window). Lives in a shadow
+ * root so the app's CSS and the panel's never meet.
  */
-export function DesignOverlay({ stubs, states }: { stubs: StubInfo[]; states: StubStates }) {
+export function DesignOverlay({
+  stubs,
+  states,
+  parentOrigin,
+}: {
+  stubs: StubInfo[]
+  states: StubStates
+  /** Where a pick is posted from a framed page: the framing page's origin. Without it, this page's own. */
+  parentOrigin?: string
+}) {
   const hostRef = useRef<HTMLDivElement>(null)
   const [root, setRoot] = useState<ShadowRoot | null>(null)
   const [hover, setHover] = useState<{ rect: DOMRect; src: string } | null>(null)
@@ -53,12 +64,14 @@ export function DesignOverlay({ stubs, states }: { stubs: StubInfo[]; states: St
       if (!event.altKey || inOverlay(event)) {
         return
       }
-      const src = sourceOf(event)?.dataset.src
-      if (!src) {
+      const element = sourceOf(event)
+      const src = element?.dataset.src
+      if (!element || !src) {
         return
       }
       event.preventDefault()
       event.stopPropagation()
+      postPick(element, src, event.shiftKey, parentOrigin)
       void copyText(src).then((copied) => setToast(copied ? `Copied ${src}` : src))
     }
     const onKeyUp = (event: KeyboardEvent) => {
@@ -80,7 +93,7 @@ export function DesignOverlay({ stubs, states }: { stubs: StubInfo[]; states: St
       window.removeEventListener('blur', clear)
       window.removeEventListener('scroll', clear, true)
     }
-  }, [])
+  }, [parentOrigin])
 
   return (
     <>
@@ -221,7 +234,8 @@ function Panel({ stubs, initialStates }: { stubs: StubInfo[]; initialStates: Stu
         </Group>
 
         <p className="hint">
-          Hold <kbd>Alt</kbd> and click an element to copy its <code>file:line</code>.
+          Hold <kbd>Alt</kbd> and click an element to copy its <code>file:line</code>. In the chat's
+          preview it also picks the element for your message; add <kbd>Shift</kbd> to pick several.
         </p>
       </section>
     </div>

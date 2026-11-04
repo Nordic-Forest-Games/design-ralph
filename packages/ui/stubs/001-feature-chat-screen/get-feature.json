@@ -1,0 +1,5 @@
+{
+  "success": { "title": "Feature chat screen" },
+  "empty": null,
+  "error": { "error": "Couldn't look up the feature. Try again in a moment." }
+}

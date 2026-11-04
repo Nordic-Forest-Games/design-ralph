@@ -1,0 +1,29 @@
+.spinner {
+  flex-shrink: 0;
+  border-style: solid;
+  border-color: var(--color-accent-soft);
+  border-top-color: var(--color-accent);
+  border-radius: var(--radius-full);
+  animation: spin 800ms linear infinite;
+}
+
+/* 16px boxes (the size of an icon), so a spinner swaps for an icon without moving the text. */
+.sm {
+  width: 14px;
+  height: 14px;
+  margin: 1px;
+  border-width: 2px;
+}
+
+.md {
+  width: 22px;
+  height: 22px;
+  margin: 1px;
+  border-width: 3px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

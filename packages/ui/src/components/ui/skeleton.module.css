@@ -1,0 +1,19 @@
+/* Zero specificity, so the caller's class sets the size whatever order the CSS loads in. */
+:where(.skeleton) {
+  display: block;
+  height: var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-sunken);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.skeleton) {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

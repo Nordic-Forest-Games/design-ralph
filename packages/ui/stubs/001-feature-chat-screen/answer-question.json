@@ -1,0 +1,8 @@
+{
+  "success": {
+    "answeredAt": "2026-11-04T09:41:12.000Z"
+  },
+  "error": {
+    "error": "The agent isn't waiting for this answer any more. Send it as a message instead."
+  }
+}
