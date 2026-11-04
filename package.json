@@ -1,0 +1,24 @@
+{
+  "name": "designralph",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "lint": "biome check . && pnpm -r --if-present check:css",
+    "lint:fix": "biome check --write .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "test:design": "pnpm -r --workspace-concurrency=1 --if-present test:design",
+    "test:e2e": "pnpm -r --workspace-concurrency=1 --if-present test:e2e",
+    "gate": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:design",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.4",
+    "@changesets/cli": "3.0.3",
+    "typescript": "7.0.2"
+  }
+}
