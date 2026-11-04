@@ -1,0 +1,45 @@
+.trigger {
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 16rem;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.who {
+  display: grid;
+  padding: var(--space-1) var(--space-2);
+}
+
+.whoName {
+  font-weight: var(--weight-medium);
+}
+
+.email {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 40rem) {
+  .name {
+    display: none;
+  }
+}

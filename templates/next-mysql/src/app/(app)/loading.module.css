@@ -1,0 +1,37 @@
+.loading {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 32rem;
+}
+
+.bar {
+  height: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+
+.bar:first-child {
+  width: 40%;
+  height: var(--space-5);
+}
+
+.bar:nth-child(3) {
+  width: 70%;
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "success": {
+    "user": { "id": "u_01", "name": "Maja Lindqvist", "email": "maja.lindqvist@example.com", "role": "admin" },
+    "expiresAt": "2026-12-04T09:00:00.000Z"
+  },
+  "empty": null
+}
