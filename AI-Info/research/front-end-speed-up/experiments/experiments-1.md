@@ -283,9 +283,9 @@ At API prices it comes to about $35–60 equivalent: 24 Sonnet builder runs at r
 
 _Filled in by the executor._
 
-- Started:
-- Finished:
-- Batches done:
-- Verdicts: H1 · H2 · H3 · H4 · H5
-- Report: `AI-Info/research/front-end-speed-up/experiments/experiment-1-<slug>.md`
-- Resume from (if stopped early):
+- Started: Nov 4, 2026, 15:43 UTC
+- Finished: Nov 4, 2026, about 17:15 UTC (1.5 h; about $47 at API prices)
+- Batches done: all. Experiment 1 A1, B1, C1, C2, B2, A2 (18 runs); experiment 2 two reps (6 builders); variant D (3 runs); 4 blind graders. No contaminated runs, timeouts or skips
+- Verdicts: H1 passes on speed (wall −70% to −80%, thinking −86% to −97%), but one A pane run failed typecheck · H2 fails · H3 fails (reading cut 62–74%, wall barely) · H4 passes (2.82 and 4.02 min ≤ 4.26; formatters crossed ownership) · H5 report: Opus 2× slower, 3× dearer, craft 4 vs 3
+- Report: `AI-Info/research/front-end-speed-up/experiments/experiment-1-effort-fix-dominates.md`
+- Resume from (if stopped early): not needed

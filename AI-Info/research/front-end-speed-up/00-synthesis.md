@@ -2,6 +2,8 @@
 
 Nov 4, 2026. Analysis only: nothing in the repo was changed.
 
+**Measured Nov 4, 2026** (`experiments/experiment-1-effort-fix-dominates.md`): builders at `medium` took 70–80% less time than 001's (1.2–3.3 min per box), and building three boxes in parallel worked (2.8–4.0 min for all three). Per-box briefs and context packs saved only seconds on top. Estimate: 001's 49.6 builder-minutes would drop to about 10–14.
+
 **Headline:** feature `001-feature-chat-screen` took 102.5 min in session `734477d4` (03:06–04:49), plus a reset first attempt of 48.5 min in session `959d7e09` (02:17–03:06): 151.5 min for one feature. With the two proposals below, the same feature would take about **25 min** until the user is released (about 20 min of frontend, about 3 min of backend questions, the rest background).
 
 ## Update: reaching Lovable parity (Nov 4, 2026)

@@ -1,6 +1,6 @@
 # Front-end speed-up research
 
-Why the feature chat for `001-feature-chat-screen` took 102.5 min (151.5 with a reset first attempt), what Lovable and other builders do to show UI near-instantly, and two proposals to get the chat's frontend to about 20 min and the user's whole wait to about 25 min. A second pass (`10`–`16`) answers how DesignRalph reaches Lovable's front-end experience with the Ralph loop as its backend: by cutting the model turns each edit costs, not by changing the stack or forking an open-source builder, in four stages that are nearly all free on a subscription. It also corrects the first pass where marked "corrected Nov 4, 2026". All timings are feature 001 baselines; the only new measurement is an effort probe showing builders now run at medium. Analysis only, Nov 4, 2026: nothing in the repo was changed.
+Why the feature chat for `001-feature-chat-screen` took 102.5 min (151.5 with a reset first attempt), what Lovable and other builders do to show UI near-instantly, and two proposals to get the chat's frontend to about 20 min and the user's whole wait to about 25 min. A second pass (`10`–`16`) answers how DesignRalph reaches Lovable's front-end experience with the Ralph loop as its backend: by cutting the model turns each edit costs, not by changing the stack or forking an open-source builder, in four stages that are nearly all free on a subscription. It also corrects the first pass where marked "corrected Nov 4, 2026". `01`–`09` hold feature 001's baseline timings. `experiments/` holds measured after-numbers: experiment 1 replayed 001's three boxes 27 times and found that builders at `medium` cut builder time by 70–80%, that brief style adds seconds, and that the boxes can be built in parallel. Analysis only, Nov 4, 2026: nothing in the repo was changed.
 
 Start with `00-synthesis.md`, then `10-lovable-parity.md`.
 
@@ -27,6 +27,7 @@ Experiments 3 (Nov 4, 2026) found that a warm main agent editing directly shows 
 | `14-research-open-source-builders.md` | Notes: 12 open-source builders checked on GitHub, how each works, fork vs borrow, which engine paths the terms allow |
 | `15-research-backend-handoff.md` | Notes: how other builders keep the backend correct, the Ralph loop vs the state of the art, the contract pack at the lock |
 | `16-research-opinionated-stack.md` | Notes: what being opinionated bought Lovable, Tailwind vs CSS Modules evidence, options A–D, the spike to settle it |
+| `experiments/experiment-1-effort-fix-dominates.md` | Experiment 1, measured: 001's boxes rebuilt at `medium` with the original brief, quoted decisions and a full context pack, three boxes in parallel, and Opus. Verdicts H1–H5, blind grades, a whole-feature estimate |
 | `experiments/experiments-2-main-agent-edits-in-3s.md` | Experiment 2, measured: a warm Opus `low` main agent with an edit contract and async check hook puts small edits on screen in 2.8 s (today's builder path: 26.5 s); the floor, new boxes, no-model write-back, and what to change |
 | `experiments/experiments-3-direct-edits-win.md` | Experiments 3: a Pi + GPT-6 Luna quick-fix lane (startup, context handed in, resolvers, turn shape, thinking level) against the warm main agent editing directly |
 | `data/` | The analysis scripts (`*.py`) and their raw output (`*.txt`, `*.json`) the numbers come from; `usage.py` and `cost.py` give `13`'s token and cost figures |
@@ -39,6 +40,7 @@ Experiments 3 (Nov 4, 2026) found that a warm main agent editing directly shows 
 - Lovable-parity research: the report `TEMPFILES/research/reports/Lovable parity with Ralph backend.md` (copied as `10`) and its notes in `TEMPFILES/research/research_notes/Lovable parity with Ralph backend/` (copied as `11`–`16`).
 - The effort check: session `34faf7d5`'s subagent transcripts (the probe builder), the container's PID 1 environment, `docker_setup/setup-shell.sh`, `.pi/settings.json`, `bootstrap/ralph-loop.sh` and `/home/app/.claude/settings.json`.
 - Web sources are linked inline in `05`–`07` and `10`–`16`.
+- Experiment 1: the plan `AI-Info/research/front-end-speed-up/experiments/experiments-1.md`; pinned commits `refs/experiments/001/*`; frozen inputs, scripts, per-run transcripts, diffs, checks, screenshots, grades and `LOG.md` in `TEMPFILES/experiments/exp1/`; builder transcripts of session `d13cdc21` in `~/.claude/projects/-Users-ca-ai-Desktop-Projects-41-DesignRalph-Code0/d13cdc21-2c20-4ecf-814a-3f88c2699c5c/subagents/`.
 
 ## Keeping this README current
 
