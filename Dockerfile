@@ -41,7 +41,6 @@ RUN curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | g
 # npm global bin path
 ENV NPM_CONFIG_PREFIX=/home/app/.npm-global
 ENV DISABLE_AUTOUPDATER=1
-ENV CLAUDE_CODE_EFFORT_LEVEL=xhigh
 ENV CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1
 ENV PATH="/home/app/.npm-global/bin:${PATH}"
 
