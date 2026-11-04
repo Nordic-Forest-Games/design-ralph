@@ -2,7 +2,7 @@
 
 Nov 4, 2026 · written for an agent to run alone while the user is away.
 
-**To run it:** in a fresh session, say: "Run `AI-Info/implementation-plans/experiments-2.md` end to end. I'm AFK, so don't ask me anything; log everything." The executor reads this whole file first and follows it. When it is done, the user reads the report at `$REPORT` (below).
+**To run it:** in a fresh session, say: "Run `AI-Info/research/front-end-speed-up/experiments/experiments-2.md` end to end. I'm AFK, so don't ask me anything; log everything." The executor reads this whole file first and follows it. When it is done, the user reads the report at `$REPORT` (below).
 
 ## Why
 
@@ -328,9 +328,9 @@ At API prices it comes to about $40–70 equivalent. Warm edits are cheap, since
 
 _Filled in by the executor._
 
-- Started:
-- Finished:
-- Steps done:
-- Verdicts: H6 · H7 · H8 · H9 · H10 · H11
-- Report: `AI-Info/research/front-end-speed-up/experiments/experiments-2-<slug>.md`
-- Resume from (if stopped early):
+- Started: 2026-11-04 15:58 UTC at `c77f598`
+- Finished: 2026-11-04 19:00 UTC (paused 17:05–18:21 at the 5-hour usage limit; E5 batch 2 rerun after the reset)
+- Steps done: 1–10, all experiments (E3 + E3b, E4 96 edits, E5 64 edits, E6 12 boxes + blind grading, E7 50 write-backs)
+- Verdicts: H6 passed · H7 passed · H8 every direct lane meets the targets (Opus low fastest, Haiku cheapest) · H9 passed for contract + hook (contract alone: faster, one more failure) · H10 failed · H11 passed
+- Report: `AI-Info/research/front-end-speed-up/experiments/experiments-2-main-agent-edits-in-3s.md`
+- Resume from (if stopped early): –

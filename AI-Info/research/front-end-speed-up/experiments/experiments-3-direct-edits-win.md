@@ -1,6 +1,6 @@
 # Experiments 3: a Pi + Luna quick-fix lane loses to the warm main agent editing directly
 
-Nov 4, 2026, run 16:18–19:18 UTC on one VM, START `c77f598`. Plan: `AI-Info/implementation-plans/experiments-3.md`. Raw data, logs and every run's diff, checks and event stream: `TEMPFILES/experiments/exp3/` (`results/`, `LOG.md`, `FINDINGS.md`). The analysis tables are `results/analysis-e8-e12.md` and `results/e13-analysis.md`, from `scripts/analyse.py`.
+Nov 4, 2026, run 16:18–19:18 UTC on one VM, START `c77f598`. Plan: `AI-Info/research/front-end-speed-up/experiments/experiments-3.md`. Raw data, logs and every run's diff, checks and event stream: `TEMPFILES/experiments/exp3/` (`results/`, `LOG.md`, `FINDINGS.md`). The analysis tables are `results/analysis-e8-e12.md` and `results/e13-analysis.md`, from `scripts/analyse.py`.
 
 ## Answer
 

@@ -2,7 +2,7 @@
 
 Nov 4, 2026 · written for an agent to run alone while the user is away.
 
-**To run it:** in a fresh session, say: "Run `AI-Info/implementation-plans/experiments-3.md` end to end. I'm AFK, so don't ask me anything; log everything." The executor reads this whole file first and follows it. When it is done, the user reads the report at `$REPORT` (below).
+**To run it:** in a fresh session, say: "Run `AI-Info/research/front-end-speed-up/experiments/experiments-3.md` end to end. I'm AFK, so don't ask me anything; log everything." The executor reads this whole file first and follows it. When it is done, the user reads the report at `$REPORT` (below).
 
 ## Why
 

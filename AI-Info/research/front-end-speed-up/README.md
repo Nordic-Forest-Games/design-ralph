@@ -27,6 +27,7 @@ Experiments 3 (Nov 4, 2026) found that a warm main agent editing directly shows 
 | `14-research-open-source-builders.md` | Notes: 12 open-source builders checked on GitHub, how each works, fork vs borrow, which engine paths the terms allow |
 | `15-research-backend-handoff.md` | Notes: how other builders keep the backend correct, the Ralph loop vs the state of the art, the contract pack at the lock |
 | `16-research-opinionated-stack.md` | Notes: what being opinionated bought Lovable, Tailwind vs CSS Modules evidence, options A–D, the spike to settle it |
+| `experiments/experiments-2-main-agent-edits-in-3s.md` | Experiment 2, measured: a warm Opus `low` main agent with an edit contract and async check hook puts small edits on screen in 2.8 s (today's builder path: 26.5 s); the floor, new boxes, no-model write-back, and what to change |
 | `experiments/experiments-3-direct-edits-win.md` | Experiments 3: a Pi + GPT-6 Luna quick-fix lane (startup, context handed in, resolvers, turn shape, thinking level) against the warm main agent editing directly |
 | `data/` | The analysis scripts (`*.py`) and their raw output (`*.txt`, `*.json`) the numbers come from; `usage.py` and `cost.py` give `13`'s token and cost figures |
 
