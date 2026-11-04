@@ -77,7 +77,7 @@ Bake at the end of stage 1, so main never holds a tweak:
 1. Replace each `useTweak(...)` in the feature with its value from `tweaks.json`, or its default if it isn't there. Write it as a literal or a Tailwind class.
 2. For a `select`, keep the chosen option's branch, and delete the other branches and any components only they used.
 3. Remove the feature's keys from `tweaks.json`. Delete the file if it is empty.
-4. Check that `git grep -n useTweak` finds nothing outside the design kit.
+4. Check that `git grep -n "useTweak(" -- src` finds nothing outside the design kit.
 
 ## Pointing at an element
 

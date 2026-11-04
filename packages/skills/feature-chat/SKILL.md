@@ -80,7 +80,7 @@ Load `prd-to-slices` and follow it up to the user's OK on the breakdown. Don't c
    ```
    No transcript: rejected variants and overturned answers are the context that misleads a fresh session.
 3. Check:
-   - `git grep -n useTweak` finds nothing outside the design kit.
+   - `git grep -n "useTweak(" -- src` finds nothing outside the design kit.
    - The `STUB:` notes match the PRD's stub table.
    - `git diff --stat <start>` touches only frontend code, `stubs/` and `docs/features/`.
 4. Squash: `git reset --soft <start> && git commit -m "feat(<slug>): <title>"`.
