@@ -19,11 +19,12 @@ Your context has to hold the whole feature, so you talk and `frontend-builder` s
 
 ## Setup
 
-1. Agree a kebab-case slug that names the feature (`invoice-totals`). If `docs/features/<slug>/` exists, this reopens a feature: continue its decision numbering, and new stubs become new slices.
-2. Work on main. Run `git pull --rebase`, then write the current HEAD as `Start: <sha>` on the first line of `decisions.md`. Nothing is pushed until the finish step, which squashes everything after that commit.
-3. Make sure the preview is running (`next dev`, usually http://localhost:3000; the project's CLAUDE.md says how to start it) and give the user the URL.
-4. Load `grill-me`: it is how you ask and log, in every stage. Read `references/stubs-and-tweaks.md` now. Builders read `references/design-rules.md` themselves.
-5. Have an Explore subagent read the theme tokens, the shared components, and the screens this feature extends or resembles. You need to know which screen it builds on and which components it reuses.
+1. Work on main. Run `git pull --rebase`, so the next step sees every feature that has landed.
+2. Agree a slug: three digits, then at least three kebab-case words that name the feature (`003-invoice-line-totals`). The number is one above the highest in `docs/features/`, or `001`, and orders the features; three words keep names distinct once a project has many. A chat in another clone may take the same number before either pushes: the names still differ, so keep yours. If the user means a feature that already has a folder, this reopens it: keep its slug, continue its decision numbering, and new stubs become new slices.
+3. Write the current HEAD as `Start: <sha>` on the first line of `docs/features/<slug>/decisions.md`. Nothing is pushed until the finish step, which squashes everything after that commit.
+4. Make sure the preview is running (`next dev`, usually http://localhost:3000; the project's CLAUDE.md says how to start it) and give the user the URL.
+5. Load `grill-me`: it is how you ask and log, in every stage. Read `references/stubs-and-tweaks.md` now. Builders read `references/design-rules.md` themselves.
+6. Have an Explore subagent read the theme tokens, the shared components, and the screens this feature extends or resembles. You need to know which screen it builds on and which components it reuses.
 
 ## Stage 1: the frontend
 

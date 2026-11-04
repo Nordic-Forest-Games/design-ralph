@@ -396,8 +396,8 @@ def load_spec(spec_path: Path) -> tuple[str, list[Slice]]:
     with spec_path.open("rb") as source:
         spec = tomllib.load(source)
     slug = spec.get("slug")
-    if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
-        raise ValueError("spec: slug must be a kebab-case string")
+    if not isinstance(slug, str) or not re.fullmatch(r"[0-9]{3}(?:-[a-z0-9]+){3,}", slug):
+        raise ValueError("spec: slug must be three digits and at least three kebab-case words, like 003-invoice-line-totals")
     items = spec.get("slice")
     if not isinstance(items, list) or not items:
         raise ValueError("spec: slice must be a nonempty list of tables")
@@ -476,7 +476,7 @@ Title: [<slug> Slice <key>] <title>. The body's sections are script-owned.
 TOML spec (docs/features/<slug>/slices.toml; a reopened feature adds slices-2.toml)
 
 ```toml
-slug = "invoice-totals"
+slug = "003-invoice-line-totals"
 
 [[slice]]
 key = 1                      # unique positive int; stable across reruns
@@ -488,7 +488,7 @@ stories = [1]                # US numbers from prd.md, copied verbatim
 what = "End-to-end behavior of this slice, not a layer list."
 before = "What the user sees and does right before."
 after = "Where the journey continues afterwards."
-stubs = ["invoice-totals/add-invoice-line"]
+stubs = ["003-invoice-line-totals/add-invoice-line"]
 design_tests = [1]           # T numbers from tests.md; their journeys are copied verbatim
 acceptance = ["Each criterion names the test that proves it."]
 mocks = "Each external boundary and its fake, or None."

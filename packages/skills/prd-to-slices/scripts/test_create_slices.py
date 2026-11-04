@@ -9,7 +9,7 @@ import textwrap
 import unittest
 
 CLI = Path(__file__).resolve().with_name("create-slices.py")
-SLUG = "invoice-totals"
+SLUG = "003-invoice-line-totals"
 
 GH_STUB = textwrap.dedent("""\
     #!/usr/bin/env python3
@@ -55,7 +55,7 @@ PRD = textwrap.dedent("""\
     """)
 
 TESTS = textwrap.dedent("""\
-    # Design tests: invoice-totals
+    # Design tests: 003-invoice-line-totals
 
     ## T1. Lines add up into the total (D1, D2)
 
@@ -259,8 +259,10 @@ class CreateSlicesTest(unittest.TestCase):
                 self.assert_error(self.run_cli(), fragment)
 
     def test_rejects_bad_slug_and_missing_prd(self) -> None:
-        self.write_spec(default_slices(), slug="Invoice Totals")
-        self.assert_error(self.run_cli(), "slug must be a kebab-case string")
+        for slug in ("Invoice Line Totals", "invoice-line-totals", "3-invoice-line-totals", "003-invoice-totals"):
+            with self.subTest(slug=slug):
+                self.write_spec(default_slices(), slug=slug)
+                self.assert_error(self.run_cli(), "slug must be")
         self.write_spec(default_slices())
         (self.feature / "prd.md").unlink()
         self.assert_error(self.run_cli(), f"docs/features/{SLUG}/prd.md not found")

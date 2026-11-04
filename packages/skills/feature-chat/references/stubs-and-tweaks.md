@@ -16,12 +16,12 @@ import type { InvoiceTotals } from './types'
 
 /** STUB: Totals for one invoice. Real: sums invoice_line.amount for the invoice, in its currency, each line rounded to 2 decimals before summing. */
 export async function getInvoiceTotals(invoiceId: string): Promise<InvoiceTotals> {
-  return stub('invoice-totals/get-invoice-totals', { invoiceId })
+  return stub('003-invoice-line-totals/get-invoice-totals', { invoiceId })
 }
 
 /** STUB: Add a line. Real: inserts into invoice_line; refuses a negative amount with "Amount can't be negative". */
 export async function addInvoiceLine(input: NewInvoiceLine): Promise<InvoiceLine> {
-  return stubAction('invoice-totals/add-invoice-line', input)
+  return stubAction('003-invoice-line-totals/add-invoice-line', input)
 }
 ```
 
@@ -57,10 +57,10 @@ Tweaks are values the user changes live in the overlay panel, with no agent turn
 import { useTweak } from '@harness/design-kit'
 import styles from './invoice-lines.module.css'
 
-const layout = useTweak('invoice-totals.layout', { type: 'select', options: ['table', 'cards', 'summary-first'], default: 'table' })
-const gap = useTweak('invoice-totals.row-gap', { type: 'slider', min: 0, max: 24, step: 2, default: 8 })
-const showTax = useTweak('invoice-totals.show-tax', { type: 'toggle', default: true })
-const tone = useTweak('invoice-totals.total-tone', { type: 'color', default: 'text' })
+const layout = useTweak('003-invoice-line-totals.layout', { type: 'select', options: ['table', 'cards', 'summary-first'], default: 'table' })
+const gap = useTweak('003-invoice-line-totals.row-gap', { type: 'slider', min: 0, max: 24, step: 2, default: 8 })
+const showTax = useTweak('003-invoice-line-totals.show-tax', { type: 'toggle', default: true })
+const tone = useTweak('003-invoice-line-totals.total-tone', { type: 'color', default: 'text' })
 
 return (
   <ul className={styles.lines} style={{ '--row-gap': `${gap}px`, '--total-color': `var(--color-${tone})` } as React.CSSProperties}>

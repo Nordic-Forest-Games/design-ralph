@@ -212,7 +212,7 @@ The harness database:
 | Table | Holds |
 | --- | --- |
 | `project` | Repo, template version, engine per role |
-| `feature` | Project, slug, stage (designing, building, done), chat session |
+| `feature` | Project, number (one sequence per project, given out at "New feature"), slug, stage (designing, building, done), chat session |
 | `decision` | Feature, number, question, answer, why |
 | `design_test` | Feature, T number, title, owning slice, `tests.md` hash at the finish, test file and its hash at RED |
 | `prd` | Feature, version, markdown |
@@ -222,7 +222,7 @@ The harness database:
 | `question` | Blocked slice, question, answer |
 | `event` | Event schema v1 |
 
-In each app repo: `docs/features/<slug>/{prd,decisions,tests}.md`, `stubs/<slug>/`, and `tests/design/<slug>/`, which the loop's RED agents write. Workers read the PRD and decisions through git; the orchestrator hands them the slice.
+In each app repo: `docs/features/<slug>/{prd,decisions,tests}.md`, `stubs/<slug>/`, and `tests/design/<slug>/`, which the loop's RED agents write. A slug is the feature's three-digit number and at least three words, `003-invoice-line-totals`, so features sort in order and names stay distinct. Workers read the PRD and decisions through git; the orchestrator hands them the slice.
 
 ## The gate
 
