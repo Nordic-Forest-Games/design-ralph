@@ -1,0 +1,48 @@
+== afa2e4 Build preview/records pane
+   write calls 8 lines emitted 892 comment lines 55 (6%) jsdoc>=4 lines: 5 blocks 24 lines move-call gen s 0
+   gen secs by target: {'scratch': 16, 'css': 15, 'tsx': 13, 'tests': 8, 'ts': 8, 'other': 4}
+   lines by target: {'tsx': 340, 'css': 313, 'scratch': 109, 'ts': 97, 'tests': 27}
+   comment lines by target: {'ts': 35, 'tsx': 13, 'css': 6, 'tests': 1, 'scratch': 0}
+== a81cd4 Build chat transcript box
+   write calls 14 lines emitted 1307 comment lines 78 (6%) jsdoc>=4 lines: 8 blocks 41 lines move-call gen s 1
+   gen secs by target: {'css': 33, 'tsx': 31, 'ts': 11, 'stub-json': 10, 'other': 4}
+   lines by target: {'css': 360, 'tsx': 345, 'multi': 278, 'stub-json': 172, 'ts': 145}
+   comment lines by target: {'ts': 41, 'tsx': 33, 'css': 17, 'multi': 0, 'stub-json': 0}
+== ad9123 Build composer and queued fixes
+   write calls 25 lines emitted 1554 comment lines 159 (10%) jsdoc>=4 lines: 18 blocks 91 lines move-call gen s 3
+   gen secs by target: {'tsx': 38, 'ts': 34, 'css': 26, 'stub-json': 10, 'tests': 9, 'other': 4, 'gallery': 2}
+   lines by target: {'multi': 432, 'tsx': 425, 'ts': 315, 'stub-json': 143, 'css': 127, 'tests': 95, 'gallery': 15}
+   comment lines by target: {'ts': 100, 'tsx': 69, 'css': 31, 'tests': 1, 'multi': 0, 'stub-json': 0, 'gallery': 0}
+== a89a74 States pass: pane and mobile
+   write calls 6 lines emitted 811 comment lines 89 (11%) jsdoc>=4 lines: 12 blocks 66 lines move-call gen s 0
+   gen secs by target: {'tsx': 22, 'css': 17, 'ts': 9, 'tests': 5, 'scratch': 4, 'gallery': 4}
+   lines by target: {'tsx': 377, 'css': 238, 'multi': 88, 'ts': 71, 'scratch': 37, 'gallery': 0, 'tests': 0}
+   comment lines by target: {'tsx': 40, 'ts': 39, 'css': 10, 'gallery': 5, 'multi': 0, 'scratch': 0, 'tests': 0}
+== a723dc States pass: transcript
+   write calls 14 lines emitted 854 comment lines 108 (13%) jsdoc>=4 lines: 15 blocks 90 lines move-call gen s 1
+   gen secs by target: {'tsx': 36, 'css': 18, 'ts': 12, 'stub-json': 5, 'other': 1}
+   lines by target: {'multi': 374, 'tsx': 242, 'css': 181, 'ts': 34, 'stub-json': 25}
+   comment lines by target: {'tsx': 93, 'ts': 56, 'css': 33, 'multi': 0, 'stub-json': 0}
+== a40c14 States pass: composer
+   write calls 7 lines emitted 671 comment lines 98 (15%) jsdoc>=4 lines: 11 blocks 69 lines move-call gen s 0
+   gen secs by target: {'tsx': 18, 'ts': 11, 'css': 11, 'stub-json': 5, 'gallery': 3}
+   lines by target: {'multi': 225, 'tsx': 204, 'ts': 138, 'css': 76, 'stub-json': 28, 'gallery': 0}
+   comment lines by target: {'tsx': 59, 'ts': 49, 'css': 14, 'stub-json': 0, 'multi': 0, 'gallery': 0}
+== ad95d2 Bake the tweaks
+   write calls 2 lines emitted 63 comment lines 4 (6%) jsdoc>=4 lines: 0 blocks 0 lines move-call gen s 0
+   gen secs by target: {'tsx': 4, 'css': 3}
+   lines by target: {'multi': 61, 'tsx': 2, 'css': 0}
+   comment lines by target: {'css': 10, 'tsx': 10, 'multi': 0}
+== a60ee8 UI from backend answers
+   write calls 16 lines emitted 757 comment lines 137 (18%) jsdoc>=4 lines: 10 blocks 57 lines move-call gen s 0
+   gen secs by target: {'ts': 38, 'tsx': 24, 'tests': 7, 'css': 2, 'docs-md': 2, 'stub-json': 1}
+   lines by target: {'multi': 407, 'tsx': 204, 'ts': 104, 'tests': 25, 'css': 7, 'docs-md': 6, 'stub-json': 5}
+   comment lines by target: {'ts': 455, 'tsx': 48, 'tests': 3, 'stub-json': 0, 'multi': 0, 'css': 0, 'docs-md': 0}
+== a976c2 Home opens last active feature
+   write calls 1 lines emitted 46 comment lines 11 (24%) jsdoc>=4 lines: 2 blocks 11 lines move-call gen s 0
+   gen secs by target: {'ts': 1, 'tsx': 1, 'stub-json': 1}
+   lines by target: {'tsx': 29, 'ts': 12, 'stub-json': 5}
+   comment lines by target: {'ts': 7, 'tsx': 4, 'stub-json': 0}
+TOTAL gen secs by target {'tsx': 186, 'ts': 125, 'css': 125, 'stub-json': 34, 'tests': 28, 'scratch': 20, 'other': 13, 'gallery': 9, 'docs-md': 2}
+TOTAL lines by target {'tsx': 2168, 'multi': 1865, 'css': 1302, 'ts': 916, 'stub-json': 378, 'tests': 147, 'scratch': 146, 'gallery': 15, 'docs-md': 6}
+TOTAL comment lines by target {'ts': 782, 'tsx': 369, 'css': 121, 'tests': 5, 'gallery': 5, 'scratch': 0, 'multi': 0, 'stub-json': 0, 'docs-md': 0}

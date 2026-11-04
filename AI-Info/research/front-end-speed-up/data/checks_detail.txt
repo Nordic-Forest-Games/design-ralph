@@ -1,0 +1,60 @@
+afa2e4 03:21:50 biome                          0.3s ok []
+afa2e4 03:23:01 biome                          0.4s ok []
+afa2e4 03:23:05 lint,typecheck                 0.9s FAIL ['ELIFECYCLE', 'Command failed', 'ELIFECYCLE']
+      OUT-TAIL: with exit code 1. / [ELIFECYCLE] Command failed with exit code 1. / $ next typegen && tsc --noEmit / Generating route types... / ✓ Types generated successfully /  M packages/ui/docs/features/001-feature-chat-screen/decisions.md /  M packages/ui/package.json /  M packages/ui/src/app/(app)/p/[project]/[feature]/chat-screen.module.css /  M packages/ui/src/app/(app)/p/[project]/[feature]/chat-screen.tsx /  M packages/ui/src/app/(app)/p/[project]/[feature]/page.tsx /  M pnpm-lock.yaml / ?? packages/ui/src/app/(app)/p/[project]/[feature]/pane/ / ?? packages/ui/src/lib/features/ / ?? packages/ui/stubs/001-feature-chat-screen/
+afa2e4 03:23:11 lint,typecheck,curl            1.0s ok []
+afa2e4 03:23:17 curl                           0.2s ok []
+afa2e4 03:23:30 curl                           0.2s ok []
+a81cd4 03:30:12 biome                          0.2s FAIL ['Found 1 error']
+      OUT-TAIL:   <fieldset> /    /     82 │   return ( /   > 83 │     <div role="group" aria-labelledby={questionId} className={styles.card}> /        │          ^^^^^^^^^^^^ /     84 │       <p id={questionId} className={styles.question}> /     85 │         {entry.question} /    /   i For examples and more information, see WAI-ARIA Roles /    /   i Replace with one of these elements: /    /   - <fieldset> /    /  / Checked 93 files in 42ms. Fixed 7 files. / Found 1 error. / Found 1 warning. / check ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ /  /   × Some errors were emitted while applying fixes.
+a81cd4 03:30:29 biome                          0.2s ok []
+a81cd4 03:30:33 biome,lint,typecheck           1.0s FAIL ['error TS2322', 'error TS2322', 'ELIFECYCLE']
+      OUT-TAIL: vent: BaseUIEvent<KeyboardEvent<HTMLInputElement>>) => void'. /   Types of parameters 'event' and 'event' are incompatible. /     Type 'BaseUIEvent<KeyboardEvent<HTMLInputElement>>' is not assignable to type 'KeyboardEvent<HTMLTextAreaElement>'. /       Types of property 'currentTarget' are incompatible. /         Type 'EventTarget & HTMLInputElement' is not assignable to type 'EventTarget & HTMLTextAreaElement'. /           Type 'EventTarget & HTMLInputElement' is missing the following properties from type 'HTMLTextAreaElement': cols, rows, textLength, wrap / [ELIFECYCLE] Command failed with exit code 1.
+a81cd4 03:30:38 biome,typecheck,lint           1.7s FAIL ['500']
+      OUT-TAIL: Checked 93 files in 27ms. No fixes applied. / $ next typegen && tsc --noEmit / Generating route types... / ✓ Types generated successfully / $ biome check . && pnpm check:css / Checked 93 files in 27ms. No fixes applied. / $ node scripts/check-css.mjs / 500
+a81cd4 03:30:42 curl                           0.0s ok []
+a81cd4 03:30:47 curl,lint,typecheck            4.0s ok []
+a81cd4 03:30:56 curl                           0.4s ok []
+ad9123 03:40:25 vitest,e2e                     1.1s ok []
+ad9123 03:43:59 biome                          0.3s ok []
+ad9123 03:44:13 e2e                           17.8s ok []
+ad9123 03:44:39 e2e                            3.3s ok []
+ad9123 03:44:47 e2e                            3.3s ok []
+ad9123 03:44:53 biome,typecheck                0.9s ok []
+ad9123 03:44:56 lint,typecheck,curl,curl       0.8s ok []
+ad9123 03:45:01 curl                           0.3s ok []
+ad9123 03:45:07 e2e,vitest,vitest              6.1s ok []
+a89a74 03:53:29 lint                           0.2s FAIL ['Found 3 errors', 'ELIFECYCLE', 'Command failed']
+      OUT-TAIL:      // After a restart the pane shows `starting` without waiting for the server to be asked again. /     15 21 │     const [restarted, setRestarted] = useState<FeaturePreview | null>(null) /    /  / Checked 113 files in 32ms. No fixes applied. / Found 3 errors. / check ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ /  /   × Some errors were emitted while running checks. /    /  / [ELIFECYCLE] Command failed with exit code 1. / Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL /  /   × "pnpm recursive run" failed in /Users/ca_ai/Desktop/ /   │ Projects/41.DesignRalph/Code0/packages/ui
+a89a74 03:53:31 biome,lint                     0.5s ok []
+a89a74 03:53:34 typecheck                      0.9s ok []
+a89a74 03:53:40 curl                          16.6s ok []
+a89a74 03:54:27 curl                           1.1s ok []
+a723dc 04:01:49 biome                          0.3s ok []
+a723dc 04:01:51 lint,typecheck                 1.0s ok []
+a723dc 04:01:58 biome,curl                     0.5s ok []
+a723dc 04:02:07 curl                           4.4s ok []
+a723dc 04:02:17 lint,typecheck                 0.8s ok []
+a40c14 04:07:00 lint,typecheck                 1.0s ok []
+a40c14 04:07:06 curl,curl                      1.6s ok []
+ad95d2 04:08:33 lint,typecheck                 0.9s ok []
+a60ee8 04:24:48 vitest                         1.3s ok []
+a60ee8 04:24:58 e2e                            5.5s ok []
+a60ee8 04:25:08 e2e                            5.7s FAIL ['1 failed', 'ELIFECYCLE', 'Command failed']
+      OUT-TAIL: ies the file:line of the element (379ms) /   ✓  4 e2e/design-mode.spec.ts:53:1 › the tweak route saves and reads tweaks.json (57ms) /   ✓  5 e2e/design-mode.spec.ts:60:1 › alt-click in a frame posts the pick to the parent, and shift marks it as an add (595ms) /   ✘  6 e2e/design-mode.spec.ts:91:1 › a pick is posted only to the origin DESIGN_KIT_PARENT_ORIGIN names (494ms) /   1 failed /   5 passed (5.2s) / [ELIFECYCLE] Command failed with exit code 1. / +  const parentOrigin = parseParentOrigin(process.env[PARENT_ORIGIN_ENV]) / +      <DesignOverlay stubs={stubs} states={states} parentOrigin={parentOrigin} />
+a60ee8 04:25:22 biome                          0.2s ok []
+a60ee8 04:25:24 lint,typecheck,typecheck       1.2s ok []
+a60ee8 04:25:31 curl,curl,curl,curl,curl       0.9s ok []
+a60ee8 04:25:39 curl                           0.2s ok []
+a60ee8 04:25:47 lint,typecheck,typecheck,vitest,vitest,e2e,curl   8.0s ok []
+a976c2 04:27:08 lint,typecheck                 1.2s ok []
+a976c2 04:27:11 curl                           0.1s ok []
+('afa2e4', 'Build preview/records pane', {'biome': 2, 'lint': 2, 'typecheck': 2, 'curl': 3}, 2.9, 1)
+('a81cd4', 'Build chat transcript box', {'biome': 4, 'lint': 3, 'typecheck': 3, 'curl': 3}, 7.4, 3)
+('ad9123', 'Build composer and queued fixes', {'vitest': 3, 'e2e': 5, 'biome': 2, 'typecheck': 2, 'lint': 1, 'curl': 3}, 33.9, 0)
+('a89a74', 'States pass: pane and mobile', {'lint': 2, 'biome': 1, 'typecheck': 1, 'curl': 2}, 19.3, 1)
+('a723dc', 'States pass: transcript', {'biome': 2, 'lint': 2, 'typecheck': 2, 'curl': 2}, 7.0, 0)
+('a40c14', 'States pass: composer', {'lint': 1, 'typecheck': 1, 'curl': 2}, 2.6, 0)
+('ad95d2', 'Bake the tweaks', {'lint': 1, 'typecheck': 1}, 0.9, 0)
+('a60ee8', 'UI from backend answers', {'vitest': 3, 'e2e': 3, 'biome': 1, 'lint': 2, 'typecheck': 4, 'curl': 7}, 22.9, 1)
+('a976c2', 'Home opens last active feature', {'lint': 1, 'typecheck': 1, 'curl': 1}, 1.3, 0)

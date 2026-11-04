@@ -1,0 +1,13 @@
+a24b86 Explore harness UI for chat scre thinking blocks secs total=15 tokens=352 tok/s=24 max-msg-think-tokens=137 blocks>=60s: []
+afa2e4 Build preview/records pane thinking blocks secs total=253 tokens=30251 tok/s=119 max-msg-think-tokens=17204 blocks>=60s: [(134, '03:21:09', 'pre')]
+a81cd4 Build chat transcript box thinking blocks secs total=289 tokens=34509 tok/s=119 max-msg-think-tokens=16246 blocks>=60s: [(124, '03:26:39', 'pre'), (120, '03:28:42', 'pre')]
+ad9123 Build composer and queued fixes thinking blocks secs total=448 tokens=51374 tok/s=115 max-msg-think-tokens=21261 blocks>=60s: [(165, '03:39:18', 'pre'), (69, '03:36:32', 'pre'), (64, '03:42:37', 'post')]
+a89a74 States pass: pane and mobile thinking blocks secs total=283 tokens=34008 tok/s=120 max-msg-think-tokens=19219 blocks>=60s: [(149, '03:50:33', 'pre'), (73, '03:52:06', 'pre')]
+a723dc States pass: transcript thinking blocks secs total=263 tokens=31159 tok/s=119 max-msg-think-tokens=17713 blocks>=60s: [(140, '03:58:36', 'pre'), (73, '04:00:00', 'pre')]
+a40c14 States pass: composer thinking blocks secs total=180 tokens=22061 tok/s=122 max-msg-think-tokens=10846 blocks>=60s: [(78, '04:05:52', 'pre')]
+ad95d2 Bake the tweaks thinking blocks secs total=17 tokens=813 tok/s=49 max-msg-think-tokens=235 blocks>=60s: []
+a60ee8 UI from backend answers thinking blocks secs total=231 tokens=26283 tok/s=114 max-msg-think-tokens=12695 blocks>=60s: [(97, '04:22:04', 'pre')]
+a976c2 Home opens last active feature thinking blocks secs total=26 tokens=1793 tok/s=69 max-msg-think-tokens=1578 blocks>=60s: []
+a1fd94 Verify PRD prior art: UI lib thinking blocks secs total=30 tokens=802 tok/s=27 max-msg-think-tokens=283 blocks>=60s: []
+a244b3 Verify PRD prior art: kit, plan, thinking blocks secs total=73 tokens=4265 tok/s=59 max-msg-think-tokens=2351 blocks>=60s: []
+builders: thinking tokens 232251 thinking secs 1990 min 33.2

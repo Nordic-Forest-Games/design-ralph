@@ -1,0 +1,47 @@
+# Front-end speed-up research
+
+Why the feature chat for `001-feature-chat-screen` took 102.5 min (151.5 with a reset first attempt), what Lovable and other builders do to show UI near-instantly, and two proposals to get the chat's frontend to about 20 min and the user's whole wait to about 25 min. A second pass (`10`–`16`) answers how DesignRalph reaches Lovable's front-end experience with the Ralph loop as its backend: by cutting the model turns each edit costs, not by changing the stack or forking an open-source builder, in four stages that are nearly all free on a subscription. It also corrects the first pass where marked "corrected Nov 4, 2026". All timings are feature 001 baselines; the only new measurement is an effort probe showing builders now run at medium. Analysis only, Nov 4, 2026: nothing in the repo was changed.
+
+Start with `00-synthesis.md`, then `10-lovable-parity.md`.
+
+## Files
+
+| File | Holds |
+| --- | --- |
+| `00-synthesis.md` | The answer: the Lovable-parity update, where the time went, root causes, what others do, both proposals in short, open questions |
+| `01-findings.md` | All measured numbers in one place: phase buckets, builders, questions, research highlights |
+| `02-time-timeline.md` | The main session's timeline: phase × bucket table, 15 longest gaps, slowest generation steps, time to first visible change |
+| `03-subagents.md` | Per-subagent table (time, tokens, thinking, reads, checks) and the top waste patterns, incl. the `xhigh` effort finding |
+| `04-decisions-and-questions.md` | Taxonomy of D1–D115, question-round statistics, where the user deviated, what a decision profile could skip, rewritten decisions |
+| `05-research-lovable.md` | gpt-engineer → Lovable: Visual Edits, main-agent-only writes, OJ, caching, fast apply; the 5 most applicable |
+| `06-research-other-builders.md` | bolt, v0, Claude Design, Dyad, Replit, Cursor, e2b, Sandpack, fast-apply models: mechanism × latency table |
+| `07-research-claude-code-levers.md` | Claude Code levers ranked by seconds saved: direct edits, fast mode, effort, warm builders, context packs, async hooks |
+| `08-proposal-instant-chat.md` | Proposal 1: an instant frontend lane, 12 levers with savings, risk and build size; the `xhigh` root cause and how to verify it |
+| `09-proposal-delegate-backend.md` | Proposal 2: moving design-test drafting, the backend grill, PRD, slices and issues out of the user's wait |
+| `10-lovable-parity.md` | The Lovable-parity report: effort status, gptengineer.js vs gpt-engineer, stack options, open-source builders, levers, no-model edits, the backend seam, cost, the four stages |
+| `11-research-lovable-lineage.md` | Notes: gpt-engineer, gptengineer.js and lovable.js, `lovable-tagger`, Lovable's template and prompts, its current architecture, what to copy |
+| `12-research-visual-editing.md` | Notes: DOM-to-source mapping, no-model write-back for text, CSS Modules and tokens, browser bridges, variants, the HMR path, a tool catalogue |
+| `13-research-speed-and-cost.md` | Notes: the effort verdict, Claude Code levers, model speeds, fast apply, subscription terms, cost per feature by lane |
+| `14-research-open-source-builders.md` | Notes: 12 open-source builders checked on GitHub, how each works, fork vs borrow, which engine paths the terms allow |
+| `15-research-backend-handoff.md` | Notes: how other builders keep the backend correct, the Ralph loop vs the state of the art, the contract pack at the lock |
+| `16-research-opinionated-stack.md` | Notes: what being opinionated bought Lovable, Tailwind vs CSS Modules evidence, options A–D, the spike to settle it |
+| `data/` | The analysis scripts (`*.py`) and their raw output (`*.txt`, `*.json`) the numbers come from; `usage.py` and `cost.py` give `13`'s token and cost figures |
+
+## Sources
+
+- Main transcript: `~/.claude/projects/-Users-ca-ai-Desktop-Projects-41-DesignRalph-Code0/734477d4-7d9d-4ea0-b297-17be48b9e665.jsonl`; subagents in the folder of the same name, `subagents/`.
+- The feature's records: `packages/ui/docs/features/001-feature-chat-screen/` (decisions, tests, PRD, slices); commit `1bd16b1`.
+- The process measured: `packages/skills/feature-chat/`, `grill-me/`, `prd-to-slices/`, `agents/frontend-builder.md`.
+- Lovable-parity research: the report `TEMPFILES/research/reports/Lovable parity with Ralph backend.md` (copied as `10`) and its notes in `TEMPFILES/research/research_notes/Lovable parity with Ralph backend/` (copied as `11`–`16`).
+- The effort check: session `34faf7d5`'s subagent transcripts (the probe builder), the container's PID 1 environment, `docker_setup/setup-shell.sh`, `.pi/settings.json`, `bootstrap/ralph-loop.sh` and `/home/app/.claude/settings.json`.
+- Web sources are linked inline in `05`–`07` and `10`–`16`.
+
+## Keeping this README current
+
+Update this README in the same change as any file in this folder:
+
+- **Adding a file:** give it the next number (`17-…`), add a row to the Files table saying what it holds, and add its sources under Sources if they are new.
+- **Changing a file's conclusions:** update the summary paragraph at the top and `00-synthesis.md` if the headline numbers, root causes or recommendations moved.
+- **Deleting or renaming a file:** remove or rename its row; fix references to it in the other files (`grep -n "<old name>" *.md`).
+- **New measurements** (e.g. after the proposals are tried): add them as a new numbered file rather than overwriting the baseline, and say in the summary which numbers are baseline and which are after.
+- Keep the table one line per file, and the date in the summary paragraph at the top set to the last substantive change.

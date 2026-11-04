@@ -1,0 +1,19 @@
+start    end        min tools toolmin type / description / model
+03:06:53 03:08:02   1.2    24     0.0 Explore / Explore harness UI for chat screen / claude-opus-5-5 / a24b862e638130bc6
+03:17:42 03:23:46   6.1    31     0.1 frontend-builder / Build preview/records pane / claude-sonnet-5-5 / afa2e4752057a01a7
+03:24:19 03:31:14   6.9    27     0.1 frontend-builder / Build chat transcript box / claude-sonnet-5-5 / a81cd4406c51547d0
+03:35:02 03:45:55  10.9    52     0.6 frontend-builder / Build composer and queued fixes / claude-sonnet-5-5 / ad91237863b2677cf
+03:47:47 03:54:59   7.2    32     0.7 frontend-builder / States pass: pane and mobile / claude-sonnet-5-5 / a89a74beabb554acf
+03:56:02 04:02:34   6.5    32     0.1 frontend-builder / States pass: transcript / claude-sonnet-5-5 / a723dcde2392d6640
+04:02:58 04:07:32   4.6    26     0.1 frontend-builder / States pass: composer / claude-sonnet-5-5 / a40c14f6b04fc51a1
+04:08:04 04:08:40   0.6    10     0.0 frontend-builder / Bake the tweaks / claude-sonnet-5-5 / ad95d2c495ba7563a
+04:20:06 04:26:11   6.1    37     0.4 frontend-builder / UI from backend answers / claude-sonnet-5-5 / a60ee8a62e814bf7b
+04:26:32 04:27:19   0.8     9     0.0 frontend-builder / Home opens last active feature / claude-sonnet-5-5 / a976c23de2efbb267
+04:32:23 04:33:16   0.9    11     0.0 Explore / Verify PRD prior art: UI lib / claude-opus-5-5 / a1fd94f44edd368b0
+04:32:31 04:34:28   2.0    18     0.0 Explore / Verify PRD prior art: kit, plan, config / claude-opus-5-5 / a244b3745c2f879fb
+04:58:33 05:00:18   1.8     7     0.0 general-purpose / Timeline: where main-session time went / claude-opus-5-5 / a436cdc783b1eb52b
+04:58:45 05:00:22   1.6     8     0.0 general-purpose / Subagent runs: cost and latency / claude-opus-5-5 / a0e5d48c3866a946e
+04:58:55 05:00:28   1.5    15     0.0 general-purpose / Decision taxonomy and question rounds / claude-opus-5-5 / aeac69eb30d16fb00
+04:59:04 05:00:38   1.6    15     2.9 general-purpose / Research: gpt-engineer and Lovable speed / claude-opus-5-5 / ae943d1a5ecde60e9
+04:59:12 05:00:36   1.4    13     2.7 general-purpose / Research: bolt, v0, others' instant views / claude-opus-5-5 / a069a86fcce738862
+04:59:21 05:00:30   1.1    16     0.7 general-purpose / Research: fast agent loops in Claude Code / claude-opus-5-5 / abd651849d2d3f161

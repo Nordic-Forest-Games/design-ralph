@@ -1,0 +1,42 @@
+Frontend builders (serial chain):
+launch   report     min gap_prev tools tool_s out_tok  description
+03:17:42 03:23:46   6.1      0.0    31      7   50017  Build preview/records pane
+03:24:19 03:31:14   6.9      0.6    27      9   58529  Build chat transcript box
+03:35:02 03:45:55  10.9      3.8    52     37   85684  Build composer and queued fixes
+03:47:47 03:54:59   7.2      1.9    32     40   55568  States pass: pane and mobile
+03:56:02 04:02:34   6.5      1.1    32      9   53403  States pass: transcript
+04:02:58 04:07:32   4.6      0.4    26      4   39777  States pass: composer
+04:08:04 04:08:40   0.6      0.5    10      2    5099  Bake the tweaks
+04:20:06 04:26:11   6.1     11.4    37     25   48122  UI from backend answers
+04:26:32 04:27:19   0.8      0.4     9      2    5274  Home opens last active feature
+Builder run time total 49.6 min; tool exec inside builders 2.2 min
+Max builders running at once: 1
+
+Critical-path view (min):
+   33.6  builder only (main idle, nothing asked)
+   28.0  user deciding/reviewing (nothing else running)
+   24.9  main working
+   12.8  user deciding/reviewing (builder also running)
+    3.2  main working (builder also running)
+
+UI stage (1b+1c, structure set -> "UI is set"): 53.3 min; builders ran 42.1 min of it
+
+Box: first question -> decisions locked -> builder launched -> report
+box                    Q->report lock->launch(queue)   run
+pane                         8.8                 1.9   6.1
+transcript                  13.4                 6.1   6.9
+composer                    27.5                16.2  10.9
+states: pane+mobile         19.8                 0.2   7.2
+states: transcript          16.1                 0.2   6.5
+states: composer            21.0                15.4   4.6
+  (composer first round locked 03:18:52; two more composer rounds 03:31:41-03:34:42 came from the transcript builder report)
+  (states: composer decisions D66-D67 locked 03:47:32; it waited for the two states builders before it)
+
+Parallel counterfactual, boxes: all three launched 03:18:52 -> done 03:29:46 vs actual 03:45:55 = 16.1 min sooner
+Parallel counterfactual, states: all three launched 03:47:47 -> done 03:54:59 vs actual 04:07:32 = 12.6 min sooner
+
+Time to first visible change:
+  first message 03:06:27 -> preview up (template shell) 03:07:19 = 0.9 min
+  first message 03:06:27 -> wireframe routes 200 03:10:43 = 4.3 min; user pointed at it 03:11:17 = 4.8 min
+  restructured wireframe (one assumed feature) 200 at 03:13:48 = 7.3 min
+  first real box (pane) visible 03:23:46 = 17.3 min after first message

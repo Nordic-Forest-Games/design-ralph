@@ -1,0 +1,40 @@
+a24b86|Explore|Explore harness UI for chat screen|03:06-03:08|1.2|opus-5-5|0.35M|8k (0k think)|R13 Br11|1.2 (0.2 think)|0.0|0.00|0.0|0.5|sum=1.6|loc=0|ui=0|rep_words=1277
+afa2e4|frontend-builder|Build preview/records pane|03:17-03:23|6.1|sonnet-5-5|2.14M|50k (30k think)|Br17 Bw8 R3 Bc3|3.5 (3.1 think)|1.1|0.05|1.1|0.4|sum=6.1|loc=886|ui=21|rep_words=805
+a81cd4|frontend-builder|Build chat transcript box|03:24-03:31|6.9|sonnet-5-5|2.36M|58k (34k think)|Bw12 Br11 W/E2 Bc2|4.4 (4.1 think)|1.5|0.12|0.7|0.2|sum=6.9|loc=1300|ui=18|rep_words=902
+ad9123|frontend-builder|Build composer and queued fixes|03:35-03:45|10.9|sonnet-5-5|7.33M|85k (51k think)|Bw24 Br22 Bc5 W/E1|4.9 (4.5 think)|2.1|0.57|2.9|0.4|sum=10.9|loc=1552|ui=28|rep_words=860
+a89a74|frontend-builder|States pass: pane and mobile|03:47-03:54|7.2|sonnet-5-5|2.59M|55k (34k think)|Br19 Bw6 Bc4 R3|4.4 (4.0 think)|1.0|0.64|0.7|0.5|sum=7.2|loc=811|ui=21|rep_words=1009
+a723dc|frontend-builder|States pass: transcript|03:56-04:02|6.5|sonnet-5-5|3.38M|53k (31k think)|Br14 Bw14 Bc3 bash1|4.0 (3.7 think)|1.2|0.12|0.7|0.5|sum=6.5|loc=856|ui=18|rep_words=955
+a40c14|frontend-builder|States pass: composer|04:02-04:07|4.6|sonnet-5-5|2.08M|39k (22k think)|Br16 Bw7 Bc2 R1|2.9 (2.5 think)|0.8|0.04|0.5|0.3|sum=4.6|loc=671|ui=17|rep_words=866
+ad95d2|frontend-builder|Bake the tweaks|04:08-04:08|0.6|sonnet-5-5|0.42M|5k (0k think)|Br6 R1 Bw1 W/E1 Bc1|0.3 (0.1 think)|0.1|0.01|0.1|0.0|sum=0.6|loc=63|ui=9|rep_words=281
+a60ee8|frontend-builder|UI from backend answers|04:20-04:26|6.1|sonnet-5-5|3.81M|48k (26k think)|Bw16 Br15 R3 Bc3|2.8 (2.5 think)|1.2|0.38|1.3|0.3|sum=6.1|loc=758|ui=4|rep_words=881
+a976c2|frontend-builder|Home opens last active feature|04:26-04:27|0.8|sonnet-5-5|0.39M|5k (1k think)|Br4 R3 Bw1 Bc1|0.5 (0.4 think)|0.1|0.02|0.0|0.1|sum=0.8|loc=46|ui=1|rep_words=394
+a1fd94|Explore|Verify PRD prior art: UI lib|04:32-04:33|0.9|opus-5-5|0.20M|4k (0k think)|Br10 R1|0.9 (0.5 think)|0.0|0.00|0.0|0.1|sum=1.0|loc=0|ui=0|rep_words=487
+a244b3|Explore|Verify PRD prior art: kit, plan, config|04:32-04:34|2.0|opus-5-5|0.40M|10k (4k think)|Br16 R2|2.0 (1.2 think)|0.0|0.00|0.0|0.2|sum=2.2|loc=0|ui=0|rep_words=841
+Explore:checks 0.0
+Explore:inp 955748
+Explore:other 0.8
+Explore:out 23618
+Explore:pre 3.99
+Explore:pre_think 1.96
+Explore:think 0.0
+Explore:thk 5419
+Explore:tool:Br 37
+Explore:tool:R 16
+Explore:wall 3.99
+Explore:write 0.0
+frontend-builder:checks 1.95
+frontend-builder:inp 24494305
+frontend-builder:other 2.78
+frontend-builder:out 401473
+frontend-builder:pre 27.72
+frontend-builder:pre_think 25.11
+frontend-builder:think 8.06
+frontend-builder:thk 232251
+frontend-builder:tool:Bc 24
+frontend-builder:tool:Br 124
+frontend-builder:tool:Bw 89
+frontend-builder:tool:R 14
+frontend-builder:tool:W/E 4
+frontend-builder:tool:bash 1
+frontend-builder:wall 49.57
+frontend-builder:write 9.05

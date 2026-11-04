@@ -1,0 +1,127 @@
+
+## HUMAN 5 03:06:27: <command-message>feature-chat</command-message>
+<command-name>/feature-chat</command-name>
+<command-args>lets build the feature chat</command-args>
+
+## QUEUED 58 03:06:32: in @AI-Info/implementation-plans/harness-build-plan.md
+
+## ASK 113 03:06:58 -> 03:07:16 (2q)
+Your questions have been answered: "Feature slug for the harness feature chat screen? It goes in packages/ui/docs/features/ (none exist yet, so 001)."="001-feature-chat-screen (Recommended)", "The user sentence for this feature?"="Recommended sentence". You can now continue with these answers in mind.
+
+## ASK 131 03:07:30 -> 03:07:58 (1q)
+Your questions have been answered: "Which route does the feature chat screen live on?"="/p/[project]/[feature]". You can now continue with these answers in mind.
+
+## ASK 149 03:08:06 -> 03:08:47 (1q)
+Your questions have been answered: "Beyond the chat transcript, the message composer and the preview, which boxes does the screen need? (Each becomes a grey box you can then move or drop.)"="Records panel". You can now continue with these answers in mind.
+
+## QUEUED 174 03:08:49: preview on the left, chat on the right. 
+
+we also need a select a project page, and then for the project, a list of all features we have there
+
+## QUEUED 175 03:09:01: we can stub it with fake data, and not polish that up for now
+
+## QUEUED 176 03:09:04: but hte flow is important
+
+## ASK 277 03:11:17 -> 03:12:38 (2q)
+The user answered: "Where should the records panel (decisions, tests, PRD, slices) sit? Flip the records-placement tweak on the chat page to compare."="have a preview/decisions/tests/prd tab, so in the preview screen", "Which creation actions does the flow need?"="New feature on feature list, New project on project list, "both of the above, but we dont need to do backend for it. just frontend stubbing"". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.
+
+## HUMAN 292 03:13:09: or. nvm, lets skip it completely. lets assume we have one project feature we have selected and lets go with that
+
+## ASK 334 03:14:03 -> 03:14:38 (2q)
+The user answered: "Should the slices get their own tab next to Preview | Decisions | Tests | PRD?"="Inside the PRD tab (Recommended)", "Is the structure set? (Look at the chat page first.)"="Preview, or the open record
+Preview: the app at this feature's working tree, live (next dev in design mode, with the overlay). Decisions, Tests, PRD: that file as the chat writes it.
+". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.
+
+## ASK 340 03:14:58 -> 03:15:34 (3q)
+Your questions have been answered: "How does the Decisions tab show the log?"="One card per decision (Recommended)", "How do the Tests and PRD tabs show their files?"="Tests as cards, PRD as markdown + slice list (Recommended)", "Can you edit a record directly in its tab?"="Read-only (Recommended)". You can now continue with these answers in mind.
+
+## ASK 346 03:15:44 -> 03:15:51 (1q)
+Your questions have been answered: "The PRD tab renders prd.md. Add a markdown renderer dependency?"="react-markdown + remark-gfm (Recommended)". You can now continue with these answers in mind.
+
+## QUEUED 357 03:15:41: you should expand the preview or the open record card
+
+## HUMAN 368 03:16:04: now its too short in height
+
+## HUMAN 412 03:17:17: hmm ok. it didnt update automatically, but it did on reload. 
+
+continue
+
+## ASK 432 03:17:52 -> 03:18:12 (3q)
+Your questions have been answered: "How do the agent's questions with options show in the transcript?"="Inline card with buttons (Recommended)", "How does a running background builder show?"="Inline status card (Recommended)", "What does the transcript show of the agent's own work (file edits, commands, reads)?"="Collapsed one-liner (Recommended)". You can now continue with these answers in mind.
+
+## ASK 442 03:18:25 -> 03:18:52 (3q)
+Your questions have been answered: "How do elements you pick in the preview (Alt-click) show in the composer?"="Chips above the input (Recommended)", "Can you send a message while the agent is mid-turn?"="Yes, queued (Recommended)", "Can you attach files or images to a message?"="No (Recommended)". You can now continue with these answers in mind.
+
+## ASK 498 03:24:25 -> 03:26:24 (3q)
+Your questions have been answered: "The PRD tab's slice table has a HITL type. Should a HITL slice show why a person is needed?"="Yes, under the title (Recommended)", "Test titles carry their decision references, e.g. 'Lines add up into the total (D1, D2, D6)'. Keep them like that?"="Keep in the title (Recommended)", "The 'agent' / AFK / HITL Badge lives in the chat screen's folder. Promote it to the shared components?"="Promote to components/ui". You can now continue with these answers in mind.
+
+## ASK 544 03:31:41 -> 03:32:52 (4q)
+Your questions have been answered: "When you send a message with picked elements (the composer chips), does the sent message show them in the transcript?"="Yes, as small chips under the text (Recommended)", "Builder cards only know running and done. Which other outcomes should they show?"="Stopped, Failed", "Can the agent ask multi-select questions (pick several options)?"="Yes, checkboxes + Submit (Recommended)", "Two small shared-component fixes the builder hit: export the internal icons (Check, ChevronDown, Alert...) from components/ui, and fix Textarea's props being typed as an input's?"="Yes, both (Recommended)". You can now continue with these answers in mind.
+
+## ASK 561 03:33:22 -> 03:34:42 (1q)
+Your questions have been answered: "Picked-element chips need the preview to tell the chat what you Alt-clicked. Today the design kit's Alt-click only copies file:line to the clipboard. How should the composer get picks?"="Real now: kit posts to parent (Recommended)". You can now continue with these answers in mind.
+
+## ASK 583 03:35:09 -> 03:36:09 (1q)
+Your questions have been answered: "How does the chat screen behave on a narrow screen (phone, < 48rem)?"="One column, Chat/Preview switch (Recommended)". You can now continue with these answers in mind.
+
+## ASK 598 03:36:15 -> 03:37:04 (2q)
+Your questions have been answered: "What does a brand-new chat (empty transcript) show before your first message?"="Prompt for the user sentence (Recommended)", "What does the Preview tab show while the preview container starts (it stops when idle and restarts when you open the chat)?"="'Starting the preview…' + spinner (Recommended)". You can now continue with these answers in mind.
+
+## ASK 663 03:46:30 -> 03:47:32 (2q)
+Your questions have been answered: "What does the Preview tab show when the preview container fails to start?"="Message + reason + Restart (Recommended)", "What happens when the chat session drops (process crash, network) and the harness resumes it?"="Banner above composer, still typeable (Recommended)". You can now continue with these answers in mind.
+
+## HUMAN 690 03:54:58: for design, card gap 8, padding 8, inut min 2.5, message gap 16
+
+## ASK 716 03:55:27 -> 03:55:50 (2q)
+Your questions have been answered: "On a phone the switch at the top reads 'Chat | Feature' (the second shows the Preview/Decisions/Tests/PRD pane). Label?"="Chat | App", "When a tab or the transcript fails to load, how does the user retry?"="'Try again' button (Recommended)". You can now continue with these answers in mind.
+
+## ASK 786 04:07:49 -> 04:07:58 (1q)
+Your questions have been answered: "Is the UI set? If yes, a builder bakes the tweaks (card gap 8, padding 8, input 2.5rem, message gap 16, flat agent messages) and we move to the design tests."="Set, bake it". You can now continue with these answers in mind.
+
+## ASK 809 04:08:27 -> 04:09:33 (1q)
+Your questions have been answered: "Which design tests prove the feature? (Each costs the loop two agents; 3–6 is the norm.)"="T1 Send → reply, T3 Stop + queued". You can now continue with these answers in mind.
+
+## ASK 825 04:09:38 -> 04:09:52 (1q)
+Your questions have been answered: "Agent messages: your panel was on 'bubble' but flat got baked. Which one?"="Flat". You can now continue with these answers in mind.
+
+## ASK 858 04:10:57 -> 04:11:45 (4q)
+Your questions have been answered: "Where do a feature's chat agent and its next dev preview run, for this feature's backend?"="Local processes first (Recommended)", "Where is the transcript stored?"="Harness MySQL, one row per event (Recommended)", "Where do the Decisions, Tests and PRD tabs read from?"="Files in the working tree (Recommended)", "How do the project and feature rows exist, with the project picker and New feature skipped (D7)?"="CLI command (Recommended)". You can now continue with these answers in mind.
+
+## ASK 871 04:12:12 -> 04:13:14 (4q)
+The user answered: "How do the agent's messages arrive in the transcript?"="As they're written (Recommended)", "How does the browser reach a feature's preview (next dev)?"="Own port, direct (Recommended)", "When does a feature's chat process and preview stop on their own?"="10 min idle", "Limits on a message?"="10,000 chars and 10 picks". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.
+
+## ASK 887 04:13:48 -> 04:18:23 (4q)
+The user answered: "Who may see and use a feature's chat?"="just the signed in user. but not sure we are to add this now?", "What does a URL for a project or feature that doesn't exist show?"="404 page in the shell (Recommended)", "Which database does a feature's preview app use?"="Its own, per feature (Recommended)", "How does a chat know to run the feature-chat process?"="First message invokes the skill (Recommended)". Read the answers carefully — they may request clarification, changes, or that you not proceed — and follow what they actually say.
+
+## ASK 915 04:19:01 -> 04:19:43 (1q)
+Your questions have been answered: "Access for this feature: each of its data functions and actions starts with the existing getSession() and refuses without a session (one line each; today the session is a stub that is always signed in). The real login stays with the template's auth slice. OK?"="Yes, just the check (Recommended)". You can now continue with these answers in mind.
+
+## ASK 957 04:20:29 -> 04:20:49 (1q)
+Your questions have been answered: "Lock T1 and T2 as written? Once locked they don't change, and the loop's TDD writer turns each into a Playwright test."="Lock them". You can now continue with these answers in mind.
+
+## ASK 980 04:21:07 -> 04:21:38 (1q)
+Your questions have been answered: "Once real data exists, `/` can't keep redirecting to the hard-coded `/p/harness/001-feature-chat-screen` (D7). What should it do?"="Open the last active feature (Recommended)". You can now continue with these answers in mind.
+
+## ASK 1197 04:29:28 -> 04:30:16 (3q)
+Your questions have been answered: "How does the harness talk to MySQL?"="mysql2 + plain SQL migrations (Recommended)", "Where does MySQL run for dev, the loop and tests?"="compose.yaml service (Recommended)", "Where is the MySQL foundation built first?"="In packages/ui, by this feature (Recommended)". You can now continue with these answers in mind.
+
+## ASK 1352 04:35:36 -> 04:45:38 (1q)
+Your questions have been answered: "OK the slice breakdown? On OK I finish: create the 10 issues unlabelled, write design.md, squash to one commit, rebase, run pnpm gate, push to main, then label the AFK slices agent-ready."="OK, finish". You can now continue with these answers in mind.
+
+## HUMAN 1493 04:56:55: Ok. I feel this took AGES. like... 2 hours? 3? For one feature? It was insane.
+
+
+do a deep dive with subagents and map out for me
+
+Look at transcripts for this, and subgagents, and git history
+
+where the time went
+what type of decisions we made
+also fire off research subagents  on how gptengineer (lovables first open source project on github) and other harnesses do to get INSTANT VIEWS
+
+
+like... i
+
+## HUMAN 1509 04:57:32: internet maybe dropped, try again
+
+## QUEUED 1543 04:59:06: dont build the redesign now. just analyze, compare, and synthesize. but dont act on it

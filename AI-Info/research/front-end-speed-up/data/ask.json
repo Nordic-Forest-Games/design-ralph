@@ -1,0 +1,2068 @@
+[
+ {
+  "round": 1,
+  "asked": "2026-11-04T03:06:58.344Z",
+  "answered": "2026-11-04T03:07:16.107Z",
+  "secs": 17.763,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Feature slug for the harness feature chat screen? It goes in packages/ui/docs/features/ (none exist yet, so 001).",
+    "header": "Slug",
+    "multi": false,
+    "options": [
+     "001-feature-chat-screen (Recommended)",
+     "001-feature-chat-with-preview",
+     "001-project-feature-chat"
+    ],
+    "rec": [
+     "001-feature-chat-screen (Recommended)"
+    ]
+   },
+   {
+    "q": "The user sentence for this feature?",
+    "header": "Sentence",
+    "multi": false,
+    "options": [
+     "Recommended sentence",
+     "Narrower: frontend stage only"
+    ],
+    "rec": [
+     "Recommended sentence"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"Feature slug for the harness feature chat screen? It goes in packages/ui/docs/features/ (none exist yet, so 001).\"=\"001-feature-chat-screen (Recommended)\", \"The user sentence for this feature?\"=\"Recommended sentence\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Feature slug for the harness feature chat screen? It goes in packages/ui/docs/features/ (none exist yet, so 001).",
+     "header": "Slug",
+     "options": [
+      {
+       "label": "001-feature-chat-screen (Recommended)",
+       "description": "Names the screen the plan's Phase 0 step 4 asks for."
+      },
+      {
+       "label": "001-feature-chat-with-preview",
+       "description": "Stresses the chat + live preview pairing."
+      },
+      {
+       "label": "001-project-feature-chat",
+       "description": "Puts it under a project, as the URL likely will be."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "The user sentence for this feature?",
+     "header": "Sentence",
+     "options": [
+      {
+       "label": "Recommended sentence",
+       "description": "As the developer, when I open a feature in one of my projects, I want a chat beside the live preview of my app, so that I design the feature on the real app and finish with its frontend on main and its backend slices queued."
+      },
+      {
+       "label": "Narrower: frontend stage only",
+       "description": "Same, but ending at 'so that I design the feature's UI on the real app with the agent' \u2014 stages after design tests come later."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "Feature slug for the harness feature chat screen? It goes in packages/ui/docs/features/ (none exist yet, so 001).": "001-feature-chat-screen (Recommended)",
+    "The user sentence for this feature?": "Recommended sentence"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 2,
+  "asked": "2026-11-04T03:07:30.216Z",
+  "answered": "2026-11-04T03:07:58.044Z",
+  "secs": 27.828,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Which route does the feature chat screen live on?",
+    "header": "Route",
+    "multi": false,
+    "options": [
+     "/projects/[project]/features/[feature] (Recommended)",
+     "/p/[project]/[feature]",
+     "/chat/[featureId]"
+    ],
+    "rec": [
+     "/projects/[project]/features/[feature] (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"Which route does the feature chat screen live on?\"=\"/p/[project]/[feature]\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Which route does the feature chat screen live on?",
+     "header": "Route",
+     "options": [
+      {
+       "label": "/projects/[project]/features/[feature] (Recommended)",
+       "description": "Mirrors the data model (project \u2192 feature). Project and feature slugs in the URL, so a chat is bookmarkable and switching projects is a URL change."
+      },
+      {
+       "label": "/p/[project]/[feature]",
+       "description": "Shorter URL, same nesting."
+      },
+      {
+       "label": "/chat/[featureId]",
+       "description": "Flat; project comes from the feature. Hides the project from the URL."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "Which route does the feature chat screen live on?": "/p/[project]/[feature]"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 3,
+  "asked": "2026-11-04T03:08:06.740Z",
+  "answered": "2026-11-04T03:08:47.335Z",
+  "secs": 40.595,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Beyond the chat transcript, the message composer and the preview, which boxes does the screen need? (Each becomes a grey box you can then move or drop.)",
+    "header": "Boxes",
+    "multi": true,
+    "options": [
+     "Stage tracker",
+     "Header: project + feature",
+     "Preview toolbar",
+     "Records panel"
+    ],
+    "rec": []
+   }
+  ],
+  "result_text": "Your questions have been answered: \"Beyond the chat transcript, the message composer and the preview, which boxes does the screen need? (Each becomes a grey box you can then move or drop.)\"=\"Records panel\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Beyond the chat transcript, the message composer and the preview, which boxes does the screen need? (Each becomes a grey box you can then move or drop.)",
+     "header": "Boxes",
+     "options": [
+      {
+       "label": "Stage tracker",
+       "description": "Frontend \u2192 Design tests \u2192 Backend \u2192 PRD & slices \u2192 Finish, showing where this chat is."
+      },
+      {
+       "label": "Header: project + feature",
+       "description": "Project name/switcher, feature slug and title, back to the project. The minimal navigation to reach and leave the screen."
+      },
+      {
+       "label": "Preview toolbar",
+       "description": "Route/URL of the previewed page, reload, open in new tab, stub outlines on/off."
+      },
+      {
+       "label": "Records panel",
+       "description": "Tabbed view of decisions.md, tests.md, PRD and slices as they're written, so you can read the log without asking."
+      }
+     ],
+     "multiSelect": true
+    }
+   ],
+   "answers": {
+    "Beyond the chat transcript, the message composer and the preview, which boxes does the screen need? (Each becomes a grey box you can then move or drop.)": "Records panel"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 4,
+  "asked": "2026-11-04T03:11:17.416Z",
+  "answered": "2026-11-04T03:12:38.477Z",
+  "secs": 81.061,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Where should the records panel (decisions, tests, PRD, slices) sit? Flip the records-placement tweak on the chat page to compare.",
+    "header": "Records",
+    "multi": false,
+    "options": [
+     "chat-tab (Recommended)",
+     "column",
+     "drawer"
+    ],
+    "rec": [
+     "chat-tab (Recommended)"
+    ]
+   },
+   {
+    "q": "Which creation actions does the flow need?",
+    "header": "Actions",
+    "multi": true,
+    "options": [
+     "New feature on feature list",
+     "New project on project list"
+    ],
+    "rec": []
+   }
+  ],
+  "result_text": "The user answered: \"Where should the records panel (decisions, tests, PRD, slices) sit? Flip the records-placement tweak on the chat page to compare.\"=\"have a preview/decisions/tests/prd tab, so in the preview screen\", \"Which creation actions does the flow need?\"=\"New feature on feature list, New project on project list, \"both of the above, but we dont need to do backend for it. just frontend stubbing\"\". Read the answers carefully \u2014 they may request clarification, changes, or that you not proceed \u2014 and follow what they actually say.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Where should the records panel (decisions, tests, PRD, slices) sit? Flip the records-placement tweak on the chat page to compare.",
+     "header": "Records",
+     "options": [
+      {
+       "label": "chat-tab (Recommended)",
+       "description": "A Chat | Records tab strip at the top of the chat column. Keeps the preview at full width, and you rarely read records while chatting."
+      },
+      {
+       "label": "column",
+       "description": "Its own third column to the right of the chat. Always visible, but the preview loses about 22rem."
+      },
+      {
+       "label": "drawer",
+       "description": "Slides over the right edge of the preview when opened."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Which creation actions does the flow need?",
+     "header": "Actions",
+     "options": [
+      {
+       "label": "New feature on feature list",
+       "description": "Starts a new chat: takes the next number, asks for the slug, then opens /p/[project]/[feature]. In the plan, every chat starts this way."
+      },
+      {
+       "label": "New project on project list",
+       "description": "Creates a project from the template (founder vision R3)."
+      }
+     ],
+     "multiSelect": true
+    }
+   ],
+   "answers": {
+    "Where should the records panel (decisions, tests, PRD, slices) sit? Flip the records-placement tweak on the chat page to compare.": "have a preview/decisions/tests/prd tab, so in the preview screen",
+    "Which creation actions does the flow need?": "New feature on feature list, New project on project list, \"both of the above, but we dont need to do backend for it. just frontend stubbing\""
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 5,
+  "asked": "2026-11-04T03:14:03.095Z",
+  "answered": "2026-11-04T03:14:38.334Z",
+  "secs": 35.239,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Should the slices get their own tab next to Preview | Decisions | Tests | PRD?",
+    "header": "Slices",
+    "multi": false,
+    "options": [
+     "Inside the PRD tab (Recommended)",
+     "Own Slices tab",
+     "No slices shown"
+    ],
+    "rec": [
+     "Inside the PRD tab (Recommended)"
+    ]
+   },
+   {
+    "q": "Is the structure set? (Look at the chat page first.)",
+    "header": "Structure",
+    "multi": false,
+    "options": [
+     "Set, go to 1b",
+     "Not yet"
+    ],
+    "rec": []
+   }
+  ],
+  "result_text": "The user answered: \"Should the slices get their own tab next to Preview | Decisions | Tests | PRD?\"=\"Inside the PRD tab (Recommended)\", \"Is the structure set? (Look at the chat page first.)\"=\"Preview, or the open record\nPreview: the app at this feature's working tree, live (next dev in design mode, with the overlay). Decisions, Tests, PRD: that file as the chat writes it.\n\". Read the answers carefully \u2014 they may request clarification, changes, or that you not proceed \u2014 and follow what they actually say.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Should the slices get their own tab next to Preview | Decisions | Tests | PRD?",
+     "header": "Slices",
+     "options": [
+      {
+       "label": "Inside the PRD tab (Recommended)",
+       "description": "The PRD tab shows prd.md and then the slice breakdown. Slices only exist after the PRD, so a separate tab would sit empty most of the chat."
+      },
+      {
+       "label": "Own Slices tab",
+       "description": "A fifth tab: Preview | Decisions | Tests | PRD | Slices."
+      },
+      {
+       "label": "No slices shown",
+       "description": "Slices are visible only once they're filed."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Is the structure set? (Look at the chat page first.)",
+     "header": "Structure",
+     "options": [
+      {
+       "label": "Set, go to 1b",
+       "description": "Start filling boxes. You pick the first one: tabs, preview/records view, transcript or composer."
+      },
+      {
+       "label": "Not yet",
+       "description": "Tell me what to move, resize or drop."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "Should the slices get their own tab next to Preview | Decisions | Tests | PRD?": "Inside the PRD tab (Recommended)",
+    "Is the structure set? (Look at the chat page first.)": "Preview, or the open record\nPreview: the app at this feature's working tree, live (next dev in design mode, with the overlay). Decisions, Tests, PRD: that file as the chat writes it.\n"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 6,
+  "asked": "2026-11-04T03:14:58.038Z",
+  "answered": "2026-11-04T03:15:34.494Z",
+  "secs": 36.456,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "How does the Decisions tab show the log?",
+    "header": "Decisions",
+    "multi": false,
+    "options": [
+     "One card per decision (Recommended)",
+     "Rendered markdown",
+     "Compact table"
+    ],
+    "rec": [
+     "One card per decision (Recommended)"
+    ]
+   },
+   {
+    "q": "How do the Tests and PRD tabs show their files?",
+    "header": "Tests & PRD",
+    "multi": false,
+    "options": [
+     "Tests as cards, PRD as markdown + slice list (Recommended)",
+     "Everything as rendered markdown"
+    ],
+    "rec": [
+     "Tests as cards, PRD as markdown + slice list (Recommended)"
+    ]
+   },
+   {
+    "q": "Can you edit a record directly in its tab?",
+    "header": "Editing",
+    "multi": false,
+    "options": [
+     "Read-only (Recommended)",
+     "Editable"
+    ],
+    "rec": [
+     "Read-only (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"How does the Decisions tab show the log?\"=\"One card per decision (Recommended)\", \"How do the Tests and PRD tabs show their files?\"=\"Tests as cards, PRD as markdown + slice list (Recommended)\", \"Can you edit a record directly in its tab?\"=\"Read-only (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "How does the Decisions tab show the log?",
+     "header": "Decisions",
+     "options": [
+      {
+       "label": "One card per decision (Recommended)",
+       "description": "D-number, question, answer, why; agent-made calls carry an 'agent' badge so you can spot and overrule them. Newest at the bottom, like the file."
+      },
+      {
+       "label": "Rendered markdown",
+       "description": "decisions.md as-is, rendered. Cheapest, but agent calls don't stand out."
+      },
+      {
+       "label": "Compact table",
+       "description": "One row per decision: #, question, answer; why on expand."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "How do the Tests and PRD tabs show their files?",
+     "header": "Tests & PRD",
+     "options": [
+      {
+       "label": "Tests as cards, PRD as markdown + slice list (Recommended)",
+       "description": "Tests: one card per T-number with Arrange / Act / Assert. PRD: prd.md rendered, then one row per slice (title, AFK/HITL, owned tests, blocked by)."
+      },
+      {
+       "label": "Everything as rendered markdown",
+       "description": "tests.md and prd.md rendered as-is; slices as a markdown list."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Can you edit a record directly in its tab?",
+     "header": "Editing",
+     "options": [
+      {
+       "label": "Read-only (Recommended)",
+       "description": "Changes go through the chat, so the log stays word-for-word and the agent knows what changed."
+      },
+      {
+       "label": "Editable",
+       "description": "Edit text inline; the agent is told about the change on your next message."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "How does the Decisions tab show the log?": "One card per decision (Recommended)",
+    "How do the Tests and PRD tabs show their files?": "Tests as cards, PRD as markdown + slice list (Recommended)",
+    "Can you edit a record directly in its tab?": "Read-only (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 7,
+  "asked": "2026-11-04T03:15:44.313Z",
+  "answered": "2026-11-04T03:15:51.956Z",
+  "secs": 7.643,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "The PRD tab renders prd.md. Add a markdown renderer dependency?",
+    "header": "Markdown",
+    "multi": false,
+    "options": [
+     "react-markdown + remark-gfm (Recommended)",
+     "No dependency, pre-wrap text"
+    ],
+    "rec": [
+     "react-markdown + remark-gfm (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"The PRD tab renders prd.md. Add a markdown renderer dependency?\"=\"react-markdown + remark-gfm (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "The PRD tab renders prd.md. Add a markdown renderer dependency?",
+     "header": "Markdown",
+     "options": [
+      {
+       "label": "react-markdown + remark-gfm (Recommended)",
+       "description": "Safe by default (no raw HTML), handles GFM tables, which the PRD's stub table uses. A hand-rolled parser is exactly what agents get subtly wrong."
+      },
+      {
+       "label": "No dependency, pre-wrap text",
+       "description": "Show prd.md as monospace text. Zero deps, ugly."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "The PRD tab renders prd.md. Add a markdown renderer dependency?": "react-markdown + remark-gfm (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 8,
+  "asked": "2026-11-04T03:17:52.627Z",
+  "answered": "2026-11-04T03:18:12.635Z",
+  "secs": 20.008,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "How do the agent's questions with options show in the transcript?",
+    "header": "Questions",
+    "multi": false,
+    "options": [
+     "Inline card with buttons (Recommended)",
+     "Pinned above the composer"
+    ],
+    "rec": [
+     "Inline card with buttons (Recommended)"
+    ]
+   },
+   {
+    "q": "How does a running background builder show?",
+    "header": "Builder",
+    "multi": false,
+    "options": [
+     "Inline status card (Recommended)",
+     "Strip at top of chat column",
+     "Both"
+    ],
+    "rec": [
+     "Inline status card (Recommended)"
+    ]
+   },
+   {
+    "q": "What does the transcript show of the agent's own work (file edits, commands, reads)?",
+    "header": "Tool work",
+    "multi": false,
+    "options": [
+     "Collapsed one-liner (Recommended)",
+     "Every step visible",
+     "Hidden"
+    ],
+    "rec": [
+     "Collapsed one-liner (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"How do the agent's questions with options show in the transcript?\"=\"Inline card with buttons (Recommended)\", \"How does a running background builder show?\"=\"Inline status card (Recommended)\", \"What does the transcript show of the agent's own work (file edits, commands, reads)?\"=\"Collapsed one-liner (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "How do the agent's questions with options show in the transcript?",
+     "header": "Questions",
+     "options": [
+      {
+       "label": "Inline card with buttons (Recommended)",
+       "description": "Under the agent's message: one card per question, one button per option, the recommended one marked, plus 'Other' for free text. Once answered it collapses to the chosen answer."
+      },
+      {
+       "label": "Pinned above the composer",
+       "description": "The open question sits fixed above the input until answered; the transcript only keeps the answer."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "How does a running background builder show?",
+     "header": "Builder",
+     "options": [
+      {
+       "label": "Inline status card (Recommended)",
+       "description": "A card in the transcript where it was started (box name, running time) that updates in place and ends as 'done' with what to look at."
+      },
+      {
+       "label": "Strip at top of chat column",
+       "description": "A persistent bar above the transcript while any builder runs."
+      },
+      {
+       "label": "Both",
+       "description": "Card in the transcript plus a strip while running."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "What does the transcript show of the agent's own work (file edits, commands, reads)?",
+     "header": "Tool work",
+     "options": [
+      {
+       "label": "Collapsed one-liner (Recommended)",
+       "description": "'Worked: 6 steps' between messages; expands to the list of steps. Keeps the conversation readable."
+      },
+      {
+       "label": "Every step visible",
+       "description": "Each tool call as its own line, like the terminal."
+      },
+      {
+       "label": "Hidden",
+       "description": "Only messages, questions and builder status."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "How do the agent's questions with options show in the transcript?": "Inline card with buttons (Recommended)",
+    "How does a running background builder show?": "Inline status card (Recommended)",
+    "What does the transcript show of the agent's own work (file edits, commands, reads)?": "Collapsed one-liner (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 9,
+  "asked": "2026-11-04T03:18:25.875Z",
+  "answered": "2026-11-04T03:18:52.722Z",
+  "secs": 26.847,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "How do elements you pick in the preview (Alt-click) show in the composer?",
+    "header": "Picked",
+    "multi": false,
+    "options": [
+     "Chips above the input (Recommended)",
+     "Text inserted in the input"
+    ],
+    "rec": [
+     "Chips above the input (Recommended)"
+    ]
+   },
+   {
+    "q": "Can you send a message while the agent is mid-turn?",
+    "header": "Mid-turn",
+    "multi": false,
+    "options": [
+     "Yes, queued (Recommended)",
+     "No, Stop only"
+    ],
+    "rec": [
+     "Yes, queued (Recommended)"
+    ]
+   },
+   {
+    "q": "Can you attach files or images to a message?",
+    "header": "Attach",
+    "multi": false,
+    "options": [
+     "No (Recommended)",
+     "Images only",
+     "Images and files"
+    ],
+    "rec": [
+     "No (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"How do elements you pick in the preview (Alt-click) show in the composer?\"=\"Chips above the input (Recommended)\", \"Can you send a message while the agent is mid-turn?\"=\"Yes, queued (Recommended)\", \"Can you attach files or images to a message?\"=\"No (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "How do elements you pick in the preview (Alt-click) show in the composer?",
+     "header": "Picked",
+     "options": [
+      {
+       "label": "Chips above the input (Recommended)",
+       "description": "One chip per element: component name + file:line, each removable; sent with the message. Shift-click adds more."
+      },
+      {
+       "label": "Text inserted in the input",
+       "description": "file:line pasted into the message text at the cursor."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Can you send a message while the agent is mid-turn?",
+     "header": "Mid-turn",
+     "options": [
+      {
+       "label": "Yes, queued (Recommended)",
+       "description": "Send stays enabled; your message shows as 'queued' in the transcript and the agent reads it when its turn ends. Stop sits next to Send while a turn runs."
+      },
+      {
+       "label": "No, Stop only",
+       "description": "While a turn runs, Send becomes Stop; you wait or interrupt."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Can you attach files or images to a message?",
+     "header": "Attach",
+     "options": [
+      {
+       "label": "No (Recommended)",
+       "description": "Text and picked elements only. You correct what you see in the preview; screenshots aren't part of the loop."
+      },
+      {
+       "label": "Images only",
+       "description": "Paste or drop an image, e.g. a reference design."
+      },
+      {
+       "label": "Images and files",
+       "description": "Any file goes to the agent."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "How do elements you pick in the preview (Alt-click) show in the composer?": "Chips above the input (Recommended)",
+    "Can you send a message while the agent is mid-turn?": "Yes, queued (Recommended)",
+    "Can you attach files or images to a message?": "No (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 10,
+  "asked": "2026-11-04T03:24:25.594Z",
+  "answered": "2026-11-04T03:26:24.691Z",
+  "secs": 119.097,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "The PRD tab's slice table has a HITL type. Should a HITL slice show why a person is needed?",
+    "header": "HITL reason",
+    "multi": false,
+    "options": [
+     "Yes, under the title (Recommended)",
+     "Tooltip on the HITL badge",
+     "No"
+    ],
+    "rec": [
+     "Yes, under the title (Recommended)"
+    ]
+   },
+   {
+    "q": "Test titles carry their decision references, e.g. 'Lines add up into the total (D1, D2, D6)'. Keep them like that?",
+    "header": "Test refs",
+    "multi": false,
+    "options": [
+     "Keep in the title (Recommended)",
+     "Separate chips"
+    ],
+    "rec": [
+     "Keep in the title (Recommended)"
+    ]
+   },
+   {
+    "q": "The 'agent' / AFK / HITL Badge lives in the chat screen's folder. Promote it to the shared components?",
+    "header": "Badge",
+    "multi": false,
+    "options": [
+     "Not yet (Recommended)",
+     "Promote to components/ui"
+    ],
+    "rec": [
+     "Not yet (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"The PRD tab's slice table has a HITL type. Should a HITL slice show why a person is needed?\"=\"Yes, under the title (Recommended)\", \"Test titles carry their decision references, e.g. 'Lines add up into the total (D1, D2, D6)'. Keep them like that?\"=\"Keep in the title (Recommended)\", \"The 'agent' / AFK / HITL Badge lives in the chat screen's folder. Promote it to the shared components?\"=\"Promote to components/ui\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "The PRD tab's slice table has a HITL type. Should a HITL slice show why a person is needed?",
+     "header": "HITL reason",
+     "options": [
+      {
+       "label": "Yes, under the title (Recommended)",
+       "description": "A muted line under a HITL slice's title, e.g. 'Needs a Stripe test account'. That's what you'd act on."
+      },
+      {
+       "label": "Tooltip on the HITL badge",
+       "description": "Hidden until you hover."
+      },
+      {
+       "label": "No",
+       "description": "Type only."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Test titles carry their decision references, e.g. 'Lines add up into the total (D1, D2, D6)'. Keep them like that?",
+     "header": "Test refs",
+     "options": [
+      {
+       "label": "Keep in the title (Recommended)",
+       "description": "Matches tests.md verbatim; no parsing."
+      },
+      {
+       "label": "Separate chips",
+       "description": "Strip them from the title and show D1, D2, D6 as chips."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "The 'agent' / AFK / HITL Badge lives in the chat screen's folder. Promote it to the shared components?",
+     "header": "Badge",
+     "options": [
+      {
+       "label": "Not yet (Recommended)",
+       "description": "Only this screen uses it. Promote it when a second screen needs it."
+      },
+      {
+       "label": "Promote to components/ui",
+       "description": "Add it to the shared set and the UI gallery now."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "The PRD tab's slice table has a HITL type. Should a HITL slice show why a person is needed?": "Yes, under the title (Recommended)",
+    "Test titles carry their decision references, e.g. 'Lines add up into the total (D1, D2, D6)'. Keep them like that?": "Keep in the title (Recommended)",
+    "The 'agent' / AFK / HITL Badge lives in the chat screen's folder. Promote it to the shared components?": "Promote to components/ui"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 11,
+  "asked": "2026-11-04T03:31:41.597Z",
+  "answered": "2026-11-04T03:32:52.062Z",
+  "secs": 70.465,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "When you send a message with picked elements (the composer chips), does the sent message show them in the transcript?",
+    "header": "Sent chips",
+    "multi": false,
+    "options": [
+     "Yes, as small chips under the text (Recommended)",
+     "No"
+    ],
+    "rec": [
+     "Yes, as small chips under the text (Recommended)"
+    ]
+   },
+   {
+    "q": "Builder cards only know running and done. Which other outcomes should they show?",
+    "header": "Builder end",
+    "multi": true,
+    "options": [
+     "Failed",
+     "Stopped"
+    ],
+    "rec": []
+   },
+   {
+    "q": "Can the agent ask multi-select questions (pick several options)?",
+    "header": "Multi-select",
+    "multi": false,
+    "options": [
+     "Yes, checkboxes + Submit (Recommended)",
+     "No, single-choice only"
+    ],
+    "rec": [
+     "Yes, checkboxes + Submit (Recommended)"
+    ]
+   },
+   {
+    "q": "Two small shared-component fixes the builder hit: export the internal icons (Check, ChevronDown, Alert...) from components/ui, and fix Textarea's props being typed as an input's?",
+    "header": "Shared fixes",
+    "multi": false,
+    "options": [
+     "Yes, both (Recommended)",
+     "Neither for now"
+    ],
+    "rec": [
+     "Yes, both (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"When you send a message with picked elements (the composer chips), does the sent message show them in the transcript?\"=\"Yes, as small chips under the text (Recommended)\", \"Builder cards only know running and done. Which other outcomes should they show?\"=\"Stopped, Failed\", \"Can the agent ask multi-select questions (pick several options)?\"=\"Yes, checkboxes + Submit (Recommended)\", \"Two small shared-component fixes the builder hit: export the internal icons (Check, ChevronDown, Alert...) from components/ui, and fix Textarea's props being typed as an input's?\"=\"Yes, both (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "When you send a message with picked elements (the composer chips), does the sent message show them in the transcript?",
+     "header": "Sent chips",
+     "options": [
+      {
+       "label": "Yes, as small chips under the text (Recommended)",
+       "description": "Same chips as in the composer, not removable. You can see later which element a message was about."
+      },
+      {
+       "label": "No",
+       "description": "The agent gets them; the transcript shows only your text."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Builder cards only know running and done. Which other outcomes should they show?",
+     "header": "Builder end",
+     "options": [
+      {
+       "label": "Failed",
+       "description": "The builder errored or gave up; card shows its reason."
+      },
+      {
+       "label": "Stopped",
+       "description": "You pressed Stop, or the session restarted mid-build."
+      }
+     ],
+     "multiSelect": true
+    },
+    {
+     "question": "Can the agent ask multi-select questions (pick several options)?",
+     "header": "Multi-select",
+     "options": [
+      {
+       "label": "Yes, checkboxes + Submit (Recommended)",
+       "description": "The question tool supports it; grill-me uses it for 'which of these does it need'. Today the card would render it as single-choice."
+      },
+      {
+       "label": "No, single-choice only",
+       "description": "The agent must split such questions."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Two small shared-component fixes the builder hit: export the internal icons (Check, ChevronDown, Alert...) from components/ui, and fix Textarea's props being typed as an input's?",
+     "header": "Shared fixes",
+     "options": [
+      {
+       "label": "Yes, both (Recommended)",
+       "description": "Screens import icons from the index like every other component; Textarea gets textarea typing."
+      },
+      {
+       "label": "Neither for now",
+       "description": "Leave the deep import and the typing workaround."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "When you send a message with picked elements (the composer chips), does the sent message show them in the transcript?": "Yes, as small chips under the text (Recommended)",
+    "Builder cards only know running and done. Which other outcomes should they show?": "Stopped, Failed",
+    "Can the agent ask multi-select questions (pick several options)?": "Yes, checkboxes + Submit (Recommended)",
+    "Two small shared-component fixes the builder hit: export the internal icons (Check, ChevronDown, Alert...) from components/ui, and fix Textarea's props being typed as an input's?": "Yes, both (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 12,
+  "asked": "2026-11-04T03:33:22.870Z",
+  "answered": "2026-11-04T03:34:42.112Z",
+  "secs": 79.242,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Picked-element chips need the preview to tell the chat what you Alt-clicked. Today the design kit's Alt-click only copies file:line to the clipboard. How should the composer get picks?",
+    "header": "Pick wiring",
+    "multi": false,
+    "options": [
+     "Real now: kit posts to parent (Recommended)",
+     "Fake: stub seeds chips"
+    ],
+    "rec": [
+     "Real now: kit posts to parent (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"Picked-element chips need the preview to tell the chat what you Alt-clicked. Today the design kit's Alt-click only copies file:line to the clipboard. How should the composer get picks?\"=\"Real now: kit posts to parent (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Picked-element chips need the preview to tell the chat what you Alt-clicked. Today the design kit's Alt-click only copies file:line to the clipboard. How should the composer get picks?",
+     "header": "Pick wiring",
+     "options": [
+      {
+       "label": "Real now: kit posts to parent (Recommended)",
+       "description": "Small design-kit change: Alt-click inside a framed preview also posts {file:line, component, shift} to the parent window; the composer listens (checking it came from its iframe). Works in this session already, since the stub preview is same-origin /ui-gallery."
+      },
+      {
+       "label": "Fake: stub seeds chips",
+       "description": "The composer shows example chips from a declared stub; the kit change becomes a slice for the loop."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "Picked-element chips need the preview to tell the chat what you Alt-clicked. Today the design kit's Alt-click only copies file:line to the clipboard. How should the composer get picks?": "Real now: kit posts to parent (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 13,
+  "asked": "2026-11-04T03:35:09.246Z",
+  "answered": "2026-11-04T03:36:09.013Z",
+  "secs": 59.767,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "How does the chat screen behave on a narrow screen (phone, < 48rem)?",
+    "header": "Mobile",
+    "multi": false,
+    "options": [
+     "One column, Chat/Preview switch (Recommended)",
+     "Desktop only",
+     "Stacked"
+    ],
+    "rec": [
+     "One column, Chat/Preview switch (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"How does the chat screen behave on a narrow screen (phone, < 48rem)?\"=\"One column, Chat/Preview switch (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "How does the chat screen behave on a narrow screen (phone, < 48rem)?",
+     "header": "Mobile",
+     "options": [
+      {
+       "label": "One column, Chat/Preview switch (Recommended)",
+       "description": "Chat fills the screen; a switch at the top flips to the pane (Preview | Decisions | Tests | PRD). Lets you answer questions and check progress from a phone."
+      },
+      {
+       "label": "Desktop only",
+       "description": "Below 48rem, show 'Open this chat on a wider screen' and nothing else."
+      },
+      {
+       "label": "Stacked",
+       "description": "Preview on top (fixed height), chat below, page scrolls."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "How does the chat screen behave on a narrow screen (phone, < 48rem)?": "One column, Chat/Preview switch (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 14,
+  "asked": "2026-11-04T03:36:15.642Z",
+  "answered": "2026-11-04T03:37:04.472Z",
+  "secs": 48.83,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "What does a brand-new chat (empty transcript) show before your first message?",
+    "header": "New chat",
+    "multi": false,
+    "options": [
+     "Prompt for the user sentence (Recommended)",
+     "Agent greets first",
+     "Empty"
+    ],
+    "rec": [
+     "Prompt for the user sentence (Recommended)"
+    ]
+   },
+   {
+    "q": "What does the Preview tab show while the preview container starts (it stops when idle and restarts when you open the chat)?",
+    "header": "Starting",
+    "multi": false,
+    "options": [
+     "'Starting the preview\u2026' + spinner (Recommended)",
+     "Last frame, dimmed"
+    ],
+    "rec": [
+     "'Starting the preview\u2026' + spinner (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"What does a brand-new chat (empty transcript) show before your first message?\"=\"Prompt for the user sentence (Recommended)\", \"What does the Preview tab show while the preview container starts (it stops when idle and restarts when you open the chat)?\"=\"'Starting the preview\u2026' + spinner (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "What does a brand-new chat (empty transcript) show before your first message?",
+     "header": "New chat",
+     "options": [
+      {
+       "label": "Prompt for the user sentence (Recommended)",
+       "description": "A short line above the composer: 'Describe the feature: As a <who>, when I <where>, I want <what>, so that <why>.' The input's placeholder echoes it. That's the chat's first question anyway."
+      },
+      {
+       "label": "Agent greets first",
+       "description": "The agent's first message is already there, asking for the sentence."
+      },
+      {
+       "label": "Empty",
+       "description": "Just the composer."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "What does the Preview tab show while the preview container starts (it stops when idle and restarts when you open the chat)?",
+     "header": "Starting",
+     "options": [
+      {
+       "label": "'Starting the preview\u2026' + spinner (Recommended)",
+       "description": "Centred in the pane; the chat is usable meanwhile. Swaps to the iframe when it's up."
+      },
+      {
+       "label": "Last frame, dimmed",
+       "description": "Nothing to show on first open, so needs a fallback anyway."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "What does a brand-new chat (empty transcript) show before your first message?": "Prompt for the user sentence (Recommended)",
+    "What does the Preview tab show while the preview container starts (it stops when idle and restarts when you open the chat)?": "'Starting the preview\u2026' + spinner (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 15,
+  "asked": "2026-11-04T03:46:30.019Z",
+  "answered": "2026-11-04T03:47:32.130Z",
+  "secs": 62.111,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "What does the Preview tab show when the preview container fails to start?",
+    "header": "Preview fail",
+    "multi": false,
+    "options": [
+     "Message + reason + Restart (Recommended)",
+     "Message + reason only"
+    ],
+    "rec": [
+     "Message + reason + Restart (Recommended)"
+    ]
+   },
+   {
+    "q": "What happens when the chat session drops (process crash, network) and the harness resumes it?",
+    "header": "Disconnect",
+    "multi": false,
+    "options": [
+     "Banner above composer, still typeable (Recommended)",
+     "Composer disabled"
+    ],
+    "rec": [
+     "Banner above composer, still typeable (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"What does the Preview tab show when the preview container fails to start?\"=\"Message + reason + Restart (Recommended)\", \"What happens when the chat session drops (process crash, network) and the harness resumes it?\"=\"Banner above composer, still typeable (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "What does the Preview tab show when the preview container fails to start?",
+     "header": "Preview fail",
+     "options": [
+      {
+       "label": "Message + reason + Restart (Recommended)",
+       "description": "'The preview didn't start', the container's last error line, and a Restart preview button (a declared stub action). The chat stays usable."
+      },
+      {
+       "label": "Message + reason only",
+       "description": "No button; you ask the agent in the chat."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "What happens when the chat session drops (process crash, network) and the harness resumes it?",
+     "header": "Disconnect",
+     "options": [
+      {
+       "label": "Banner above composer, still typeable (Recommended)",
+       "description": "'Reconnecting to the chat\u2026' above the input; you can type, and Send queues until it's back. On failure: 'The chat didn't reconnect' + Retry."
+      },
+      {
+       "label": "Composer disabled",
+       "description": "Input locked with 'Reconnecting\u2026' until the session is back."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "What does the Preview tab show when the preview container fails to start?": "Message + reason + Restart (Recommended)",
+    "What happens when the chat session drops (process crash, network) and the harness resumes it?": "Banner above composer, still typeable (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 16,
+  "asked": "2026-11-04T03:55:27.766Z",
+  "answered": "2026-11-04T03:55:50.131Z",
+  "secs": 22.365,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "On a phone the switch at the top reads 'Chat | Feature' (the second shows the Preview/Decisions/Tests/PRD pane). Label?",
+    "header": "Mobile label",
+    "multi": false,
+    "options": [
+     "Chat | Feature (Recommended)",
+     "Chat | App",
+     "Chat | Workspace"
+    ],
+    "rec": [
+     "Chat | Feature (Recommended)"
+    ]
+   },
+   {
+    "q": "When a tab or the transcript fails to load, how does the user retry?",
+    "header": "Retry",
+    "multi": false,
+    "options": [
+     "'Try again' button (Recommended)",
+     "'Reload the page' text"
+    ],
+    "rec": [
+     "'Try again' button (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"On a phone the switch at the top reads 'Chat | Feature' (the second shows the Preview/Decisions/Tests/PRD pane). Label?\"=\"Chat | App\", \"When a tab or the transcript fails to load, how does the user retry?\"=\"'Try again' button (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "On a phone the switch at the top reads 'Chat | Feature' (the second shows the Preview/Decisions/Tests/PRD pane). Label?",
+     "header": "Mobile label",
+     "options": [
+      {
+       "label": "Chat | Feature (Recommended)",
+       "description": "As built. 'Preview' would clash with the pane's own first tab."
+      },
+      {
+       "label": "Chat | App",
+       "description": "Names what you mostly look at there."
+      },
+      {
+       "label": "Chat | Workspace",
+       "description": "Covers preview and records."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "When a tab or the transcript fails to load, how does the user retry?",
+     "header": "Retry",
+     "options": [
+      {
+       "label": "'Try again' button (Recommended)",
+       "description": "Re-reads just that part, no full reload; the chat draft and preview stay as they are."
+      },
+      {
+       "label": "'Reload the page' text",
+       "description": "As built: the message tells you to reload."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "On a phone the switch at the top reads 'Chat | Feature' (the second shows the Preview/Decisions/Tests/PRD pane). Label?": "Chat | App",
+    "When a tab or the transcript fails to load, how does the user retry?": "'Try again' button (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 17,
+  "asked": "2026-11-04T04:07:49.391Z",
+  "answered": "2026-11-04T04:07:58.201Z",
+  "secs": 8.81,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Is the UI set? If yes, a builder bakes the tweaks (card gap 8, padding 8, input 2.5rem, message gap 16, flat agent messages) and we move to the design tests.",
+    "header": "UI set?",
+    "multi": false,
+    "options": [
+     "Set, bake it",
+     "Not yet"
+    ],
+    "rec": []
+   }
+  ],
+  "result_text": "Your questions have been answered: \"Is the UI set? If yes, a builder bakes the tweaks (card gap 8, padding 8, input 2.5rem, message gap 16, flat agent messages) and we move to the design tests.\"=\"Set, bake it\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Is the UI set? If yes, a builder bakes the tweaks (card gap 8, padding 8, input 2.5rem, message gap 16, flat agent messages) and we move to the design tests.",
+     "header": "UI set?",
+     "options": [
+      {
+       "label": "Set, bake it",
+       "description": "End stage 1."
+      },
+      {
+       "label": "Not yet",
+       "description": "Tell me what to change."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "Is the UI set? If yes, a builder bakes the tweaks (card gap 8, padding 8, input 2.5rem, message gap 16, flat agent messages) and we move to the design tests.": "Set, bake it"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 18,
+  "asked": "2026-11-04T04:08:27.544Z",
+  "answered": "2026-11-04T04:09:33.307Z",
+  "secs": 65.763,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Which design tests prove the feature? (Each costs the loop two agents; 3\u20136 is the norm.)",
+    "header": "Tests",
+    "multi": true,
+    "options": [
+     "T1 Send \u2192 reply",
+     "T2 Answer a question",
+     "T3 Stop + queued",
+     "T4 Records tabs + T5 pick + T6 preview restart"
+    ],
+    "rec": []
+   }
+  ],
+  "result_text": "Your questions have been answered: \"Which design tests prove the feature? (Each costs the loop two agents; 3\u20136 is the norm.)\"=\"T1 Send \u2192 reply, T3 Stop + queued\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Which design tests prove the feature? (Each costs the loop two agents; 3\u20136 is the norm.)",
+     "header": "Tests",
+     "options": [
+      {
+       "label": "T1 Send \u2192 reply",
+       "description": "New chat shows the sentence prompt; type 'Hello', Enter; transcript shows 'Hello' then the agent's scripted reply rendered as markdown; prompt gone (D27, D30, D56)."
+      },
+      {
+       "label": "T2 Answer a question",
+       "description": "Agent asks 'Which side is the preview on?' (Left recommended / Right); click Right; card collapses to the answer and the agent's follow-up appears (D23, D44)."
+      },
+      {
+       "label": "T3 Stop + queued",
+       "description": "Mid-turn: send a second message \u2192 'Queued until the agent reads it'; press Stop \u2192 'Stopped before finishing'; the queued message gets its reply in the next turn (D27, D42, D65, D78)."
+      },
+      {
+       "label": "T4 Records tabs + T5 pick + T6 preview restart",
+       "description": "T4: Decisions/Tests/PRD tabs show the feature's real decisions.md, tests.md, prd.md+slices (agent badge, HITL reason). T5: Alt-click in the preview adds a chip that's sent with the message. T6: failed preview shows its error line; Restart preview brings the app up."
+      }
+     ],
+     "multiSelect": true
+    }
+   ],
+   "answers": {
+    "Which design tests prove the feature? (Each costs the loop two agents; 3\u20136 is the norm.)": "T1 Send \u2192 reply, T3 Stop + queued"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 19,
+  "asked": "2026-11-04T04:09:38.052Z",
+  "answered": "2026-11-04T04:09:52.579Z",
+  "secs": 14.527,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Agent messages: your panel was on 'bubble' but flat got baked. Which one?",
+    "header": "Agent style",
+    "multi": false,
+    "options": [
+     "Bubble",
+     "Flat"
+    ],
+    "rec": []
+   }
+  ],
+  "result_text": "Your questions have been answered: \"Agent messages: your panel was on 'bubble' but flat got baked. Which one?\"=\"Flat\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Agent messages: your panel was on 'bubble' but flat got baked. Which one?",
+     "header": "Agent style",
+     "options": [
+      {
+       "label": "Bubble",
+       "description": "What the panel had: I restore the bubble branch and bake it."
+      },
+      {
+       "label": "Flat",
+       "description": "Keep what's baked: full-width, no bubble."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "Agent messages: your panel was on 'bubble' but flat got baked. Which one?": "Flat"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 20,
+  "asked": "2026-11-04T04:10:57.277Z",
+  "answered": "2026-11-04T04:11:45.386Z",
+  "secs": 48.109,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Where do a feature's chat agent and its next dev preview run, for this feature's backend?",
+    "header": "Runtime",
+    "multi": false,
+    "options": [
+     "Local processes first (Recommended)",
+     "Docker containers now (plan)"
+    ],
+    "rec": [
+     "Local processes first (Recommended)"
+    ]
+   },
+   {
+    "q": "Where is the transcript stored?",
+    "header": "Transcript",
+    "multi": false,
+    "options": [
+     "Harness MySQL, one row per event (Recommended)",
+     "Claude's session .jsonl"
+    ],
+    "rec": [
+     "Harness MySQL, one row per event (Recommended)"
+    ]
+   },
+   {
+    "q": "Where do the Decisions, Tests and PRD tabs read from?",
+    "header": "Records",
+    "multi": false,
+    "options": [
+     "Files in the working tree (Recommended)",
+     "Harness DB tables"
+    ],
+    "rec": [
+     "Files in the working tree (Recommended)"
+    ]
+   },
+   {
+    "q": "How do the project and feature rows exist, with the project picker and New feature skipped (D7)?",
+    "header": "Seeding",
+    "multi": false,
+    "options": [
+     "CLI command (Recommended)",
+     "Seed from config at startup"
+    ],
+    "rec": [
+     "CLI command (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"Where do a feature's chat agent and its next dev preview run, for this feature's backend?\"=\"Local processes first (Recommended)\", \"Where is the transcript stored?\"=\"Harness MySQL, one row per event (Recommended)\", \"Where do the Decisions, Tests and PRD tabs read from?\"=\"Files in the working tree (Recommended)\", \"How do the project and feature rows exist, with the project picker and New feature skipped (D7)?\"=\"CLI command (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Where do a feature's chat agent and its next dev preview run, for this feature's backend?",
+     "header": "Runtime",
+     "options": [
+      {
+       "label": "Local processes first (Recommended)",
+       "description": "Behind a PreviewRuntime interface: the harness spawns `claude -p` and `next dev` as child processes on its own host, one working tree per feature. Fastest path to a usable chat; the Docker implementation of the same interface comes with Phase 2's sandboxes."
+      },
+      {
+       "label": "Docker containers now (plan)",
+       "description": "One preview container per open chat from image v0, started by the harness through the Docker socket, as the plan's Phase 1 says. More to build before the chat works."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Where is the transcript stored?",
+     "header": "Transcript",
+     "options": [
+      {
+       "label": "Harness MySQL, one row per event (Recommended)",
+       "description": "The harness records every stream-json event it relays (and every user message) in a chat_event table; getTranscript folds them into entries. Independent of Claude's internal file format, works for Pi later, and survives a resume."
+      },
+      {
+       "label": "Claude's session .jsonl",
+       "description": "Read the CLI's own session file from the feature's volume. Nothing extra to store, but tied to an undocumented format."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Where do the Decisions, Tests and PRD tabs read from?",
+     "header": "Records",
+     "options": [
+      {
+       "label": "Files in the working tree (Recommended)",
+       "description": "Parse decisions.md, tests.md, prd.md and slices.toml from the feature's working tree on each read: that's where the agent writes them, so the tab is never behind."
+      },
+      {
+       "label": "Harness DB tables",
+       "description": "The plan's decision / design_test / prd tables, synced from the files. A sync step to build and keep right."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "How do the project and feature rows exist, with the project picker and New feature skipped (D7)?",
+     "header": "Seeding",
+     "options": [
+      {
+       "label": "CLI command (Recommended)",
+       "description": "`pnpm --filter @harness/ui harness:add-feature <project> <repo-path-or-url> <feature-slug>` inserts the project (once) and the feature, and clones the working tree. Replaced by the New project / New feature UI later."
+      },
+      {
+       "label": "Seed from config at startup",
+       "description": "A harness.config.ts lists projects and features; the app upserts them on start."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "Where do a feature's chat agent and its next dev preview run, for this feature's backend?": "Local processes first (Recommended)",
+    "Where is the transcript stored?": "Harness MySQL, one row per event (Recommended)",
+    "Where do the Decisions, Tests and PRD tabs read from?": "Files in the working tree (Recommended)",
+    "How do the project and feature rows exist, with the project picker and New feature skipped (D7)?": "CLI command (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 21,
+  "asked": "2026-11-04T04:12:12.936Z",
+  "answered": "2026-11-04T04:13:14.384Z",
+  "secs": 61.448,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "How do the agent's messages arrive in the transcript?",
+    "header": "Streaming",
+    "multi": false,
+    "options": [
+     "As they're written (Recommended)",
+     "Whole messages"
+    ],
+    "rec": [
+     "As they're written (Recommended)"
+    ]
+   },
+   {
+    "q": "How does the browser reach a feature's preview (next dev)?",
+    "header": "Preview URL",
+    "multi": false,
+    "options": [
+     "Own port, direct (Recommended)",
+     "Proxy through the harness"
+    ],
+    "rec": [
+     "Own port, direct (Recommended)"
+    ]
+   },
+   {
+    "q": "When does a feature's chat process and preview stop on their own?",
+    "header": "Idle stop",
+    "multi": false,
+    "options": [
+     "30 min idle (Recommended)",
+     "Never",
+     "10 min idle"
+    ],
+    "rec": [
+     "30 min idle (Recommended)"
+    ]
+   },
+   {
+    "q": "Limits on a message?",
+    "header": "Limits",
+    "multi": false,
+    "options": [
+     "20,000 chars, 20 picks (Recommended)",
+     "No limits"
+    ],
+    "rec": [
+     "20,000 chars, 20 picks (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "The user answered: \"How do the agent's messages arrive in the transcript?\"=\"As they're written (Recommended)\", \"How does the browser reach a feature's preview (next dev)?\"=\"Own port, direct (Recommended)\", \"When does a feature's chat process and preview stop on their own?\"=\"10 min idle\", \"Limits on a message?\"=\"10,000 chars and 10 picks\". Read the answers carefully \u2014 they may request clarification, changes, or that you not proceed \u2014 and follow what they actually say.",
+  "tur": {
+   "questions": [
+    {
+     "question": "How do the agent's messages arrive in the transcript?",
+     "header": "Streaming",
+     "options": [
+      {
+       "label": "As they're written (Recommended)",
+       "description": "Text streams in over SSE as the agent writes it (the 'Writing\u2026' state, D78); first words show within ~1.5 s."
+      },
+      {
+       "label": "Whole messages",
+       "description": "Each message appears when it's complete. Simpler, but long replies show nothing for many seconds."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "How does the browser reach a feature's preview (next dev)?",
+     "header": "Preview URL",
+     "options": [
+      {
+       "label": "Own port, direct (Recommended)",
+       "description": "Each running preview gets a free port from a pool (base 4000 + RALPH_LOOP_ID\u00d7100, 100 ports); the iframe loads http://<harness host>:<port>. The harness passes its own origin to next dev so the kit posts picks to it (D54 then works cross-origin). No proxy to build."
+      },
+      {
+       "label": "Proxy through the harness",
+       "description": "Same origin under /preview/<project>/<feature>/, HMR websockets proxied. Works through one exposed port (good for a remote server), but needs basePath handling."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "When does a feature's chat process and preview stop on their own?",
+     "header": "Idle stop",
+     "options": [
+      {
+       "label": "30 min idle (Recommended)",
+       "description": "No browser tab has the chat open, no turn is running and no background builder is running, for 30 minutes. Opening the chat starts them again (D57, resume)."
+      },
+      {
+       "label": "Never",
+       "description": "They run until the harness restarts."
+      },
+      {
+       "label": "10 min idle",
+       "description": "Same rule, shorter."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Limits on a message?",
+     "header": "Limits",
+     "options": [
+      {
+       "label": "20,000 chars, 20 picks (Recommended)",
+       "description": "Beyond that, Send is refused with an inline error: 'Your message is too long: keep it under 20,000 characters.' / 'Pick at most 20 elements.' Empty or whitespace-only text can't be sent."
+      },
+      {
+       "label": "No limits",
+       "description": "Anything goes to the agent."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "How do the agent's messages arrive in the transcript?": "As they're written (Recommended)",
+    "How does the browser reach a feature's preview (next dev)?": "Own port, direct (Recommended)",
+    "When does a feature's chat process and preview stop on their own?": "10 min idle",
+    "Limits on a message?": "10,000 chars and 10 picks"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 22,
+  "asked": "2026-11-04T04:13:48.189Z",
+  "answered": "2026-11-04T04:18:23.443Z",
+  "secs": 275.254,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Who may see and use a feature's chat?",
+    "header": "Access",
+    "multi": false,
+    "options": [
+     "Any signed-in user, everything (Recommended)",
+     "Admins only"
+    ],
+    "rec": [
+     "Any signed-in user, everything (Recommended)"
+    ]
+   },
+   {
+    "q": "What does a URL for a project or feature that doesn't exist show?",
+    "header": "Not found",
+    "multi": false,
+    "options": [
+     "404 page in the shell (Recommended)",
+     "Redirect to /"
+    ],
+    "rec": [
+     "404 page in the shell (Recommended)"
+    ]
+   },
+   {
+    "q": "Which database does a feature's preview app use?",
+    "header": "Preview DB",
+    "multi": false,
+    "options": [
+     "Its own, per feature (Recommended)",
+     "None for now"
+    ],
+    "rec": [
+     "Its own, per feature (Recommended)"
+    ]
+   },
+   {
+    "q": "How does a chat know to run the feature-chat process?",
+    "header": "Chat start",
+    "multi": false,
+    "options": [
+     "First message invokes the skill (Recommended)",
+     "System prompt"
+    ],
+    "rec": [
+     "First message invokes the skill (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "The user answered: \"Who may see and use a feature's chat?\"=\"just the signed in user. but not sure we are to add this now?\", \"What does a URL for a project or feature that doesn't exist show?\"=\"404 page in the shell (Recommended)\", \"Which database does a feature's preview app use?\"=\"Its own, per feature (Recommended)\", \"How does a chat know to run the feature-chat process?\"=\"First message invokes the skill (Recommended)\". Read the answers carefully \u2014 they may request clarification, changes, or that you not proceed \u2014 and follow what they actually say.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Who may see and use a feature's chat?",
+     "header": "Access",
+     "options": [
+      {
+       "label": "Any signed-in user, everything (Recommended)",
+       "description": "The harness has a single-user login (plan, Phase 1), so the signed-in user may read every project's chats and send, answer, stop, restart and reconnect. Signed out \u2192 /sign-in (the shell already does this). Roles come with enterprise mode."
+      },
+      {
+       "label": "Admins only",
+       "description": "Members can read but not send or act."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "What does a URL for a project or feature that doesn't exist show?",
+     "header": "Not found",
+     "options": [
+      {
+       "label": "404 page in the shell (Recommended)",
+       "description": "'No feature here' and 'Check the address, or add the feature with harness:add-feature.' in the app shell."
+      },
+      {
+       "label": "Redirect to /",
+       "description": "Silently back to the default feature."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Which database does a feature's preview app use?",
+     "header": "Preview DB",
+     "options": [
+      {
+       "label": "Its own, per feature (Recommended)",
+       "description": "add-feature creates `preview_<project>_<feature number>` on the harness's MySQL server and runs the app's own migrate and seed steps, so design-mode data never touches another feature or the harness."
+      },
+      {
+       "label": "None for now",
+       "description": "Previews run on stubs only; an app that needs a DB fails to start."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "How does a chat know to run the feature-chat process?",
+     "header": "Chat start",
+     "options": [
+      {
+       "label": "First message invokes the skill (Recommended)",
+       "description": "The harness sends the first user message as `/feature-chat <slug>: <text>`; the transcript shows only your text. Later messages go as-is. The process starts with the user-level skills (grill-me, feature-chat, prd-to-slices, frontend-builder) available."
+      },
+      {
+       "label": "System prompt",
+       "description": "Start every chat process with an appended system prompt telling it to run feature-chat for the slug."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "Who may see and use a feature's chat?": "just the signed in user. but not sure we are to add this now?",
+    "What does a URL for a project or feature that doesn't exist show?": "404 page in the shell (Recommended)",
+    "Which database does a feature's preview app use?": "Its own, per feature (Recommended)",
+    "How does a chat know to run the feature-chat process?": "First message invokes the skill (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 23,
+  "asked": "2026-11-04T04:19:01.338Z",
+  "answered": "2026-11-04T04:19:43.979Z",
+  "secs": 42.641,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Access for this feature: each of its data functions and actions starts with the existing getSession() and refuses without a session (one line each; today the session is a stub that is always signed in). The real login stays with the template's auth slice. OK?",
+    "header": "Access",
+    "multi": false,
+    "options": [
+     "Yes, just the check (Recommended)",
+     "No check at all yet"
+    ],
+    "rec": [
+     "Yes, just the check (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"Access for this feature: each of its data functions and actions starts with the existing getSession() and refuses without a session (one line each; today the session is a stub that is always signed in). The real login stays with the template's auth slice. OK?\"=\"Yes, just the check (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Access for this feature: each of its data functions and actions starts with the existing getSession() and refuses without a session (one line each; today the session is a stub that is always signed in). The real login stays with the template's auth slice. OK?",
+     "header": "Access",
+     "options": [
+      {
+       "label": "Yes, just the check (Recommended)",
+       "description": "Signed-in user may see and do everything; no roles. Costs nothing now, and the rule 'authorize on the server' holds from day one."
+      },
+      {
+       "label": "No check at all yet",
+       "description": "Data functions are open; the shell's redirect is the only guard."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "Access for this feature: each of its data functions and actions starts with the existing getSession() and refuses without a session (one line each; today the session is a stub that is always signed in). The real login stays with the template's auth slice. OK?": "Yes, just the check (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 24,
+  "asked": "2026-11-04T04:20:29.750Z",
+  "answered": "2026-11-04T04:20:49.305Z",
+  "secs": 19.555,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Lock T1 and T2 as written? Once locked they don't change, and the loop's TDD writer turns each into a Playwright test.",
+    "header": "Lock tests",
+    "multi": false,
+    "options": [
+     "Lock them",
+     "Change something"
+    ],
+    "rec": []
+   }
+  ],
+  "result_text": "Your questions have been answered: \"Lock T1 and T2 as written? Once locked they don't change, and the loop's TDD writer turns each into a Playwright test.\"=\"Lock them\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Lock T1 and T2 as written? Once locked they don't change, and the loop's TDD writer turns each into a Playwright test.",
+     "header": "Lock tests",
+     "options": [
+      {
+       "label": "Lock them",
+       "description": "Commit `design(001-feature-chat-screen): design tests`."
+      },
+      {
+       "label": "Change something",
+       "description": "Tell me what."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "Lock T1 and T2 as written? Once locked they don't change, and the loop's TDD writer turns each into a Playwright test.": "Lock them"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 25,
+  "asked": "2026-11-04T04:21:07.075Z",
+  "answered": "2026-11-04T04:21:38.751Z",
+  "secs": 31.676,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "Once real data exists, `/` can't keep redirecting to the hard-coded `/p/harness/001-feature-chat-screen` (D7). What should it do?",
+    "header": "Home",
+    "multi": false,
+    "options": [
+     "Open the last active feature (Recommended)",
+     "Keep the hard-coded redirect"
+    ],
+    "rec": [
+     "Open the last active feature (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"Once real data exists, `/` can't keep redirecting to the hard-coded `/p/harness/001-feature-chat-screen` (D7). What should it do?\"=\"Open the last active feature (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "Once real data exists, `/` can't keep redirecting to the hard-coded `/p/harness/001-feature-chat-screen` (D7). What should it do?",
+     "header": "Home",
+     "options": [
+      {
+       "label": "Open the last active feature (Recommended)",
+       "description": "Redirect to the feature whose chat had the latest activity. With no features: 'No features yet' and 'Add one with harness:add-feature.' A declared stub until the backend lands."
+      },
+      {
+       "label": "Keep the hard-coded redirect",
+       "description": "Stays until the project picker is designed; 404s if that feature doesn't exist."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "Once real data exists, `/` can't keep redirecting to the hard-coded `/p/harness/001-feature-chat-screen` (D7). What should it do?": "Open the last active feature (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 26,
+  "asked": "2026-11-04T04:29:28.037Z",
+  "answered": "2026-11-04T04:30:16.334Z",
+  "secs": 48.297,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "How does the harness talk to MySQL?",
+    "header": "DB access",
+    "multi": false,
+    "options": [
+     "mysql2 + plain SQL migrations (Recommended)",
+     "Drizzle ORM + drizzle-kit"
+    ],
+    "rec": [
+     "mysql2 + plain SQL migrations (Recommended)"
+    ]
+   },
+   {
+    "q": "Where does MySQL run for dev, the loop and tests?",
+    "header": "DB server",
+    "multi": false,
+    "options": [
+     "compose.yaml service (Recommended)",
+     "One shared server on the host"
+    ],
+    "rec": [
+     "compose.yaml service (Recommended)"
+    ]
+   },
+   {
+    "q": "Where is the MySQL foundation built first?",
+    "header": "Where",
+    "multi": false,
+    "options": [
+     "In packages/ui, by this feature (Recommended)",
+     "In the template first"
+    ],
+    "rec": [
+     "In packages/ui, by this feature (Recommended)"
+    ]
+   }
+  ],
+  "result_text": "Your questions have been answered: \"How does the harness talk to MySQL?\"=\"mysql2 + plain SQL migrations (Recommended)\", \"Where does MySQL run for dev, the loop and tests?\"=\"compose.yaml service (Recommended)\", \"Where is the MySQL foundation built first?\"=\"In packages/ui, by this feature (Recommended)\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "How does the harness talk to MySQL?",
+     "header": "DB access",
+     "options": [
+      {
+       "label": "mysql2 + plain SQL migrations (Recommended)",
+       "description": "The standard driver (pooling, prepared statements, escaping \u2014 the parts agents get subtly wrong), numbered .sql migration files and a ~50-line runner with a schema_migration table. No ORM: agents write SQL fluently."
+      },
+      {
+       "label": "Drizzle ORM + drizzle-kit",
+       "description": "Typed schema in TS and generated migrations. More dependency and another layer to learn."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Where does MySQL run for dev, the loop and tests?",
+     "header": "DB server",
+     "options": [
+      {
+       "label": "compose.yaml service (Recommended)",
+       "description": "MySQL 8.4 in a `compose.yaml` at the repo root, on port 3306 + RALPH_LOOP_ID, started with `pnpm db:up`; each clone gets its own server, tests use a throwaway database. Docker is available in the dev container."
+      },
+      {
+       "label": "One shared server on the host",
+       "description": "You run a MySQL once; each clone uses its own database names on it."
+      }
+     ],
+     "multiSelect": false
+    },
+    {
+     "question": "Where is the MySQL foundation built first?",
+     "header": "Where",
+     "options": [
+      {
+       "label": "In packages/ui, by this feature (Recommended)",
+       "description": "One foundation slice here: connection module (server-only), migration runner, the project/feature/chat_event tables. The template gets its own copy later, by hand, as the UI's CLAUDE.md says."
+      },
+      {
+       "label": "In the template first",
+       "description": "Build it in templates/next-mysql, then copy to packages/ui. Two places before this feature can start."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "How does the harness talk to MySQL?": "mysql2 + plain SQL migrations (Recommended)",
+    "Where does MySQL run for dev, the loop and tests?": "compose.yaml service (Recommended)",
+    "Where is the MySQL foundation built first?": "In packages/ui, by this feature (Recommended)"
+   },
+   "annotations": {}
+  }
+ },
+ {
+  "round": 27,
+  "asked": "2026-11-04T04:35:36.401Z",
+  "answered": "2026-11-04T04:45:38.831Z",
+  "secs": 602.43,
+  "is_error": null,
+  "questions": [
+   {
+    "q": "OK the slice breakdown? On OK I finish: create the 10 issues unlabelled, write design.md, squash to one commit, rebase, run pnpm gate, push to main, then label the AFK slices agent-ready.",
+    "header": "Slices OK?",
+    "multi": false,
+    "options": [
+     "OK, finish",
+     "Change the breakdown"
+    ],
+    "rec": []
+   }
+  ],
+  "result_text": "Your questions have been answered: \"OK the slice breakdown? On OK I finish: create the 10 issues unlabelled, write design.md, squash to one commit, rebase, run pnpm gate, push to main, then label the AFK slices agent-ready.\"=\"OK, finish\". You can now continue with these answers in mind.",
+  "tur": {
+   "questions": [
+    {
+     "question": "OK the slice breakdown? On OK I finish: create the 10 issues unlabelled, write design.md, squash to one commit, rebase, run pnpm gate, push to main, then label the AFK slices agent-ready.",
+     "header": "Slices OK?",
+     "options": [
+      {
+       "label": "OK, finish",
+       "description": "Run the finish step."
+      },
+      {
+       "label": "Change the breakdown",
+       "description": "Tell me what to merge, split or reorder."
+      }
+     ],
+     "multiSelect": false
+    }
+   ],
+   "answers": {
+    "OK the slice breakdown? On OK I finish: create the 10 issues unlabelled, write design.md, squash to one commit, rebase, run pnpm gate, push to main, then label the AFK slices agent-ready.": "OK, finish"
+   },
+   "annotations": {}
+  }
+ }
+]

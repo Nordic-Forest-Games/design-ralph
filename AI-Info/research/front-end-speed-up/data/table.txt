@@ -1,0 +1,165 @@
+R1 [REC]  Slug: Feature slug for the harness feature chat screen? It goes in packages/ui/docs/features/ (none exist yet, so 001).
+   opts: 001-feature-chat-screen (Recommended) | 001-feature-chat-with-preview | 001-project-feature-chat
+   ANS: 001-feature-chat-screen (Recommended)
+R1 [REC]  Sentence: The user sentence for this feature?
+   opts: Recommended sentence | Narrower: frontend stage only
+   ANS: Recommended sentence
+R2 [OTHER-OPT]  Route: Which route does the feature chat screen live on?
+   opts: /projects/[project]/features/[feature] (Recommended) | /p/[project]/[feature] | /chat/[featureId]
+   ANS: /p/[project]/[feature]
+R3 [OPT-NOREC] M Boxes: Beyond the chat transcript, the message composer and the preview, which boxes does the screen need? (Each becomes a grey box you can then move or drop.)
+   opts: Stage tracker | Header: project + feature | Preview toolbar | Records panel
+   ANS: Records panel
+R4 [FREE]  Records: Where should the records panel (decisions, tests, PRD, slices) sit? Flip the records-placement tweak on the chat page to compare.
+   opts: chat-tab (Recommended) | column | drawer
+   ANS: have a preview/decisions/tests/prd tab, so in the preview screen
+R4 [FREE] M Actions: Which creation actions does the flow need?
+   opts: New feature on feature list | New project on project list
+   ANS: New feature on feature list, New project on project list, "both of the above, but we dont need to do backend for it. just frontend stubbing"
+R5 [REC]  Slices: Should the slices get their own tab next to Preview | Decisions | Tests | PRD?
+   opts: Inside the PRD tab (Recommended) | Own Slices tab | No slices shown
+   ANS: Inside the PRD tab (Recommended)
+R5 [FREE]  Structure: Is the structure set? (Look at the chat page first.)
+   opts: Set, go to 1b | Not yet
+   ANS: Preview, or the open record Preview: the app at this feature's working tree, live (next dev in design mode, with the overlay). Decisions, Tests, PRD: that file as the chat writes it. 
+R6 [REC]  Decisions: How does the Decisions tab show the log?
+   opts: One card per decision (Recommended) | Rendered markdown | Compact table
+   ANS: One card per decision (Recommended)
+R6 [REC]  Tests & PRD: How do the Tests and PRD tabs show their files?
+   opts: Tests as cards, PRD as markdown + slice list (Recommended) | Everything as rendered markdown
+   ANS: Tests as cards, PRD as markdown + slice list (Recommended)
+R6 [REC]  Editing: Can you edit a record directly in its tab?
+   opts: Read-only (Recommended) | Editable
+   ANS: Read-only (Recommended)
+R7 [REC]  Markdown: The PRD tab renders prd.md. Add a markdown renderer dependency?
+   opts: react-markdown + remark-gfm (Recommended) | No dependency, pre-wrap text
+   ANS: react-markdown + remark-gfm (Recommended)
+R8 [REC]  Questions: How do the agent's questions with options show in the transcript?
+   opts: Inline card with buttons (Recommended) | Pinned above the composer
+   ANS: Inline card with buttons (Recommended)
+R8 [REC]  Builder: How does a running background builder show?
+   opts: Inline status card (Recommended) | Strip at top of chat column | Both
+   ANS: Inline status card (Recommended)
+R8 [REC]  Tool work: What does the transcript show of the agent's own work (file edits, commands, reads)?
+   opts: Collapsed one-liner (Recommended) | Every step visible | Hidden
+   ANS: Collapsed one-liner (Recommended)
+R9 [REC]  Picked: How do elements you pick in the preview (Alt-click) show in the composer?
+   opts: Chips above the input (Recommended) | Text inserted in the input
+   ANS: Chips above the input (Recommended)
+R9 [REC]  Mid-turn: Can you send a message while the agent is mid-turn?
+   opts: Yes, queued (Recommended) | No, Stop only
+   ANS: Yes, queued (Recommended)
+R9 [REC]  Attach: Can you attach files or images to a message?
+   opts: No (Recommended) | Images only | Images and files
+   ANS: No (Recommended)
+R10 [REC]  HITL reason: The PRD tab's slice table has a HITL type. Should a HITL slice show why a person is needed?
+   opts: Yes, under the title (Recommended) | Tooltip on the HITL badge | No
+   ANS: Yes, under the title (Recommended)
+R10 [REC]  Test refs: Test titles carry their decision references, e.g. 'Lines add up into the total (D1, D2, D6)'. Keep them like that?
+   opts: Keep in the title (Recommended) | Separate chips
+   ANS: Keep in the title (Recommended)
+R10 [OTHER-OPT]  Badge: The 'agent' / AFK / HITL Badge lives in the chat screen's folder. Promote it to the shared components?
+   opts: Not yet (Recommended) | Promote to components/ui
+   ANS: Promote to components/ui
+R11 [REC]  Sent chips: When you send a message with picked elements (the composer chips), does the sent message show them in the transcript?
+   opts: Yes, as small chips under the text (Recommended) | No
+   ANS: Yes, as small chips under the text (Recommended)
+R11 [MULTI-DIFF] M Builder end: Builder cards only know running and done. Which other outcomes should they show?
+   opts: Failed | Stopped
+   ANS: Stopped, Failed
+R11 [REC]  Multi-select: Can the agent ask multi-select questions (pick several options)?
+   opts: Yes, checkboxes + Submit (Recommended) | No, single-choice only
+   ANS: Yes, checkboxes + Submit (Recommended)
+R11 [REC]  Shared fixes: Two small shared-component fixes the builder hit: export the internal icons (Check, ChevronDown, Alert...) from components/ui, and fix Textarea's props being ty
+   opts: Yes, both (Recommended) | Neither for now
+   ANS: Yes, both (Recommended)
+R12 [REC]  Pick wiring: Picked-element chips need the preview to tell the chat what you Alt-clicked. Today the design kit's Alt-click only copies file:line to the clipboard. How should
+   opts: Real now: kit posts to parent (Recommended) | Fake: stub seeds chips
+   ANS: Real now: kit posts to parent (Recommended)
+R13 [REC]  Mobile: How does the chat screen behave on a narrow screen (phone, < 48rem)?
+   opts: One column, Chat/Preview switch (Recommended) | Desktop only | Stacked
+   ANS: One column, Chat/Preview switch (Recommended)
+R14 [REC]  New chat: What does a brand-new chat (empty transcript) show before your first message?
+   opts: Prompt for the user sentence (Recommended) | Agent greets first | Empty
+   ANS: Prompt for the user sentence (Recommended)
+R14 [REC]  Starting: What does the Preview tab show while the preview container starts (it stops when idle and restarts when you open the chat)?
+   opts: 'Starting the preview…' + spinner (Recommended) | Last frame, dimmed
+   ANS: 'Starting the preview…' + spinner (Recommended)
+R15 [REC]  Preview fail: What does the Preview tab show when the preview container fails to start?
+   opts: Message + reason + Restart (Recommended) | Message + reason only
+   ANS: Message + reason + Restart (Recommended)
+R15 [REC]  Disconnect: What happens when the chat session drops (process crash, network) and the harness resumes it?
+   opts: Banner above composer, still typeable (Recommended) | Composer disabled
+   ANS: Banner above composer, still typeable (Recommended)
+R16 [OTHER-OPT]  Mobile label: On a phone the switch at the top reads 'Chat | Feature' (the second shows the Preview/Decisions/Tests/PRD pane). Label?
+   opts: Chat | Feature (Recommended) | Chat | App | Chat | Workspace
+   ANS: Chat | App
+R16 [REC]  Retry: When a tab or the transcript fails to load, how does the user retry?
+   opts: 'Try again' button (Recommended) | 'Reload the page' text
+   ANS: 'Try again' button (Recommended)
+R17 [OPT-NOREC]  UI set?: Is the UI set? If yes, a builder bakes the tweaks (card gap 8, padding 8, input 2.5rem, message gap 16, flat agent messages) and we move to the design tests.
+   opts: Set, bake it | Not yet
+   ANS: Set, bake it
+R18 [MULTI-DIFF] M Tests: Which design tests prove the feature? (Each costs the loop two agents; 3–6 is the norm.)
+   opts: T1 Send → reply | T2 Answer a question | T3 Stop + queued | T4 Records tabs + T5 pick + T6 preview restart
+   ANS: T1 Send → reply, T3 Stop + queued
+R19 [OPT-NOREC]  Agent style: Agent messages: your panel was on 'bubble' but flat got baked. Which one?
+   opts: Bubble | Flat
+   ANS: Flat
+R20 [REC]  Runtime: Where do a feature's chat agent and its next dev preview run, for this feature's backend?
+   opts: Local processes first (Recommended) | Docker containers now (plan)
+   ANS: Local processes first (Recommended)
+R20 [REC]  Transcript: Where is the transcript stored?
+   opts: Harness MySQL, one row per event (Recommended) | Claude's session .jsonl
+   ANS: Harness MySQL, one row per event (Recommended)
+R20 [REC]  Records: Where do the Decisions, Tests and PRD tabs read from?
+   opts: Files in the working tree (Recommended) | Harness DB tables
+   ANS: Files in the working tree (Recommended)
+R20 [REC]  Seeding: How do the project and feature rows exist, with the project picker and New feature skipped (D7)?
+   opts: CLI command (Recommended) | Seed from config at startup
+   ANS: CLI command (Recommended)
+R21 [REC]  Streaming: How do the agent's messages arrive in the transcript?
+   opts: As they're written (Recommended) | Whole messages
+   ANS: As they're written (Recommended)
+R21 [REC]  Preview URL: How does the browser reach a feature's preview (next dev)?
+   opts: Own port, direct (Recommended) | Proxy through the harness
+   ANS: Own port, direct (Recommended)
+R21 [OTHER-OPT]  Idle stop: When does a feature's chat process and preview stop on their own?
+   opts: 30 min idle (Recommended) | Never | 10 min idle
+   ANS: 10 min idle
+R21 [FREE]  Limits: Limits on a message?
+   opts: 20,000 chars, 20 picks (Recommended) | No limits
+   ANS: 10,000 chars and 10 picks
+R22 [FREE]  Access: Who may see and use a feature's chat?
+   opts: Any signed-in user, everything (Recommended) | Admins only
+   ANS: just the signed in user. but not sure we are to add this now?
+R22 [REC]  Not found: What does a URL for a project or feature that doesn't exist show?
+   opts: 404 page in the shell (Recommended) | Redirect to /
+   ANS: 404 page in the shell (Recommended)
+R22 [REC]  Preview DB: Which database does a feature's preview app use?
+   opts: Its own, per feature (Recommended) | None for now
+   ANS: Its own, per feature (Recommended)
+R22 [REC]  Chat start: How does a chat know to run the feature-chat process?
+   opts: First message invokes the skill (Recommended) | System prompt
+   ANS: First message invokes the skill (Recommended)
+R23 [REC]  Access: Access for this feature: each of its data functions and actions starts with the existing getSession() and refuses without a session (one line each; today the se
+   opts: Yes, just the check (Recommended) | No check at all yet
+   ANS: Yes, just the check (Recommended)
+R24 [OPT-NOREC]  Lock tests: Lock T1 and T2 as written? Once locked they don't change, and the loop's TDD writer turns each into a Playwright test.
+   opts: Lock them | Change something
+   ANS: Lock them
+R25 [REC]  Home: Once real data exists, `/` can't keep redirecting to the hard-coded `/p/harness/001-feature-chat-screen` (D7). What should it do?
+   opts: Open the last active feature (Recommended) | Keep the hard-coded redirect
+   ANS: Open the last active feature (Recommended)
+R26 [REC]  DB access: How does the harness talk to MySQL?
+   opts: mysql2 + plain SQL migrations (Recommended) | Drizzle ORM + drizzle-kit
+   ANS: mysql2 + plain SQL migrations (Recommended)
+R26 [REC]  DB server: Where does MySQL run for dev, the loop and tests?
+   opts: compose.yaml service (Recommended) | One shared server on the host
+   ANS: compose.yaml service (Recommended)
+R26 [REC]  Where: Where is the MySQL foundation built first?
+   opts: In packages/ui, by this feature (Recommended) | In the template first
+   ANS: In packages/ui, by this feature (Recommended)
+R27 [OPT-NOREC]  Slices OK?: OK the slice breakdown? On OK I finish: create the 10 issues unlabelled, write design.md, squash to one commit, rebase, run pnpm gate, push to main, then label 
+   opts: OK, finish | Change the breakdown
+   ANS: OK, finish

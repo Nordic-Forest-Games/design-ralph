@@ -1,0 +1,11 @@
+afa2e4 fail at 03:23:06 ['lint', 'typecheck'] ['ELIFECYCLE', 'Command failed'] -> green after 6s, 1 calls
+a81cd4 fail at 03:30:13 ['biome'] ['Found 1 error'] -> green after 17s, 2 calls
+a81cd4 fail at 03:30:34 ['biome', 'lint', 'typecheck'] ['error TS2322', 'error TS2322'] -> green after 9s, 2 calls
+a89a74 fail at 03:53:29 ['lint'] ['Found 3 errors', 'ELIFECYCLE'] -> green after 2s, 1 calls
+a60ee8 fail at 04:25:14 ['e2e'] ['1 failed', 'ELIFECYCLE'] -> green after 8s, 2 calls
+single-kind runs biome n= 7 median 0.3s max 0.4s total 1.7s
+single-kind runs curl n= 12 median 0.4s max 16.6s total 26.0s
+single-kind runs e2e n= 5 median 5.5s max 17.8s total 35.6s
+single-kind runs lint n= 1 median 0.2s max 0.2s total 0.2s
+single-kind runs typecheck n= 1 median 0.9s max 0.9s total 0.9s
+single-kind runs vitest n= 1 median 1.3s max 1.3s total 1.3s

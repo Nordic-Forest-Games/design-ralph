@@ -1,0 +1,36 @@
+== a24b86 Explore harness UI for chat screen
+Medium-thoroughness read of `packages/ui` in /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0. We are about to design the harness's "feature chat" screen (a chat column beside a live preview iframe of the app being built, with stages: frontend, design tests, backend grill, PRD/slices, finish). I need to know what it builds on. Report concisely:  1. `src/styles/tokens.css`: the token families and names (colours, spacing, radii, type sizes, shado
+
+== afa2e4 Build preview/records pane
+Feature `001-feature-chat-screen`, app `packages/ui` (repo root /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0). Preview at http://localhost:3000/p/harness/001-feature-chat-screen (`/` redirects there); the dev server is already running, so don't start another.  **Box:** the left pane of the chat screen: the "Tabs: Preview | Decisions | Tests | PRD" box and the "Preview, or the open record" box under it. Fill both; leave the chat column's two
+
+== a81cd4 Build chat transcript box
+Feature `001-feature-chat-screen`, app `packages/ui` (repo root /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0). Preview at http://localhost:3000/p/harness/001-feature-chat-screen; the dev server is already running, so don't start another.  **Box:** the "Chat transcript" box at the top of the chat column (right side). Fill only it; leave the "Composer" wireframe box below it as is.  **Decisions it implements:** D9, D23, D24, D25, D27 (the "qu
+
+== ad9123 Build composer and queued fixes
+Feature `001-feature-chat-screen`, app `packages/ui` (repo root /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0). Preview at http://localhost:3000/p/harness/001-feature-chat-screen; the dev server is already running, so don't start another.  **Box:** the "Composer" wireframe box at the bottom of the chat column. Fill it, then do the queued follow-ups below. Read the whole decision log first: `packages/ui/docs/features/001-feature-chat-screen/d
+
+== a89a74 States pass: pane and mobile
+Feature `001-feature-chat-screen`, app `packages/ui` (repo root /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0). Preview at http://localhost:3000/p/harness/001-feature-chat-screen; the dev server is already running, so don't start another.  **This is the states pass** for the left pane (`src/app/(app)/p/[project]/[feature]/pane/`: Preview, Decisions, Tests, PRD tabs) plus the screen's mobile layout. Read the whole decision log first: `package
+
+== a723dc States pass: transcript
+Feature `001-feature-chat-screen`, app `packages/ui` (repo root /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0). Preview at http://localhost:3000/p/harness/001-feature-chat-screen; the dev server is already running, so don't start another.  **This is the states pass for the chat transcript** (`src/app/(app)/p/[project]/[feature]/chat/`), plus two queued changes to the pane. Read the whole decision log first: `packages/ui/docs/features/001-fea
+
+== a40c14 States pass: composer
+Feature `001-feature-chat-screen`, app `packages/ui` (repo root /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0). Preview at http://localhost:3000/p/harness/001-feature-chat-screen; the dev server is already running, so don't start another.  **This is the states pass for the composer** (`src/app/(app)/p/[project]/[feature]/composer/`), the last box, plus queued follow-ups. Read the whole decision log first: `packages/ui/docs/features/001-featu
+
+== ad95d2 Bake the tweaks
+Feature `001-feature-chat-screen`, app `packages/ui` (repo root /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0). **Bake the tweaks**, following the *Bake* section of `.claude/skills/feature-chat/references/stubs-and-tweaks.md`.  The tweaks (`git grep -n "useTweak(" -- packages/ui/src`): - `001-feature-chat-screen.card-gap` (`pane/record-list.tsx`) → 8 (px) - `001-feature-chat-screen.card-padding` (`pane/record-list.tsx`) → 8 (px) - `001-featu
+
+== a60ee8 UI from backend answers
+Feature `001-feature-chat-screen`, app `packages/ui` (repo root /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0). Preview at http://localhost:3000/p/harness/001-feature-chat-screen; the dev server is already running, so don't start another. Tweaks are already baked: add none.  Backend answers that change what the user sees. Read the whole decision log first: `packages/ui/docs/features/001-feature-chat-screen/decisions.md` (D85–D104 are the bac
+
+== a976c2 Home opens last active feature
+Feature `001-feature-chat-screen`, app `packages/ui` (repo root /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0). Dev server already running at http://localhost:3000; don't start another. No tweaks.  Read `packages/ui/docs/features/001-feature-chat-screen/decisions.md`, especially D7 (rewritten), D93, D94, D107.  **Box:** the home route `/` (`src/app/(app)/page.tsx`), which today hard-codes `redirect('/p/harness/001-feature-chat-screen')`. Per
+
+== a1fd94 Verify PRD prior art: UI lib
+Verify a PRD's citations against the repo at /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0. Read `packages/ui/docs/features/001-feature-chat-screen/prd.md`, sections "Prior art in this repo" and "Stubs (the backend contract)". For your area — everything under `packages/ui/src/` and `packages/ui/stubs/` — check:  1. Every cited path exists (`packages/ui/src/lib/features/` and each file named there: types.ts, feature.ts, records.ts, preview.ts
+
+== a244b3 Verify PRD prior art: kit, plan, config
+Verify a PRD's citations against the repo at /Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0. Read `packages/ui/docs/features/001-feature-chat-screen/prd.md`, sections "Prior art in this repo", "Implementation Decisions" and "Testing Decisions". Your area is everything outside `packages/ui/src/`:  1. These exist and say what the PRD claims: `packages/design-kit/src/stub.ts` (stub states), `packages/design-kit/src/pick.ts` and `packages/design-
+
