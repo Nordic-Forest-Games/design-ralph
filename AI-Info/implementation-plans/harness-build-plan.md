@@ -295,7 +295,7 @@ Frontend first, then the backend by the Ralph loop.
 
 **The frontend design session**
 
-- This terminal is the chat, running Claude Code with `feature-chat`. `next dev` in the dev container is the preview at `localhost:3000`. The container already runs with `--network host`; on Docker Desktop for Mac, host networking must also be on (Settings → Resources → Network).
+- This terminal is the chat, running Claude Code with `feature-chat`. `next dev` in the dev container is the preview at `localhost:$((3000 + RALPH_LOOP_ID))`. Every port a clone binds on the host is a base plus `RALPH_LOOP_ID`, which `run-claude.sh` takes from the clone folder's trailing number, as in INVICTUS (3000 + id) and RealEstate (D17), so sibling clones never collide. The container already runs with `--network host`; on Docker Desktop for Mac, host networking must also be on (Settings → Resources → Network).
 - Screens: the projects list and switching, a project's main view, the feature chat with preview, overlay and stages, the status view, the inbox, the overview, settings and credentials.
 - Output: every screen with stubs, plus the decision log and the design tests, landed on main like any approved chat.
 

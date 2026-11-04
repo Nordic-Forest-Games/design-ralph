@@ -48,6 +48,14 @@ PROJECT_DIR="$(pwd)"
 PROJECT_SLUG="$(printf '%s' "$(basename "${PROJECT_DIR}")" | tr -c 'a-zA-Z0-9_.-' '-')"
 NPM_VOLUME="${CLAUDE_NPM_VOLUME}-${PROJECT_SLUG}"
 
+# Loop id for this clone: the trailing number of the clone folder name
+# (Code0 is 0, Code1 is 1). No number means 0. Every service that binds a
+# port adds it to its base port, so sibling clones never collide on the
+# shared host network. Passed with -e, which wins over a RALPH_LOOP_ID in
+# .env.claude, so the folder name is the only source.
+LOOP_DIGITS="$(basename "${PROJECT_DIR}" | grep -oE '[0-9]+$' || true)"
+RALPH_LOOP_ID="$((10#${LOOP_DIGITS:-0}))"
+
 # Persistent Claude config directory (stores theme, settings, etc.)
 CLAUDE_CONFIG_DIR="${SCRIPT_DIR}/.claude-container-config"
 mkdir -p "${CLAUDE_CONFIG_DIR}"
@@ -143,6 +151,7 @@ fi
 echo "[run] Using workspace: ${PROJECT_DIR}"
 echo "[run] Using env file: ${ENV_FILE}"
 echo "[run] Using config dir: ${CLAUDE_CONFIG_DIR}"
+echo "[run] Loop id: ${RALPH_LOOP_ID}"
 
 # Refresh Claude OAuth token from macOS Keychain before starting container
 if [[ "$(uname)" == "Darwin" ]]; then
@@ -211,6 +220,7 @@ docker run --rm -it \
   -v "${NPM_VOLUME}:/home/app/.npm-global" \
   -v "${PI_AGENT_VOLUME}:${PI_AGENT_HOME}" \
   -e PLATFORM=devcontainer \
+  -e RALPH_LOOP_ID="${RALPH_LOOP_ID}" \
   -e PEON_RELAY_HOST="${PEON_RELAY_HOST}" \
   -e PEON_RELAY_PORT="${PEON_RELAY_PORT}" \
   ${DOCKER_OPTS} \
