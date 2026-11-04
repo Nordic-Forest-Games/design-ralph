@@ -21,7 +21,7 @@ These hold unless a phase produces evidence against them.
 | Form factor | A Docker compose service used in the browser, on your machine or a server. No Mac app: a server keeps the loop running overnight, and the same compose file runs on Docker Desktop |
 | Distribution | npm packages + one OCI image (previews and workers) with the same version tag; `next` and `latest` channels |
 | Design lane | Frontend first, then the backend by the Ralph loop. The chat edits the real app at the latest main. New UI is real components. Data and actions the backend lacks come from stub functions that read `.json` files. When the chat ends, the frontend is done and lands on main with its stubs. Everything on main is visible |
-| Design tests | Specified in the feature chat: a few key tests, each Arrange, Act and Assert in English with its own data. In the loop, one agent writes each Playwright test from its spec and another makes it pass, so the implementer never writes its own test. A slice is done when its design tests and its other acceptance criteria pass |
+| Design tests | Written by the feature chat itself: a few key tests in one `tests.md`, each Arrange, Act and Assert in English with its own data. In the loop, a TDD writer turns each into a Playwright test and another agent makes it pass, so the implementer never writes its own test. A slice is done when its design tests and its other acceptance criteria pass |
 | Slices | MySQL rows, not GitHub issues. Claims with `SKIP LOCKED` + leases, dependencies as rows |
 | Integration | Trunk: main only. A feature chat works on main unpushed and lands as one commit at its finish. Rebase, gate, push. Only the gate pushes, enforced by a pre-receive token. Each slice lands as one commit, and the worker resolves its own rebase conflicts in the same iteration |
 | Engines | Adapter interface. Claude Code CLI headless (`claude -p`) and Pi with OpenAI (the INVICTUS Pi lane). Engine per role in `harness.config.ts`: chat on Claude, loop on Pi by default. The Agent SDK only on the API-key lane; your own inner loop is optional |
@@ -72,10 +72,9 @@ flowchart TD
   subgraph chat["Feature chat: one per feature, while you watch"]
     GR["Grill-me<br/>UI questions, recommended answers"] <--> FB["Frontend builder<br/>one at a time, in the background"]
     FB --> BK["Bake tweaks"]
-    BK --> DT["Design test specs<br/>Sonnet subagent, own data"]
-    BK --> BG["Backend grill<br/>every stub specified"]
-    DT --> PR["PRD and slices<br/>each slice replaces stubs"]
-    BG --> PR
+    BK --> DT["Design tests<br/>Arrange, Act, Assert in tests.md"]
+    DT --> BG["Backend grill<br/>every stub specified"]
+    BG --> PR["PRD and slices<br/>each slice replaces stubs"]
   end
   PR -->|"finish: one commit"| MAIN["main<br/>frontend with stubs"]
   PR -->|"finish: label ready"| Q["Slice queue<br/>GitHub issues, then MySQL rows from Phase 2"]
@@ -125,7 +124,7 @@ One chat per feature, run by the `feature-chat` skill. It runs in the feature's 
 | --- | --- | --- |
 | Start | "New feature" in a project. The chat pulls main, records the start commit and starts a preview | Chat and preview |
 | Frontend | grill-me asks about what the user sees, one question at a time with a recommended answer, and decides craft itself. As each piece's decisions lock, a `frontend-builder` subagent builds it in the background while the chat moves on, one builder at a time, one local commit per piece. Three variants as one select tweak, tweaks for quick changes, a declared stub for every data need or action. Ends when the UI is set and no UI question is open; then the tweaks are baked | UI code, stub functions, stub JSON, `decisions.md` |
-| Design tests and backend | The chat proposes the few tests that prove the feature, usually 3 to 6, one line each with data, and you confirm the list. A `design-e2e-tests` subagent (Sonnet, medium effort) writes each as a spec: Arrange, Act and Assert in English with concrete data. No test code is written in the chat. Meanwhile the chat grills the backend stub by stub until every decision is locked: that is the backend spec | `tests.md`, the rest of `decisions.md` |
+| Design tests, then backend | The chat proposes the few tests that prove the feature, usually 3 to 6, and once you confirm the list, writes them itself into one `tests.md`: Arrange, Act and Assert in English with exact values. No test code and no subagent: it takes minutes. Then the chat grills the backend stub by stub until every decision is locked: that is the backend spec. A backend answer that changes a test updates it | `tests.md`, the rest of `decisions.md` |
 | PRD and slices | `prd-to-slices` writes the PRD and cuts vertical slices for parallel loops. Each slice replaces one or more stubs with the real backend, owns the design tests it must turn green, and lists its other acceptance criteria and `blocked_by` | `prd.md`, `slices.toml` |
 | Finish | Create the slices unlabelled, write `design.md`, squash the chat to one commit, rebase, run the lock gate, push to main, then label the slices ready. No approve button | Frontend on main with its stubs, slices queued |
 
@@ -154,13 +153,13 @@ The agent exposes 2–5 tweaks on each new component and never asks you for a va
 | | Stub data | Test data |
 | --- | --- | --- |
 | Purpose | What the preview shows while the backend doesn't exist | Known inputs and answers for design tests: 1500 + 200 → 1700 |
-| Lives in | `stubs/<slug>/*.json`, read only through stub functions | Inside each spec in `docs/features/<slug>/tests.md` |
+| Lives in | `stubs/<slug>/*.json`, read only through stub functions | Inside each test in `docs/features/<slug>/tests.md` |
 | Used by | The preview | Design tests: the Arrange step sets it up through the UI or the test seed step, the Assert step checks its expected values |
 | Lifetime | Deleted when a slice replaces the stub | Permanent |
 
 Assertions never use stub data. A test arranges its data through the UI, or through the app's test seed step, which each slice extends for its own tables.
 
-There is no `.fixme`. Each slice owns some design tests, and its issue carries their specs word for word. In the slice's iteration, a RED agent writes each owned test from its spec into `tests/design/<slug>/T<n>-*.spec.ts` and commits it, then the implementing agent makes it pass without touching it. The gate runs only the tests of done slices plus the current one. Specs stay byte for byte as confirmed in the chat, and test files as the RED agent committed them, so both integrity checks are hash compares.
+There is no `.fixme`. Each slice owns some design tests, and its issue carries them word for word. In the slice's iteration, a TDD writer (the RED agent) turns each owned test into `tests/design/<slug>/T<n>-*.spec.ts` and commits it, then the implementing agent makes it pass without touching it. The gate runs only the tests of done slices plus the current one. `tests.md` stays byte for byte as confirmed in the chat, and test files as the RED agent committed them, so both integrity checks are hash compares.
 
 ## How the harness gets built
 
@@ -196,7 +195,7 @@ Until Phase 1 ships the chat, you author with the ported skills in this terminal
 | `packages/orchestrator` | Scheduler, sandbox provider, engine adapters, preview manager, chat sessions, gate runner, API |
 | `packages/ui` | The harness web app, built from the template |
 | `packages/design-kit` | Design mode, stub helper, tweak hook and panel, source stamping, design-test helpers |
-| `packages/skills` | Skills and subagents the harness runs in chats and workers: grill-me, feature-chat, prd-to-slices, the `frontend-builder` and `design-e2e-tests` subagents, ralph-tdd, the workers. Linked into this repo's `.claude/skills` and `.claude/agents`, so this terminal and the bootstrap loop use the same files |
+| `packages/skills` | Skills and subagents the harness runs in chats and workers: grill-me, feature-chat, prd-to-slices, the `frontend-builder` subagent, ralph-tdd, the workers. Linked into this repo's `.claude/skills` and `.claude/agents`, so this terminal and the bootstrap loop use the same files |
 | `packages/cli` | The `harness` command |
 | `packages/config` | The `harness.config.ts` schema |
 | `packages/worker-image` | The one OCI image for previews and workers |
@@ -213,7 +212,7 @@ The harness database:
 | `project` | Repo, template version, engine per role |
 | `feature` | Project, slug, stage (designing, building, done), chat session |
 | `decision` | Feature, number, question, answer, why |
-| `design_test` | Feature, spec number, title, owning slice, spec hash at the finish, test file and its hash at RED |
+| `design_test` | Feature, T number, title, owning slice, `tests.md` hash at the finish, test file and its hash at RED |
 | `prd` | Feature, version, markdown |
 | `slice` | Feature, title, body, acceptance criteria, stubs it replaces, size, status, attempts |
 | `slice_dep` | `blocked_by` edges |
@@ -268,7 +267,7 @@ Goal: the base every later phase builds on, and the whole harness frontend with 
 
 Frontend first, then the backend by the Ralph loop.
 
-1. Port grill-me from INVICTUS, and merge its write-a-prd and prd-to-issues into `prd-to-slices`, in `packages/skills`, with the INVICTUS paths removed and the decision log kept. Write the `feature-chat` skill and its two subagents, `frontend-builder` and `design-e2e-tests`. Done interactively in this terminal.
+1. Port grill-me from INVICTUS, and merge its write-a-prd and prd-to-issues into `prd-to-slices`, in `packages/skills`, with the INVICTUS paths removed and the decision log kept. Write the `feature-chat` skill, its `frontend-builder` subagent and its design-test format. Done interactively in this terminal.
 2. Copy the bootstrap loop and the Pi lane, and run one slice on each engine.
 3. Build the workspace, the template's frontend and design kit v0 interactively, and make `packages/ui` from them.
 4. The frontend design session: the whole harness frontend in `packages/ui`, with stubs (below), the feature chat screen first.
@@ -277,7 +276,7 @@ Frontend first, then the backend by the Ralph loop.
 
 **Build**
 
-- `feature-chat` skill with its `frontend-builder` and `design-e2e-tests` subagents, running the stages in *The feature chat*. From RealEstate AI's `ralph-design` it takes only:
+- `feature-chat` skill with its `frontend-builder` subagent, running the stages in *The feature chat*. From RealEstate AI's `ralph-design` it takes only:
   - three different variants before any critique
   - every faked mechanism declared as a stub
   - the five states: empty, loading, error, partial, success
@@ -291,7 +290,7 @@ Frontend first, then the backend by the Ralph loop.
   - a stub helper (one function per data need or action) and the stub outline. Action stubs echo their input, and the overlay switches a stub's state without a restart
   - `useTweak` with an in-page panel that writes `tweaks.json` through a route that exists only in design mode
   - `data-src` stamping. Alt-click copies `file:line` until Phase 1's chat can receive it
-  - design-test conventions: the spec format in `tests.md`, where RED agents write the tests, tags
+  - design-test conventions: where RED agents write the tests from `tests.md`, and tags
 - `fixtures/sample-app` made from the template, plus 10 seeded slices of about 15 minutes each
 - Event schema v1 as TypeScript types + MySQL tables: your current event phases plus project, feature, harness\_version, engine, model, mode, cost and context tokens
 - Harness database migrations for the tables in *Data model*
@@ -300,7 +299,7 @@ Frontend first, then the backend by the Ralph loop.
 
 - This terminal is the chat, running Claude Code with `feature-chat`. `next dev` in the dev container is the preview at `localhost:$((3000 + RALPH_LOOP_ID))`. Every port a clone binds on the host is a base plus `RALPH_LOOP_ID`, which `run-claude.sh` takes from the clone folder's trailing number, as in INVICTUS (3000 + id) and RealEstate (D17), so sibling clones never collide. The container already runs with `--network host`; on Docker Desktop for Mac, host networking must also be on (Settings → Resources → Network).
 - Screens, the feature chat first: the feature chat with preview, overlay and stages, the projects list and switching, a project's main view, the status view, the inbox, the overview, settings and credentials.
-- Output: every screen with stubs, plus the decision log and the design test specs, landed on main like any finished chat.
+- Output: every screen with stubs, plus the decision log and the design tests, landed on main like any finished chat.
 
 **Deliverable:** the whole harness frontend clickable with stubs, and a template whose gate passes.
 
@@ -375,10 +374,10 @@ The seam check runs only when no subagent is live and the tree is clean. If a se
 - `SandboxProvider` interface with `DockerProvider` (dockerode). Image v1 adds Pi and the Pi lane's extensions
 - `Engine` interface with two adapters: the Claude CLI (`claude -p --output-format stream-json`) and Pi. Iteration runner. Cost per iteration from the engine's result, and a budget cap
 - Ported skills: ralph-tdd, the RED/GREEN worker, the e2e worker. A worker:
-  - reads its slice, the PRD, the decisions and the design test specs it owns
-  - first has a RED agent write the owned design tests from their specs and commit them, failing
+  - reads its slice, the PRD, the decisions and the design tests it owns
+  - first has a RED agent turn the owned design tests into Playwright tests and commit them, failing
   - then replaces its stubs until they pass, and may add its own unit tests
-  - never edits a spec, and the implementing agent never edits a design test. A hook blocks it and the gate checks it
+  - never edits `tests.md`, and the implementing agent never edits a design test. A hook blocks it and the gate checks it
 - Gate runner: *The gate*. When blocked, it parks the branch, sets `needs_human` and posts the question in the feature chat
 - Bare git repo per app on the host, push-mirrored to GitHub. The pre-receive hook accepts main pushes only with the gate token and a slice trailer
 - Credential broker with the subscription lane: the `claude` CLI login and Pi's ChatGPT login
@@ -516,9 +515,9 @@ These keep later phases cheap and the loop safe without supervision.
 - **Only the gate pushes main.** Agents never push main, change labels, merge or deploy.
 - **The loop never edits the harness it runs on.** Framework changes reach apps only through a release.
 - **Code enters and leaves a container through git.** No bind mounts of host folders. Only the harness app talks to Docker; no Docker socket inside a preview or worker.
-- **Design test specs come only from the feature chat.** In the loop, a RED agent writes each test from its spec and a different agent makes it pass. Nobody edits a spec, the implementer never edits a test, and the gate compares both hashes.
+- **Design tests come only from the feature chat**, as Arrange, Act and Assert in `tests.md`. In the loop, a RED agent writes each Playwright test and a different agent makes it pass. Nobody edits `tests.md`, the implementer never edits a test, and the gate compares both hashes.
 - **The chat writes frontend only.** The fence hook blocks backend files during design.
-- **Assertions never use stub data.** Each design test spec carries its own data.
+- **Assertions never use stub data.** Each design test carries its own data.
 - **No pixel or screenshot gates.** The approved UI is the code on main, and design tests check its behavior. Screenshots are only for the agent's own critique.
 - **Hooks report over HTTP.** No marker files, so a hook works across a VM boundary.
 - **MySQL is a network service.** One server, one database per container.

@@ -59,13 +59,13 @@ TESTS = textwrap.dedent("""\
 
     ## T1. Lines add up into the total (D1, D2)
 
-    **Route:** `/invoices/1042`
     **Arrange:** Invoice 1042 has no lines.
-    **Act:** Add "Design" 1500 and "Hosting" 200.
+    **Act:** On `/invoices/1042`, add "Design" 1500 and "Hosting" 200.
     **Assert:** "Total" shows "1 700,00 kr".
 
     ## T2. A negative amount is refused (D3)
 
+    **Arrange:** Invoice 1042 has no lines.
     **Act:** Add "Refund" -200.
     **Assert:** "Enter an amount of 0 or more" shows, and no line is added.
     """)
@@ -161,8 +161,8 @@ class CreateSlicesTest(unittest.TestCase):
         self.assertIn(f"`docs/features/{SLUG}/prd.md`", body)
         self.assertIn(f"- `{SLUG}/get-totals`: replace the body of the function that calls "
                       f"`stub('{SLUG}/get-totals')`, then delete `stubs/{SLUG}/get-totals.json`.", body)
-        self.assertIn("### T1. Lines add up into the total (D1, D2)\n\n**Route:** `/invoices/1042`", body)
-        self.assertIn('**Assert:** "Total" shows "1 700,00 kr".\n\nOne agent writes these tests', body)
+        self.assertIn("### T1. Lines add up into the total (D1, D2)\n\n**Arrange:** Invoice 1042 has no lines.", body)
+        self.assertIn('**Assert:** "Total" shows "1 700,00 kr".\n\nA TDD writer turns', body)
         self.assertNotIn("T2.", body)
         self.assertIn("**D2.** _(agent)_ Q: Rounding? → A: Each line to 2 decimals,\nthen sum.", body)
         self.assertIn('- **US2**: "As a freelancer, I want to see the total so that I know what I\'m billing."', body)

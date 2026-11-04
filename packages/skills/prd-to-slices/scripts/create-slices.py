@@ -127,7 +127,7 @@ def parse_stories(text: str) -> dict[int, str]:
 
 
 def parse_tests(text: str) -> dict[int, str]:
-    """Design test specs: sections starting '## T<n>.' that run to the next level-2 heading."""
+    """Design test journeys: sections starting '## T<n>.' that run to the next level-2 heading."""
     return {
         int(match[1]): match[0].rstrip()
         for match in re.finditer(r"^## T(\d+)\..*?(?=^## |\Z)", text, re.MULTILINE | re.DOTALL)
@@ -293,8 +293,9 @@ def render_slice(item: Slice, feature: Feature, numbers: dict[int, int]) -> str:
         re.sub(r"^## ", "### ", feature["tests"][number]) for number in item["design_tests"]
     )
     tests = (
-        f"{tests}\n\nOne agent writes these tests from the specs before the backend is built, and "
-        f"another makes them pass. Nobody edits a spec, and the implementer never edits the tests."
+        f"{tests}\n\nA TDD writer turns each into a Playwright test before the backend is built, "
+        f"and another agent makes it pass. Nobody edits these specs, and the implementer never "
+        f"edits the tests."
         if tests else "None: this slice owns no design test."
     )
     return "\n".join([
@@ -461,7 +462,7 @@ What it reads (from the repo root)
   docs/features/<slug>/decisions.md   entries starting **D<n>.**
   docs/features/<slug>/prd.md         stories numbered at line start: "3. As a ..."
   stubs/<slug>/**/*.json              stub ids: <slug>/<path without .json>
-  docs/features/<slug>/tests.md       design test specs: sections starting "## T<n>."
+  docs/features/<slug>/tests.md       design test journeys: sections starting "## T<n>."
 
 Checks before anything is written
   Field types; unique keys; known decision and story numbers; each stub and
@@ -488,7 +489,7 @@ what = "End-to-end behavior of this slice, not a layer list."
 before = "What the user sees and does right before."
 after = "Where the journey continues afterwards."
 stubs = ["invoice-totals/add-invoice-line"]
-design_tests = [1]           # T numbers from tests.md; their specs are copied verbatim
+design_tests = [1]           # T numbers from tests.md; their journeys are copied verbatim
 acceptance = ["Each criterion names the test that proves it."]
 mocks = "Each external boundary and its fake, or None."
 prior = ["Pattern — `path/to/file.ts` — what to mirror."]

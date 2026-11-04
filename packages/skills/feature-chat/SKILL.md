@@ -1,11 +1,11 @@
 ---
 name: feature-chat
-description: Run one feature from idea to queued backend slices in a single chat. Design the frontend with the user on the real app while background builders build it, lock every decision, write design tests, grill the backend, cut slices, then land everything on main as one commit. Use when the user starts a new feature or screen, says "new feature", "feature chat", "let's design X", or wants to change what an existing feature does. Do NOT use for a one-line UI fix, or to grill a plan that has no UI (grill-me).
+description: Run one feature from idea to queued backend slices in a single chat. Design the frontend with the user on the real app while background builders build it, lock every decision, write the design test journeys, grill the backend, cut slices, then land everything on main as one commit. Use when the user starts a new feature or screen, says "new feature", "feature chat", "let's design X", or wants to change what an existing feature does. Do NOT use for a one-line UI fix, or to grill a plan that has no UI (grill-me).
 ---
 
 # Feature chat
 
-One chat per feature. The user and you design the frontend on the real app, every question gets answered, and the chat ends with one commit on main: the finished frontend running on stubs, the design test specs, the decisions and the PRD. Slices filed as GitHub issues then let a Ralph loop in another clone build the backend. That loop asks nobody and decides nothing, so the decisions and the design tests are its whole spec.
+One chat per feature. The user and you design the frontend on the real app, every question gets answered, and the chat ends with one commit on main: the finished frontend running on stubs, the design test journeys, the decisions and the PRD. Slices filed as GitHub issues then let a Ralph loop in another clone build the backend. That loop asks nobody and decides nothing, so the decisions and the design tests are its whole spec.
 
 | Path | Holds |
 | --- | --- |
@@ -13,9 +13,9 @@ One chat per feature. The user and you design the frontend on the real app, ever
 | `docs/features/<slug>/design.md` | The handoff, written at the finish |
 | `docs/features/<slug>/prd.md`, `slices.toml`, `slices.created.json` | From `prd-to-slices` |
 | `stubs/<slug>/` | Stub data, one JSON file per stub |
-| `docs/features/<slug>/tests.md` | Design test specs: Arrange, Act, Assert in English, with data |
+| `docs/features/<slug>/tests.md` | Design tests: Arrange, Act, Assert in English, with exact values |
 
-Your context has to hold the whole feature, so you talk and the subagents read and write code. A `frontend-builder` builds the UI and a `design-e2e-tests` agent writes the test specs; both run in the background while you keep talking.
+Your context has to hold the whole feature, so you talk and `frontend-builder` subagents write the UI code in the background while you keep talking.
 
 ## Setup
 
@@ -40,11 +40,10 @@ Goal: the target UI built in the real app, with every UI decision locked.
 
 The stage ends when the user says the UI is set **and** no UI question is open. Then send a builder to bake the tweaks (`references/stubs-and-tweaks.md`, *Bake*), and commit `design(<slug>): bake tweaks`.
 
-## Stage 2: design tests and the backend, in parallel
+## Stage 2: design tests, then the backend
 
-1. Propose the few design tests that prove the feature works, usually 3 to 6: the core flow, the main rule or calculation, the error that matters most, and who may see it. One line each, with data the user can check by hand: "T1. Add 1 500 and 200, see a total of 1 700,00 kr, and it survives a reload." Don't test everything: each test costs a loop two agents (one writes the test, one makes it pass). The user confirms or edits the list.
-2. Start `design-e2e-tests` in the background with the slug and the confirmed list. It writes `tests.md`: each test as Arrange, Act and Assert in English with concrete data. It writes no test code.
-3. Meanwhile, grill the backend, stub by stub (`git grep -n "STUB:"`):
+1. Write the design tests yourself in `tests.md`, as Arrange, Act and Assert in the format in `references/design-tests.md`. Propose the few that prove the feature works, one line each, and when the user confirms the list, write the journeys out. That takes minutes, not a subagent.
+2. Grill the backend, stub by stub (`git grep -n "STUB:"`):
    - where the data comes from and what is stored
    - its shape: each stub's types, which a builder chose as craft but which are the contract the backend implements
    - every rule and calculation, with a worked example
@@ -54,8 +53,8 @@ The stage ends when the user says the UI is set **and** no UI question is open. 
    - expected volumes and limits
    
    These answers are the backend spec. Lock every one.
-4. A backend answer that changes what the user sees, such as an error message, is a UI decision: send a builder for it.
-5. When the test agent reports, check the specs against the backend decisions made since it started, and fix any it contradicts. Show the user only what changed from the list they confirmed. The specs are then locked: commit `design(<slug>): design test specs`.
+3. A backend answer that changes what the user sees, such as an error message, is a UI decision: send a builder for it.
+4. Update any test a backend answer changed, and tell the user what changed. The tests are then locked: commit `design(<slug>): design tests`.
 
 Before leaving this stage, read `decisions.md` once more. **No question stays open and nothing is deferred.** The loop has nobody to ask: it either parks the slice or guesses. If the user can't decide, recommend an answer and get a yes.
 
@@ -77,7 +76,7 @@ Load `prd-to-slices` and follow it up to the user's OK on the breakdown. Don't c
    - <route or file>: <what changed>
 
    ## Records
-   Decisions: decisions.md (D1–Dn). Stubs: n, in prd.md's stub table. Design test specs: tests.md (T1–Tn). Slices: #a–#b.
+   Decisions: decisions.md (D1–Dn). Stubs: n, in prd.md's stub table. Design tests: tests.md (T1–Tn). Slices: #a–#b.
    ```
    No transcript: rejected variants and overturned answers are the context that misleads a fresh session.
 3. Check:
@@ -93,6 +92,6 @@ Load `prd-to-slices` and follow it up to the user's OK on the breakdown. Don't c
 
 - **Frontend only.** Write UI code, stub functions with their JSON, and `docs/features/<slug>/`. Never migrations, real backend logic or server configuration: the backend is the loop's job, built against the tests and checked by the gate, and backend code written here skips both.
 - **Every faked data need or action is a declared stub.** An undeclared fake gets no slice, so the feature ships fake.
-- **Design test specs come only from this chat** and don't change once confirmed. In the loop, one agent writes each test from its spec and another makes it pass, so the implementer never writes its own test.
+- **Design tests come only from this chat** and don't change once confirmed. In the loop, a TDD writer turns each one into a Playwright test and another agent makes it pass, so the implementer never writes its own test.
 - **Screenshots are for critique, never for a check.** Behavior is checked by design tests.
 - **Push only in the finish step.** The squash rewrites only unpushed commits, and a half-designed feature on main is what every loop clone pulls.

@@ -10,7 +10,7 @@ A Ralph loop builds each slice in a fresh session, in another clone, with nobody
 **Inputs**
 - `docs/features/<slug>/decisions.md`, with every question answered
 - the stub functions (`git grep -n "STUB:"`) and their JSON in `stubs/<slug>/`
-- the design test specs in `docs/features/<slug>/tests.md`
+- the design test journeys in `docs/features/<slug>/tests.md`
 
 Outside a feature chat, with no decision log, grill first.
 
@@ -54,7 +54,7 @@ An overview of the modules, interfaces, schema changes and contracts. Cite decis
 
 ## Design tests
 
-`tests.md`: T1–Tn. Each slice owns some of them, and its issue carries their specs word for word.
+`tests.md`: T1–Tn. Each slice owns some of them, and its issue carries those journeys word for word.
 
 ## Decision Log
 
