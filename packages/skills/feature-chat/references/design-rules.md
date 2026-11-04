@@ -10,7 +10,8 @@ These rules hold for every screen a feature chat builds. Read them once before b
 ## Build from the real thing
 
 - Use the feature's real content throughout: real names, numbers in realistic ranges, and the copy the user agreed. Placeholder text hides the layout problems that real values cause, such as long names, large numbers and empty fields.
-- Use no colour or font that isn't already a theme token. Match spacing to the neighbouring code. Colour drift is the kind nothing else catches.
+- Style with a CSS Module next to the component, using only the tokens in `src/styles/tokens.css`: no colour, size or shadow that isn't a token. Match spacing to the neighbouring code. The lint fails on a raw colour, but drift in spacing and type is the kind nothing else catches.
+- Build interactive parts from `src/components/ui/` (menu, combobox, select, dialog, popover, tooltip, toast, tabs). They carry the keyboard and screen-reader behavior, which a hand-rolled copy gets subtly wrong. A missing primitive is direction: report it as a question. Once it's agreed, it goes in `src/components/ui/`, built on Base UI (`@base-ui/react`).
 - Never re-implement a shared component, because a local copy drifts without anyone noticing. Extract a component into the shared library when it is used a second time, not before.
 - Visual structure is information. Number things 01/02/03 only if they really are a sequence.
 
@@ -31,8 +32,8 @@ Hold these quietly:
 - a visible `:focus-visible` ring
 - `prefers-reduced-motion` respected
 - status never shown by colour alone: add a label, icon or shape too
-- `tabular-nums` on columns of figures
-- `min-w-0` plus `truncate` or `line-clamp` wherever a value can be long
+- `font-variant-numeric: tabular-nums` on columns of figures
+- `min-width: 0` plus `text-overflow: ellipsis` or `line-clamp` wherever a value can be long
 - never `transition: all`
 
 ## Generic-UI tells
@@ -40,7 +41,7 @@ Hold these quietly:
 If your output shows one of these, you built from a generic default instead of from this app. Revise that part:
 - emoji as section markers
 - everything centred
-- the same `rounded-lg` card on every surface
+- the same large-radius card on every surface
 - an accent bar down the side of a card
 - gradient blobs and decorative shapes
 - cream with terracotta, or near-black with one acid accent

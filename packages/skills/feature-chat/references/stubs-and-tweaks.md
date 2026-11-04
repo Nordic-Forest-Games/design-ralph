@@ -1,6 +1,8 @@
 # Stubs and tweaks
 
-This is the contract between the feature chat and the design kit (`packages/design-kit`). The project's CLAUDE.md names the import path. If the kit and this file disagree, the kit is right and this file gets fixed.
+This is the contract between the feature chat and the design kit (`packages/design-kit`, imported as `@harness/design-kit`). If the kit and this file disagree, the kit is right and this file gets fixed.
+
+Design mode is on when the app runs `pnpm dev` (`DESIGN_MODE=1 next dev`). A production build has no design-mode code: the overlay, the outlines and `data-src` disappear, stubs return `success`, and `useTweak` returns its default.
 
 ## Stubs
 
@@ -9,7 +11,7 @@ Write one stub function for each data need or action the backend doesn't have ye
 ```ts
 // src/app/invoices/[id]/data.ts: server code, where the real query will go
 import 'server-only'
-import { stub } from '<design kit>'
+import { stub, stubAction } from '@harness/design-kit'
 import type { InvoiceTotals } from './types'
 
 /** STUB: Totals for one invoice. Real: sums invoice_line.amount for the invoice, in its currency, each line rounded to 2 decimals before summing. */
@@ -19,7 +21,7 @@ export async function getInvoiceTotals(invoiceId: string): Promise<InvoiceTotals
 
 /** STUB: Add a line. Real: inserts into invoice_line; refuses a negative amount with "Amount can't be negative". */
 export async function addInvoiceLine(input: NewInvoiceLine): Promise<InvoiceLine> {
-  return stub('invoice-totals/add-invoice-line', input)
+  return stubAction('invoice-totals/add-invoice-line', input)
 }
 ```
 
@@ -27,7 +29,9 @@ export async function addInvoiceLine(input: NewInvoiceLine): Promise<InvoiceLine
 - **Types are real and final.** They are what the backend must return. Put them in a `types.ts` the UI and the stub share.
 - **The `STUB:` note says what the real thing must do.** `git grep -n "STUB:"` lists every stub, and `design.md` must match it.
 - **Stubs are server code**, like the real data functions they stand in for. Client components reach them through server components or server actions.
-- **Actions echo their input.** An action's stub returns its `success` value with the call's input merged over it, so what the user typed shows up. Nothing persists: a reload shows the JSON again.
+- **Actions that return what they were given use `stubAction`.** It returns the `success` value with the call's input merged over it, so what the user typed shows up. Use plain `stub` when the result isn't the input's shape (a sign-in that returns a session). Nothing persists: a reload shows the JSON again.
+- **An action's expected failure is its `error` state.** The server action that calls the stub catches the error and returns the message to the form, so forcing `error` in the overlay shows the inline message the user would see.
+- **Wrap the UI a stub feeds in `<Stubbed by="<id>">`** (or `by={[id, id]}`). In design mode its children get a dashed outline, so the user sees what isn't real yet; elsewhere it renders nothing extra. The slice that replaces the stub removes the wrapper.
 
 A stub's JSON holds one value per state:
 
@@ -40,7 +44,7 @@ A stub's JSON holds one value per state:
 }
 ```
 
-`stub()` returns `success` unless the overlay forces another state. `error` makes it throw an `Error` with that message. `loading` is a delay the kit adds in design mode.
+`stub()` returns `success` unless the overlay forces another state. A state the file lacks falls back to `success`, and a state may be `null` (signed out, nothing found). `error` makes it throw an `Error` with that message. `loading` is a delay the kit adds in design mode (3 s, or `DESIGN_KIT_LOADING_MS`), then `success`, so the route's `loading.tsx` or Suspense fallback shows.
 
 **Stub data is not test data.** It is whatever looks right in the preview, and it is deleted when its slice lands. Design tests bring their own data and never read `stubs/`.
 
@@ -50,22 +54,34 @@ Tweaks are values the user changes live in the overlay panel, with no agent turn
 
 ```tsx
 'use client'
-import { useTweak } from '<design kit>'
+import { useTweak } from '@harness/design-kit'
+import styles from './invoice-lines.module.css'
 
 const layout = useTweak('invoice-totals.layout', { type: 'select', options: ['table', 'cards', 'summary-first'], default: 'table' })
 const gap = useTweak('invoice-totals.row-gap', { type: 'slider', min: 0, max: 24, step: 2, default: 8 })
 const showTax = useTweak('invoice-totals.show-tax', { type: 'toggle', default: true })
+const tone = useTweak('invoice-totals.total-tone', { type: 'color', default: 'text' })
+
+return (
+  <ul className={styles.lines} style={{ '--row-gap': `${gap}px`, '--total-color': `var(--color-${tone})` } as React.CSSProperties}>
 ```
+
+```css
+.lines { gap: var(--row-gap); }
+.total { color: var(--total-color); }
+```
+
+Pass a CSS value through a custom property on the element, so the rule stays in the CSS Module and the bake only has to write the value into it.
 
 | Type | Spec |
 | --- | --- |
 | `slider` | `min`, `max`, `step`, `default` |
 | `toggle` | `default` |
 | `select` | `options`, `default`. Variants are a select whose options name the approaches |
-| `color` | `default`, a theme token name. Options are the theme's tokens only |
+| `color` | `default`, a theme colour token's name without `--color-` (`accent`, `text-muted`). The panel offers every `--color-*` token in `tokens.css` |
 | `text` | `default` |
 
-- **Keys look like `<slug>.<what>`.** The panel writes changed values to `tweaks.json` at the app root.
+- **Keys look like `<slug>.<what>`.** The panel writes changed values to `tweaks.json` at the app root, which git ignores. Its route is `src/app/design-kit/tweaks/route.ts`, a 404 outside design mode.
 - **`useTweak` is a client hook.** For variants inside a server component, wrap the switch in a small client component.
 - **Expose 2–5 tweaks on each new component**, on the values the user is most likely to nudge: spacing, density, emphasis, and which variant. Never ask the user for a value a tweak could set.
 - **Don't feed panel values into the conversation.** The user moves them while you talk, and mixing them up with chat instructions is a known failure. Read `tweaks.json` only when you bake.
@@ -74,11 +90,11 @@ const showTax = useTweak('invoice-totals.show-tax', { type: 'toggle', default: t
 
 Bake at the end of stage 1, so main never holds a tweak:
 
-1. Replace each `useTweak(...)` in the feature with its value from `tweaks.json`, or its default if it isn't there. Write it as a literal or a Tailwind class.
+1. Replace each `useTweak(...)` in the feature with its value from `tweaks.json`, or its default if it isn't there. Write a value passed through a custom property into the CSS Module rule (`gap: 12px`, `color: var(--color-accent)`), and drop the custom property from `style`. Write any other value as a literal in the component.
 2. For a `select`, keep the chosen option's branch, and delete the other branches and any components only they used.
 3. Remove the feature's keys from `tweaks.json`. Delete the file if it is empty.
 4. Check that `git grep -n "useTweak(" -- src` finds nothing outside the design kit.
 
 ## Pointing at an element
 
-In design mode, every element carries `data-src="file:line"`, and alt-click copies it. When the user pastes one, that is the element they mean: start from that line.
+In design mode, every DOM element carries `data-src="file:line"`, with the path from the workspace root (`packages/ui/src/app/page.tsx:12`). Holding Alt outlines the element under the pointer, and Alt-click copies its `file:line`. When the user pastes one, that is the element they mean: start from that line.

@@ -16,6 +16,7 @@ These hold unless a phase produces evidence against them.
 | Users | You first. Locked-down enterprise mode for non-developers comes after v1.0 |
 | Product shape | One service, many projects you switch between. Each project is one app repo. Each feature gets one chat that runs grill-me, design, design tests, the PRD and the slices |
 | App stack | Next.js + MySQL, from one template with auth, server-side authorization and the design kit |
+| UI kit | Plain CSS: a CSS Module per component, with every colour, size and shadow a token in `tokens.css`. Interactive parts (menu, combobox, select, dialog, tooltip, toast, tabs) come from the template's `components/ui`, built on Base UI. No Tailwind or shadcn: agents write CSS fluently, so a dependency is worth it only for accessible behavior they would otherwise get subtly wrong |
 | Harness stack | TypeScript throughout: Node orchestrator, a Next.js UI built from the same template, MySQL for slices, queue and events |
 | Repos | This repo (DesignRalph) is the framework repo, a pnpm workspace. Each app is its own repo with a `harness.config.ts` |
 | Form factor | A Docker compose service used in the browser, on your machine or a server. No Mac app: a server keeps the loop running overnight, and the same compose file runs on Docker Desktop |
@@ -285,7 +286,7 @@ Frontend first, then the backend by the Ralph loop.
 
   From Anthropic's `frontend-design` it takes the quality floor and the list of generic-UI tells. No nodes, track claims, flags or branch scripts.
 - Workspace with the packages in *Repo layout*. Vitest, CI, Changesets
-- App template `templates/next-mysql`: Next.js, MySQL, auth, roles, server-side authorization, database access only from server code, Vitest, Playwright, a `gate` script, a test seed step, the design kit. Agents in an app get the skills from outside the repo, such as the image's user-level skills, never as symlinks inside it: Tailwind's scan follows them, and Turbopack crashes on files outside the project root
+- App template `templates/next-mysql`: Next.js, MySQL, auth, roles, server-side authorization, database access only from server code, Vitest, Playwright, a `gate` script, a test seed step, the design kit. Agents in an app get the skills from outside the repo, such as the image's user-level skills, never as symlinks inside it: Turbopack crashes on files outside the project root
 - Design kit v0:
   - design mode
   - a stub helper (one function per data need or action) and the stub outline. Action stubs echo their input, and the overlay switches a stub's state without a restart
@@ -548,7 +549,6 @@ Each one is settled at the start of the phase that needs it.
 
 | Decision | Options | Settle by |
 | --- | --- | --- |
-| UI kit for the template | Tailwind + shadcn/ui, or another component kit | Phase 0, step 3 |
 | Server for the running service | Your existing Hetzner box, or a new VPS sized after the Phase 3 memory measurement | Phase 1 |
 | Pilot app | Which new app runs on the harness from Phase 1 | Phase 1 |
 | Preview routing | A subdomain per preview through the harness proxy, or a port per preview | Phase 1 |
