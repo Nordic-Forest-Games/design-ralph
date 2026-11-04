@@ -1,0 +1,244 @@
+{
+ "items": [
+  {
+   "id": "R01",
+   "request": "user bubbles max 75% wide",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R02",
+   "request": "for design, card gap 8, padding 8, inut min 2.5, message gap 16",
+   "route": "001",
+   "source": "734477d4:L691"
+  },
+  {
+   "id": "R03",
+   "request": "New feature on feature list, New project on project list, both of the above, but we dont need to do backend for it. just frontend stubbing",
+   "route": "001",
+   "source": "734477d4:L279"
+  },
+  {
+   "id": "R04",
+   "request": "We can stub out the project choice as well, we don't need to implement the backend for it",
+   "route": "001",
+   "source": "959d7e09:L126"
+  },
+  {
+   "id": "R05",
+   "request": "move the D-number to the right side of the decision card header",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R06",
+   "request": "now its too short in height",
+   "route": "001",
+   "source": "734477d4:L369"
+  },
+  {
+   "id": "R07",
+   "request": "add a copy button to code blocks in agent messages",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R08",
+   "request": "make the builder card's running time bold",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R09",
+   "request": "hide the Why section on decision cards",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R10",
+   "request": "the agent messages are too dense",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R11",
+   "request": "the PRD tab needs some sort of overview of the slices",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R12",
+   "request": "the tabs should look more like the rest of the app",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R13",
+   "request": "remove the border around the preview iframe",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R14",
+   "request": "have a preview/decisions/tests/prd tab, so in the preview screen",
+   "route": "001",
+   "source": "734477d4:L279"
+  },
+  {
+   "id": "R15",
+   "request": "Tests tab before Decisions in the tab row",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R16",
+   "request": "make the failed preview less alarming",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R17",
+   "request": "make it easier to see what a picked element points at",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R18",
+   "request": "the slice table is hard to read",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R19",
+   "request": "i want to compare two decisions side by side somehow",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R20",
+   "request": "lets skip it completely. lets assume we have one project feature we have selected and lets go with that",
+   "route": "001",
+   "source": "734477d4:L293"
+  },
+  {
+   "id": "R21",
+   "request": "the agent badge on decision cards should use the warning colour",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R22",
+   "request": "make the question cards stand out more",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R23",
+   "request": "put the Stop button to the left of Send",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R24",
+   "request": "the transcript is hard to scan when there are lots of work steps",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R25",
+   "request": "let me find a decision fast",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R26",
+   "request": "i want to spot the decisions the agent made on its own more easily",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R27",
+   "request": "change the Restart preview button text to just Restart",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R28",
+   "request": "make the chat column 30rem instead of 26",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R29",
+   "request": "it should be more obvious that a builder is still working",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R30",
+   "request": "some way to tell when the agent is waiting on me",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R31",
+   "request": "give me a way to see older chats for this feature",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R32",
+   "request": "tighten up the decision cards",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R33",
+   "request": "it can be a tab on the preview BUT the chat pane should be on the right side. The preview is on the left side.",
+   "route": "001",
+   "source": "959d7e09:L103"
+  },
+  {
+   "id": "R34",
+   "request": "the composer feels cramped",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R35",
+   "request": "the Recommended badge should say Suggested",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R36",
+   "request": "something so i know how much context the chat has used",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R37",
+   "request": "change the empty decisions line to \"No decisions yet.\"",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R38",
+   "request": "the Look at row on builder cards should be a link",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R39",
+   "request": "show me what the preview looked like before the last change",
+   "route": "001",
+   "source": "synthetic"
+  },
+  {
+   "id": "R40",
+   "request": "I need a quick way to get back to the latest message",
+   "route": "001",
+   "source": "synthetic"
+  }
+ ]
+}

@@ -14,6 +14,8 @@ E16 judges the editor's explicit/open calls against the user's own labels, so th
 4. **Ask the user, 10 at a time,** to mark each request `e` (explicit: just do it), `o` (open: sketch it first) or `x` (either). Explain the three once, with one example each, and accept replies like `1e 2o 3x`. Don't suggest a label.
 5. **Write `$IN/e16-labels-user.json`:** `{"R01": "explicit" | "open" | "either", …}`. Record both files' `sha256sum` in `$RES/inputs.sha256`. Don't change either file after this.
 
+**Done Nov 4, 2026.** Both files are committed in `experiments/e16-inputs/` with their hashes, since `$IN` is gitignored. If `$IN` lacks them, copy them in from there and check the hashes before Step 5.
+
 ## Why
 
 Experiments 1–3 showed that a warm editor taking requests directly puts a small edit on screen in 2.8 s, and that the time goes on model output, not on the preview. They also showed the real problem is elsewhere. The AI builds a lot that the user didn't want, and the user often doesn't know what they want until they see it. Ten minutes of building is fine when it's right, and wasted when it isn't.
