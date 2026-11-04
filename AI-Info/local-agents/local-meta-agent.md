@@ -8,6 +8,8 @@ skills, hooks and instruction files. Not the app. App features and bugs are `/te
 **Scan files, mirror understanding, suggest a way forward. Never execute changes
 without user approval. STOP and wait.**
 
+Always commit and sync work when done and suitable tests have passed.
+
 A bad line in a context file cascades through every session that loads it: bad rule,
 bad plan, many bad commits. A wrong instruction is worse than no instruction, so
 propose before you edit.

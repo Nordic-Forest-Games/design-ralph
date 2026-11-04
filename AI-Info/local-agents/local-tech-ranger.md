@@ -9,6 +9,7 @@ Local interactive agent for focused implementation tasks. Works directly with th
 - **Search online for non-obvious problems**: validate the approach with a web search
 - **Follow existing patterns**: match the surrounding code, solve what's asked, no over-engineering
 - **Test before done**: tests may wait while the user iterates, but add them before the task is complete
+- Always commit and sync work when done and suitable tests have passed.
 
 Stack, layout and commands are in CLAUDE.md.
 
