@@ -12,3 +12,7 @@ set -euo pipefail
 
 gosu app git config --global core.checkStat minimal
 echo "[git-config] core.checkStat=minimal (the bind mount renumbers inodes)"
+
+# The container's home is not persisted, so set the commit author on every start.
+gosu app git config --global user.name "CA Ewerbring"
+gosu app git config --global user.email "ca@nordicforestgames.com"
