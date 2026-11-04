@@ -4,6 +4,8 @@ Why the feature chat for `001-feature-chat-screen` took 102.5 min (151.5 with a 
 
 Start with `00-synthesis.md`, then `10-lovable-parity.md`.
 
+Experiments 3 (Nov 4, 2026) found that a warm main agent editing directly shows a small fix in 3.7 s, while routing it through a Pi + Luna quick-fix lane takes 12.5 s.
+
 ## Files
 
 | File | Holds |
@@ -25,6 +27,7 @@ Start with `00-synthesis.md`, then `10-lovable-parity.md`.
 | `14-research-open-source-builders.md` | Notes: 12 open-source builders checked on GitHub, how each works, fork vs borrow, which engine paths the terms allow |
 | `15-research-backend-handoff.md` | Notes: how other builders keep the backend correct, the Ralph loop vs the state of the art, the contract pack at the lock |
 | `16-research-opinionated-stack.md` | Notes: what being opinionated bought Lovable, Tailwind vs CSS Modules evidence, options A–D, the spike to settle it |
+| `experiments/experiments-3-direct-edits-win.md` | Experiments 3: a Pi + GPT-6 Luna quick-fix lane (startup, context handed in, resolvers, turn shape, thinking level) against the warm main agent editing directly |
 | `data/` | The analysis scripts (`*.py`) and their raw output (`*.txt`, `*.json`) the numbers come from; `usage.py` and `cost.py` give `13`'s token and cost figures |
 
 ## Sources
