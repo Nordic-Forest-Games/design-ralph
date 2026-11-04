@@ -125,7 +125,7 @@ One chat per feature, run by the `feature-chat` skill. It runs in the feature's 
 | Stage | What happens | Output |
 | --- | --- | --- |
 | Start | "New feature" in a project. The chat pulls main, records the start commit and starts a preview | Chat and preview |
-| Frontend | grill-me asks about what the user sees, one question at a time with a recommended answer, and decides craft itself. As each piece's decisions lock, a `frontend-builder` subagent (Sonnet, high effort) builds it in the background while the chat moves on, one builder at a time, one local commit per piece. Three variants as one select tweak, tweaks for quick changes, a declared stub for every data need or action. Ends when the UI is set and no UI question is open; then the tweaks are baked | UI code, stub functions, stub JSON, `decisions.md` |
+| Frontend | The finished UI on the real app, with a declared stub for every data need or action and no UI question open | UI code, stub functions, stub JSON, `decisions.md` |
 | Design tests, then backend | The chat proposes the few tests that prove the feature, usually 3 to 6, and once you confirm the list, writes them itself into one `tests.md`: Arrange, Act and Assert in English with exact values. No test code and no subagent: it takes minutes. Then the chat grills the backend stub by stub until every decision is locked: that is the backend spec. A backend answer that changes a test updates it | `tests.md`, the rest of `decisions.md` |
 | PRD and slices | `prd-to-slices` writes the PRD and cuts vertical slices for parallel loops. Each slice replaces one or more stubs with the real backend, owns the design tests it must turn green, and lists its other acceptance criteria and `blocked_by` | `prd.md`, `slices.toml` |
 | Finish | Create the slices unlabelled, write `design.md`, squash the chat to one commit, rebase, run the lock gate, push to main, then label the slices ready. No approve button | Frontend on main with its stubs, slices queued |
@@ -279,7 +279,6 @@ Frontend first, then the backend by the Ralph loop.
 **Build**
 
 - `feature-chat` skill with its `frontend-builder` subagent, running the stages in *The feature chat*. From RealEstate AI's `ralph-design` it takes only:
-  - three different variants before any critique
   - every faked mechanism declared as a stub
   - the five states: empty, loading, error, partial, success
   - precedence: your words, then the existing system, then the agent's taste
