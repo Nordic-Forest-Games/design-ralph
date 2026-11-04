@@ -1,6 +1,6 @@
 # Harness build plan
 
-Oct 29, 2026 · revised Nov 3, 2026 · @Cia
+Oct 29, 2026 · revised Nov 4, 2026 · @Cia
 
 The plan ends at v1.0: a harness you install on a fresh server and use to take a new Next.js + MySQL app from design to deploy. Six phases (0–5) get there, three more (6–8) come after.
 
@@ -25,6 +25,7 @@ These hold unless a phase produces evidence against them.
 | Slices | MySQL rows, not GitHub issues. Claims with `SKIP LOCKED` + leases, dependencies as rows |
 | Integration | Trunk: main only. A feature chat works on main unpushed and lands as one commit at its finish. Rebase, gate, push. Only the gate pushes, enforced by a pre-receive token. Each slice lands as one commit, and the worker resolves its own rebase conflicts in the same iteration |
 | Engines | Adapter interface. Claude Code CLI headless (`claude -p`) and Pi with OpenAI (the INVICTUS Pi lane). Engine per role in `harness.config.ts`: chat on Claude, loop on Pi by default. The Agent SDK only on the API-key lane; your own inner loop is optional |
+| Chat transport | One long-lived `claude -p --input-format stream-json` process per chat. `claude -p --resume` per message forks the session while a background builder runs (*Chat transport spike*, Phase 1) |
 | Credentials | Broker per worker. Your own apps: the Claude subscription through the official `claude` CLI only, or Pi on a ChatGPT login. Anyone else: API key (Anthropic, Bedrock, OpenRouter). Never both set |
 | Decision profiles | TBD |
 | Kill policy | In the iteration runner: soft kill at a seam (time, context, compaction) + hard container kill |
@@ -324,15 +325,27 @@ Build the first usable chat (start/stream/stop, preview and selection) before de
   - The harness proxy routes it to the browser, HMR websockets included.
   - It stops when idle and restarts when the chat opens.
 - A main view per project: the app at main, with the stub outlines on or off
-- Chat sessions: the chat agent runs in the preview container on the Claude CLI and streams to the browser over SSE.
-  - Its session files live on a volume per feature, so a chat survives restarts.
-  - A stop button kills the current turn.
-  - Questions with options render as buttons.
+- Chat sessions: the chat agent is one long-lived `claude -p --input-format stream-json --output-format stream-json --permission-prompt-tool stdio` process per chat, in the preview container, streamed to the browser over SSE. The evidence is in *Chat transport spike* below.
+  - Its session files live on a volume per feature. After a crash or an idle stop, a new process continues with `--resume <session-id>`.
+  - One process per session at a time. A second process on the same session forks the history.
+  - No idle stop while a background task runs: the resumed session marks that task as stopped and its result is lost. The stream's `task_started` and `task_notification` events show what is running.
+  - The stop button sends an `interrupt` control request. The turn ends and the session stays alive.
+  - Questions with options arrive as a `can_use_tool` control request for `AskUserQuestion` and render as buttons. The answer goes back as `updatedInput.answers`, keyed by question text.
 - The overlay from *Overlay in the preview*, with click-to-select sending to the chat input
 - Fence: a PreToolUse hook lets the chat agent write only frontend code, stubs and `docs/features/<slug>/`. Backend files are blocked
 - The finish as described in *The feature chat*. It runs when the chat's stages are done; there is no separate approve step. Until Phase 2, slices go to GitHub issues for the bootstrap loop through prd-to-slices' `create-slices.py`
 - Preview containers get the Claude login from one read-only volume; the full broker comes in Phase 2
 - Release v0.1 as an image, run it on the host, and register this repo and the pilot app
+
+**Chat transport spike** (Nov 4, Claude Code 2.1.318, Sonnet)
+
+| Check | `claude -p --resume` per message | One stream-json process per chat |
+| --- | --- | --- |
+| Talk while a background subagent runs | Fails. The process stays alive until the subagent finishes and holds back its `result` until then. A second process on the same session forks the history and sees the subagent as stopped | Works. A question got its answer in 1.5 s while the subagent ran, and the subagent's completion started a turn on its own |
+| Question with options | Not tested | `can_use_tool` control request with the questions and options; answering it continues the turn |
+| Stop button | Kill the process | `interrupt` control request: the turn ends, and the next message still has the full history |
+| Resume after `SIGKILL` | Works, same session id | Works the same way: a new process with `--resume` |
+| First token after sending | 1.3–1.8 s, process start included | 1.0–1.7 s |
 
 **Deliverable:** v0.1. Features start in the browser.
 
@@ -538,7 +551,6 @@ Each one is settled at the start of the phase that needs it.
 | UI kit for the template | Tailwind + shadcn/ui, or another component kit | Phase 0, step 3 |
 | Server for the running service | Your existing Hetzner box, or a new VPS sized after the Phase 3 memory measurement | Phase 1 |
 | Pilot app | Which new app runs on the harness from Phase 1 | Phase 1 |
-| Chat transport | `claude -p --resume` per message, or one long-lived `--input-format stream-json` process per chat | Phase 1 |
 | Preview routing | A subdomain per preview through the harness proxy, or a port per preview | Phase 1 |
 | Pi headless mode | Print mode per iteration, or RPC mode | Phase 2 |
 | Decision profiles | TBD | TBD |
