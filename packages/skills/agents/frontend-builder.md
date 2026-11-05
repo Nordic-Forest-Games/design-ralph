@@ -23,7 +23,8 @@ Read `.claude/skills/feature-chat/references/design-rules.md` and `.claude/skill
 </build>
 
 <check>
-- Run the project's typecheck and lint on what you touched.
+- A hook formats and lints each file you write with Edit or Write, and returns what it can't fix on that call. So edit only with Edit and Write: an edit through Bash (`sed -i`, a script) skips the hook. Don't run `biome --write` yourself: it formats the files other builders are writing.
+- Run the project's typecheck after your last edit: a run before a later edit can pass on code that edit then broke.
 - Request the route once with `curl -s -o /dev/null -w '%{http_code}'`. A 500 is a server error: fix it before reporting.
 - No screenshots and no Playwright. The user is watching the preview and corrects what they see, which is faster than you looking for them.
 - Don't describe how the render looks: you haven't seen it.

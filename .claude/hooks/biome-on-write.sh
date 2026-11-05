@@ -15,7 +15,7 @@ set +e
 INPUT=$(cat)
 # jq 1.6 takes ~19 ms to start, as long as Biome's whole check, so a plain absolute path is
 # read with a regex; anything else (escapes, a relative `path`) falls back to jq.
-if [[ $INPUT =~ \"file_path\":\"(/[^\"\\]+)\" ]]; then
+if [[ $INPUT =~ \"file_path\":[[:space:]]*\"(/[^\"\\]+)\" ]]; then
   FILE=${BASH_REMATCH[1]}
 else
   FILE=$(jq -r '.tool_input.file_path // .tool_input.path // empty' <<<"$INPUT" 2>/dev/null)

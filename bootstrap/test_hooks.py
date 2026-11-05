@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import shutil
 import time
 import unittest
 
@@ -66,6 +67,46 @@ class SeamAndKillTest(unittest.TestCase):
         self.repo.run('bash', hook, env={**self.env, 'RALPH_FEATURE': 'chat', 'RALPH_ENGINE': 'pi'}, input=payload)
         event = json.loads(self.log.read_text())
         self.assertEqual((event['phase'], event['agent_id'], event['feature'], event['engine']), ('subagent_start', 'child', 'chat', 'pi'))
+
+
+@unittest.skipUnless((SOURCE / 'node_modules/.bin/biome').exists(), 'Run pnpm install to test the Biome hook')
+class BiomeOnWriteTest(unittest.TestCase):
+    def setUp(self):
+        self.repo = Repo(self)
+        shutil.copy(SOURCE / 'biome.json', self.repo.root / 'biome.json')
+        (self.repo.root / 'node_modules').symlink_to(SOURCE / 'node_modules')
+
+    def write(self, path, text, key='file_path'):
+        """Write a file as Edit or Write would, then run the hook on it with Claude's compact JSON."""
+        self.repo.write(path, text)
+        target = path if key == 'path' else str(self.repo.root / path)
+        payload = json.dumps({'tool_name': 'Write', 'tool_input': {key: target, 'content': text}}, separators=(',', ':'))
+        return self.repo.run('bash', str(SOURCE / '.claude/hooks/biome-on-write.sh'),
+                             env={'CLAUDE_PROJECT_DIR': str(self.repo.root)}, input=payload)
+
+    def test_badly_formatted_tsx_comes_out_formatted_and_silent(self):
+        result = self.write('src/a.tsx', 'import {useState} from "react"\nexport function A(){const [n]=useState(0);return <p>{n}</p>}\n')
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, '', ''))
+        self.assertEqual((self.repo.root / 'src/a.tsx').read_text(), "import { useState } from 'react'\n"
+                         'export function A() {\n  const [n] = useState(0)\n  return <p>{n}</p>\n}\n')
+
+    def test_files_biome_ignores_are_untouched(self):
+        for path, text in (('notes.md', '#  x\n\n\n*  y\n'), ('stubs/x/a.json', '{"a":1,\n   "b":2}\n')):
+            result = self.write(path, text)
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (0, '', ''))
+            self.assertEqual((self.repo.root / path).read_text(), text)
+
+    def test_error_left_after_the_fixes_exits_2_with_it_on_stderr(self):
+        result = self.write('src/b.tsx', 'export function B(){return <button>go</button>}\n')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('lint/a11y/useButtonType', result.stderr)
+        self.assertEqual((self.repo.root / 'src/b.tsx').read_text(), 'export function B() {\n  return <button>go</button>\n}\n')
+
+    def test_import_added_before_its_use_survives_without_an_error(self):
+        text = "import { useState } from 'react'\n\nexport function C() {\n  const n = 1\n  return null\n}\n"
+        result = self.write('src/c.tsx', text, key='path')
+        self.assertEqual((result.returncode, result.stderr), (0, ''))
+        self.assertEqual((self.repo.root / 'src/c.tsx').read_text(), text)
 
 
 class GateSelectionTest(unittest.TestCase):

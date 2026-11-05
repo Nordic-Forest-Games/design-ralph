@@ -48,6 +48,15 @@
             "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/ralph-seam-kill.sh"
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/biome-on-write.sh"
+          }
+        ]
       }
     ],
     "SubagentStart": [

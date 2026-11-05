@@ -57,8 +57,8 @@ Run `/reload` after editing skills, commands or extensions; restart the loop aft
   may run in parallel (up to four lanes/eight tasks); browser workers run alone. The tool waits
   for its tasks: it is not Claude's detached background-Agent UI.
 
-The hook bridge is what gives Pi the same seam kill, subagent flow log and design-test write
-protection as Claude. There are no INVICTUS-only Biome hooks or MCP auth paths here. Configure
+The hook bridge is what gives Pi the same seam kill, subagent flow log, design-test write
+protection and Biome on each written file as Claude. There are no INVICTUS-only MCP auth paths here. Configure
 browser MCP for both engines when the app needs it; until then the e2e worker uses the app's
 Playwright CLI. The existing Docker browser pins are unchanged.
 
