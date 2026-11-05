@@ -1,6 +1,9 @@
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import shutil
+import socket
+import threading
 import time
 import unittest
 
@@ -107,6 +110,79 @@ class BiomeOnWriteTest(unittest.TestCase):
         result = self.write('src/c.tsx', text, key='path')
         self.assertEqual((result.returncode, result.stderr), (0, ''))
         self.assertEqual((self.repo.root / 'src/c.tsx').read_text(), text)
+
+
+@unittest.skipUnless((SOURCE / 'packages/ui/node_modules/.bin/tsc').exists() and shutil.which('pnpm'),
+                     'Run pnpm install to test the design editor check')
+class DesignEditorCheckTest(unittest.TestCase):
+    """A tiny packages/ui (tsc only, the real check-css.mjs) under a temp CLAUDE_PROJECT_DIR."""
+
+    def setUp(self):
+        self.repo = Repo(self)
+        self.repo.env.pop('DESIGN_EDITOR', None)
+        ui = self.repo.root / 'packages/ui'
+        self.repo.write('packages/ui/package.json', json.dumps({'scripts': {'typecheck': 'tsc --noEmit'}}))
+        self.repo.write('packages/ui/tsconfig.json', json.dumps(
+            {'compilerOptions': {'strict': True, 'noEmit': True, 'types': []}, 'include': ['src']}))
+        self.repo.write('packages/ui/src/a.ts', 'export const n: number = 1\n')
+        (ui / 'scripts').mkdir()
+        shutil.copy(SOURCE / 'packages/ui/scripts/check-css.mjs', ui / 'scripts/check-css.mjs')
+        (ui / 'node_modules').symlink_to(SOURCE / 'packages/ui/node_modules')
+
+    def serve(self):
+        """A preview stand-in: 200 on any path, except a 500 on /broken."""
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(500 if self.path == '/broken' else 200)
+                self.end_headers()
+
+            def log_message(self, *args):
+                pass
+
+        server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        return f'http://127.0.0.1:{server.server_port}'
+
+    def check(self, env):
+        payload = json.dumps({'tool_name': 'Write', 'tool_input': {'file_path': str(self.repo.root / 'packages/ui/src/a.ts')}},
+                             separators=(',', ':'))
+        return self.repo.run('bash', str(SOURCE / '.claude/hooks/design-editor-check.sh'),
+                             env={'CLAUDE_PROJECT_DIR': str(self.repo.root), **env}, input=payload, timeout=60)
+
+    def test_without_design_editor_it_exits_0_without_running_anything(self):
+        calls = self.repo.temp / 'calls'
+        for name in ('pnpm', 'node', 'curl'):
+            self.repo.executable(name, f'#!/bin/sh\necho {name} >> {calls}\n')
+        result = self.check({'DESIGN_EDITOR_URL': 'http://127.0.0.1:9/'})
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, '', ''))
+        self.assertFalse(calls.exists())
+
+    def test_a_type_error_exits_2_with_it_on_stderr_and_a_clean_package_is_silent(self):
+        url = self.serve()
+        env = {'DESIGN_EDITOR': '1', 'DESIGN_EDITOR_URL': url + '/p/x'}
+        self.assertEqual(self.check(env).returncode, 0)
+        self.repo.write('packages/ui/src/a.ts', "export const n: number = 'one'\n")
+        result = self.check(env)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('error TS2322', result.stderr)
+        self.assertNotIn('fetch', result.stderr)
+        self.repo.write('packages/ui/src/a.ts', 'export const n: number = 1\n')
+        result = self.check(env)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, '', ''))
+
+    def test_an_unreachable_or_failing_url_exits_2(self):
+        with socket.socket() as probe:
+            probe.bind(('127.0.0.1', 0))
+            port = probe.getsockname()[1]
+        result = self.check({'DESIGN_EDITOR': '1', 'DESIGN_EDITOR_URL': f'http://127.0.0.1:{port}/'})
+        self.assertEqual(result.returncode, 2)
+        self.assertIn(f'fetch of http://127.0.0.1:{port}/ failed', result.stderr)
+        self.assertNotIn('typecheck', result.stderr)
+        result = self.check({'DESIGN_EDITOR': '1', 'DESIGN_EDITOR_URL': self.serve() + '/broken'})
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('returned 500', result.stderr)
 
 
 class GateSelectionTest(unittest.TestCase):
