@@ -13,10 +13,10 @@ Update the row when an item starts, and add its commit when it lands.
 | 1 | Error-boundary reset | done | 57f6b32 |
 | 2 | Stub refresh | done | c1073e3 |
 | 3 | Layout primitives | done | 58cd3a5 |
-| 4 | Pick carries text and owner | in progress | |
+| 4 | Pick carries text and owner | done | 7bbf397 |
 | 5 | No-model text and token edits | done | 7b81e24, 9720ccd |
 | 6 | Overlay launcher off the Send button | todo | |
-| 7 | Biome on every Edit and Write | in progress | |
+| 7 | Biome on every Edit and Write | done | e61e603 |
 
 ## Sources
 
@@ -111,9 +111,11 @@ Experiment 2's code and inputs are in `reference-projects/exp2/` (`e3b/`, `resul
 **Where.** The kit; 001's composer, decisions and slice 5.
 
 **Done when**
-- [ ] Unit tests in `test/pick.test.ts` cover `text`, `owner`, and a pick with no owner
-- [ ] A browser check: Alt-click a `Badge` inside another component, and the message names that component's file as the owner
-- [ ] Slice 5 and issue #5 show the new format
+- [x] Unit tests in `test/pick.test.ts` cover `text`, `owner`, and a pick with no owner
+- [x] A browser check: Alt-click a `Badge` inside another component, and the message names that component's file as the owner
+- [x] Slice 5 and issue #5 show the new format
+
+**Found.** The owner comes from React's owners, not the DOM: a component laid out with the primitives often renders no stamp of its own, so the nearest stamp outside `components/ui/` is its parent's. `jsxDEV` records each component element's props against its call site, and the pick walks `_debugOwner` to the first call site outside `components/ui/`. A Base UI clone has no recorded call site, so it gives the line of the component that cloned it (a `<Button>` in a `<Tooltip>` gives the `<Tooltip>` line). Under a server component it falls back to the nearest stamp outside `components/ui/`. The element's fiber can be the previous render's copy and report an old line, so the pick takes the copy whose props match `__reactProps$` (`pick-current-render.spec.ts` fails without it). Open: the composer drops a Shift-pick whose `src` is already picked (D62), so a second `Button` from another owner is lost.
 
 ## 5. No-model text and token edits
 
@@ -178,11 +180,13 @@ A hook formats only the file just written, so it can't touch another builder's f
 **Where.** `.claude/settings.json` and `.claude/hooks/` in this repo; `packages/skills/agents/frontend-builder.md`. App agents get the hook once the image carries their hooks, which this plan doesn't cover.
 
 **Done when**
-- [ ] A test of the script: a badly formatted `.tsx` comes out formatted, a file Biome ignores is untouched, and a remaining lint error exits 2 with it on stderr
-- [ ] In a warm `claude -p` session, two Edits in a row to one file, where the hook reformats after the first: the second applies with no Read in between
-- [ ] An import added in one edit survives until its use lands in the next
-- [ ] The Pi extension runs the hook on a Pi write
-- [ ] `frontend-builder.md` updated
+- [x] A test of the script: a badly formatted `.tsx` comes out formatted, a file Biome ignores is untouched, and a remaining lint error exits 2 with it on stderr
+- [x] In a warm `claude -p` session, two Edits in a row to one file, where the hook reformats after the first: the second applies with no Read in between
+- [x] An import added in one edit survives until its use lands in the next
+- [x] The Pi extension runs the hook on a Pi write
+- [x] `frontend-builder.md` updated
+
+**Found.** The hook takes ~39 ms per file: it calls Biome's platform binary directly, and reads the path without `jq` when it can. A second Edit after a reformat applies with no Read: Claude Code marks the file `contentNotInModelContext` but allows the Edit. `--write` keeps an unused import (its fix is unsafe), but the error alone sent the agent off to check the file, so the hook skips `noUnusedImports` and `noUnusedVariables`. Only `pnpm gate` catches those now, because the tsconfig has no `noUnusedLocals`. The Pi bridge needed no change.
 
 ## After Experiment 4
 
