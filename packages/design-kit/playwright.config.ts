@@ -6,6 +6,9 @@ const port = Number(process.env.KIT_E2E_PORT ?? 4200 + Number(process.env.RALPH_
 
 export default defineConfig({
   testDir: 'e2e',
+  // One spec at a time: error-reset.spec.ts writes source files, and every hot update reaches
+  // every page open on the dev server.
+  workers: 1,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     ...devices['Desktop Chrome'],

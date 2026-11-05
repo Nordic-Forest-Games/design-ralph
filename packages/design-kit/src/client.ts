@@ -2,6 +2,7 @@
 // here too, so it has the same exports as server.tsx; the server-only ones throw.
 import type { ReactNode } from 'react'
 
+export { useRetryOnHotUpdate } from './hot-update'
 export { isDesignMode } from './mode'
 export { type DesignKitPickMessage, isPickMessage, PICK_MESSAGE_TYPE } from './pick'
 export type { StubInfo, StubState } from './stub-states'
