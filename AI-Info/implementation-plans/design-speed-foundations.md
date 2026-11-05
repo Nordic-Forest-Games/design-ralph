@@ -15,7 +15,7 @@ Update the row when an item starts, and add its commit when it lands.
 | 3 | Layout primitives | done | 58cd3a5 |
 | 4 | Pick carries text and owner | done | 7bbf397 |
 | 5 | No-model text and token edits | done | 7b81e24, 9720ccd |
-| 6 | Overlay launcher off the Send button | todo | |
+| 6 | Overlay launcher off the Send button | done | 6839f0a |
 | 7 | Biome on every Edit and Write | done | e61e603 |
 
 ## Sources
@@ -155,7 +155,9 @@ Experiment 2's code and inputs are in `reference-projects/exp2/` (`e3b/`, `resul
 **Where.** `packages/design-kit/src/overlay-css.ts`.
 
 **Done when**
-- [ ] A browser check at 1440×900 on the 001 route, with the overlay on: the element at the centre of Send is Send
+- [x] A browser check at 1440×900 on the 001 route, with the overlay on: the element at the centre of Send is Send
+
+**Found.** The closed pill moved to the top centre, the empty middle of both apps' headers: the bottom left is Next's dev indicator, the bottom centre the toast, and the top corners the brand and the user menu. The dock's box is the pill's, and only the pill or panel takes clicks. Centred, the open panel covered the template's sign-in form, so it anchors top right. The check runs at 390×844 too, where the old pill also covered Send, in a `harness-ui` project of the kit's e2e that serves `packages/ui` on its own dev port (Next refuses a second `next dev` in one app).
 
 ## 7. Biome on every Edit and Write
 
