@@ -15,7 +15,7 @@ Update the row when an item starts, and add its commit when it lands.
 | 3 | Async check hook | done | 8097b48 |
 | 4 | Grill role | done | 1702f50 |
 | 5 | The page | done | c7c1e9f |
-| 6 | Verified end to end | in progress | |
+| 6 | Verified end to end | done, except a live ghost | 0b103fb, c568b97, beb2661 |
 
 ## Sources
 
@@ -166,9 +166,31 @@ Main already has K1 (stub refresh), K2 (error-boundary reset) and K3 (the layout
 **Build.** Nothing new. With items 1–5 on main, run the real thing once, on a throwaway slug and the 001 route, and undo its edits afterwards.
 
 **Done when**
-- [ ] `pnpm gate` and `pnpm test:e2e` pass
-- [ ] With real engines, an open request in the design pane puts a `Sketch` in the preview, with its word, timings and a log line, and an explicit request edits in place
-- [ ] An Alt-click pick reaches the design composer; a ghost's Accept writes its log line
-- [ ] A grill message gets a streamed reply that saw the new log lines
-- [ ] A restart resumes both sessions
-- [ ] The tree is back to the commits of items 1–5, with nothing left from the run
+- [x] `pnpm gate` and `pnpm test:e2e` pass
+- [x] With real engines, an open request in the design pane puts a `Sketch` in the preview, with its word, timings and a log line, and an explicit request edits in place
+- [x] An Alt-click pick reaches the design composer
+- [ ] A ghost's Accept writes its log line: not run live, because the editor made no `Ghost` in three open requests. The kit's e2e covers it
+- [x] A grill message gets a streamed reply that saw the new log lines
+- [x] A restart resumes both sessions
+- [x] The tree is back to the commits of items 1–5, with nothing left from the run
+
+**Found.** Run on `1e3ab45` with `999-two-chat-smoke-run` on the 001 route, then undone.
+
+| Turn | Sent → first write | Visible | Done |
+|---|---|---|---|
+| Prime | – | – | 9.0 s |
+| Open: filter the decisions | 8.3 s | 10.4 s | 18.1 s |
+| Open: how far along | 4.7 s | 7.1 s | 13.2 s |
+| Explicit: rename, first try | 5.9 s | – | 8.8 s |
+| Explicit: rename, second try | 3.6 s | – | 5.8 s |
+| Grill, first reply | – | – | 49.0 s |
+| Grill, second reply | – | – | 17.8 s |
+
+- **Slower than Experiment 4's 5.8 s to a sketch.** In both sketches that added an import, the editor wrote the JSX before the import, and the preview broke until the next write. The contract now says to write the import with its first use (`0b103fb`).
+- **The grill's `--autostash` pull** stashed and re-applied the editor's uncommitted edits, so an edit landing in that moment could conflict. In two-chat mode it no longer pulls until the finish's commit (`0b103fb`); start the page on an up-to-date main.
+- **One explicit reply began with a sentence of narration,** so the page read no word.
+- **No ghosts in three open requests,** in line with Experiment 4's Sonnet arm (1 in 24). The widened ghost wording made no visible difference here.
+- **Text written after a tool call comes in one burst at the end of the turn** on Claude Code 2.1.318: a probe streamed text over 1.5–6.8 s with no tool call, and all within about 15 ms at the end after one. The grill reads files before it answers, so its replies appear all at once, after 18–49 s. The page can't fix this.
+- **The grill wrote only its `decisions.md`,** and after a restart it remembered its earlier question.
+- **The page:** replies render a small markdown subset, the prime reply carries no word, and a pick into an empty composer leaves the first line free for the request (`c568b97` and the commit after it).
+
