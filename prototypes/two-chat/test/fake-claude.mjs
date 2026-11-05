@@ -8,7 +8,8 @@
 // gets a reply starting `open`, an Edit tool_use, and a line appended to FAKE_DESIGN_LOG. A message
 // with "slow" streams slowly; one with "long" streams for 30 s with no edit, until interrupted.
 // Grill: says whether its message had the `/feature-chat two-chat ` prefix and how many lines its
-// `<design-log-new>` block held, then asks for a design change with a `→ design: ` line.
+// `<design-log-new>` block held, then writes some markdown (with raw HTML, which must show as text)
+// and asks for a design change with a `→ design: ` line.
 //
 // FAKE_CLAUDE_LOG gets one JSON line per spawn, user message and interrupt, for the check to read.
 
@@ -185,7 +186,7 @@ async function reply(text) {
           content: [{ type: 'tool_result', tool_use_id: toolId, content: 'ok' }],
         },
       })
-      const second = await streamText(['Sketched ', 'a box ', 'for that.'], delay)
+      const second = await streamText(['Sketched ', 'a **box** ', 'for that.'], delay)
       replyText = `${first.text}${second.text}`
     }
   } else {
@@ -197,7 +198,10 @@ async function reply(text) {
         [
           `prefix=${prefixed} `,
           `design-log-new=${lines}\n`,
-          'Noted.\n',
+          '**Recom',
+          'mended:** keep `chips` <b>raw</b>\n',
+          '## Options\n1. one\n2. *two*\n',
+          '```\nnot **bold**\n```\n',
           '→ design: make the header blue\n',
           'What should happen on an empty list?',
         ],

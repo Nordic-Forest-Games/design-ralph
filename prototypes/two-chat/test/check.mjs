@@ -174,7 +174,10 @@ async function main() {
       prime.text,
       `Editor for ${SLUG} at ${ROUTE}, preview http://localhost:${PREVIEW_PORT}${ROUTE}. Reply "ready".\n\nCONTRACT: start with explicit or open.`
     )
-    pass('the editor is primed with the filled prime and the contract, and replies ready')
+    const primeReply = page.locator(`${design} .reply`).first()
+    await primeReply.locator('.foot', { hasText: 'done' }).waitFor()
+    assert.ok(await primeReply.locator('.word').isHidden(), 'the prime reply gets no word')
+    pass('the editor is primed with the filled prime and the contract, and replies ready, untagged')
 
     // A design message streams back, with its word and timings.
     const designInput = page.locator(`${design} textarea`)
@@ -199,6 +202,7 @@ async function main() {
       'Edit packages/ui/src/app/fake-box.tsx'
     )
     assert.match(await first.locator('.body').textContent(), /Sketched a box for that\./)
+    assert.equal(await first.locator('strong').textContent(), 'box')
     const turns = fs
       .readFileSync(path.join(STATE, `${SLUG}-turns.jsonl`), 'utf8')
       .trim()
@@ -210,7 +214,9 @@ async function main() {
     assert.equal(row.request, 'add a way to filter')
     assert.equal(row.word, 'open')
     assert.ok(row.sent_to_first_write_s > 0 && row.sent_to_done_s > row.sent_to_first_write_s)
-    pass('a design message streams back with its word, a tool line and timings, logged to jsonl')
+    pass(
+      'a design message streams back as markdown with its word, a tool line and timings, logged to jsonl'
+    )
 
     // A message sent mid-turn waits for the turn.
     await designInput.fill('a slow one')
@@ -255,6 +261,19 @@ async function main() {
     const grillReply = page.locator(`${grill} .reply`).first()
     await grillReply.locator('.foot', { hasText: 'done' }).waitFor()
     assert.match(await grillReply.textContent(), /prefix=yes design-log-new=3/)
+    // Markdown renders, bold split across deltas included; raw HTML and code stay text.
+    assert.equal(await grillReply.locator('p strong').textContent(), 'Recommended:')
+    assert.equal(await grillReply.locator('p code').textContent(), 'chips')
+    assert.equal(await grillReply.locator('b').count(), 0)
+    assert.match(await grillReply.locator('p').first().textContent(), /<b>raw<\/b>/)
+    assert.equal(await grillReply.locator('h4').textContent(), 'Options')
+    assert.deepEqual(await grillReply.locator('ol li').allTextContents(), ['one', 'two'])
+    assert.equal(await grillReply.locator('ol em').textContent(), 'two')
+    assert.equal(await grillReply.locator('pre').textContent(), 'not **bold**')
+    assert.equal(
+      await grillReply.locator('.request').textContent(),
+      'Copy to design→ design: make the header blue'
+    )
     const grillMessage = fakeLog().find((x) => x.role === 'grill' && x.event === 'message')
     assert.equal(
       grillMessage.text,
@@ -272,7 +291,7 @@ async function main() {
     await grillReply.getByRole('button', { name: 'Copy to design' }).click()
     assert.equal(await designInput.inputValue(), 'make the header blue')
     pass(
-      'a grill message carries the new log lines and the prefix; → design copies to the composer'
+      'a grill message carries the new log lines and the prefix; its markdown renders, safely; → design copies to the composer'
     )
 
     await grillInput.fill('And sorting?')
@@ -283,9 +302,15 @@ async function main() {
     pass('the next grill message has no prefix and no log block when nothing is new')
 
     // An Alt-click pick lands in the design composer in slice 5's format; Shift+Alt adds.
-    await designInput.fill('make it red')
     const pickLine = `Picked: Badge (${PICK.src}) in QuestionCard (${PICK.owner.src}) "Recommended"`
     const pickButton = page.frameLocator('#frame').locator('#pick')
+    await designInput.fill('')
+    await pickButton.click({ modifiers: ['Alt'] })
+    await until('the pick reaches the empty composer', async () =>
+      (await designInput.inputValue()).includes('Picked: ')
+    )
+    assert.equal(await designInput.inputValue(), pickLine, 'no blank lines before a lone pick')
+    await designInput.fill('make it red')
     await pickButton.click({ modifiers: ['Alt'] })
     await until('the pick reaches the composer', async () =>
       (await designInput.inputValue()).includes('Picked: ')

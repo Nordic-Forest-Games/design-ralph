@@ -161,8 +161,46 @@
         border-radius: 8px;
       }
       .text {
-        white-space: pre-wrap;
         overflow-wrap: anywhere;
+      }
+      .user .text {
+        white-space: pre-wrap;
+      }
+      .reply .text > * {
+        margin: 0;
+      }
+      .reply .text > * + * {
+        margin-top: 0.45rem;
+      }
+      .reply h3 {
+        font-size: 15px;
+      }
+      .reply h4 {
+        font-size: 14px;
+      }
+      .reply h5 {
+        font-size: 13px;
+      }
+      .reply ul,
+      .reply ol {
+        padding-left: 1.4rem;
+      }
+      .reply code {
+        font: 12px/1.4 ui-monospace, monospace;
+        background: var(--bg);
+        border-radius: 3px;
+        padding: 0 0.2rem;
+      }
+      .reply pre {
+        overflow-x: auto;
+        padding: 0.45rem 0.55rem;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      .reply pre code {
+        padding: 0;
+        background: none;
       }
       .tag {
         margin-left: 0.4rem;
@@ -335,27 +373,148 @@
         input.focus()
       }
 
-      /** A text segment. In the grill, each `→ design: ` line gets a button. */
-      function renderText(pane, segment) {
-        if (pane.name !== 'grill') {
-          segment.textContent = segment.raw
-          return
+      // ---------- replies: a small markdown subset ----------
+      // Built from DOM nodes, so the model's text only ever goes in as text, never as HTML.
+
+      const FENCE = /^\s*(`{3,}|~{3,})/
+      const HEADING = /^(#{1,3})\s+(.*)$/
+      const ITEM = /^\s*(?:[-*]|(\d+)[.)])\s+(.*)$/
+      // `code`, **bold**, *italic*, and [a link](url), which shows as its text.
+      const INLINE =
+        /`([^`\n]+)`|\*\*(.+?)\*\*|(?<!\*)\*([^*\s](?:[^*\n]*[^*\s])?)\*(?!\*)|\[([^\]\n]+)\]\([^)\s]*\)/g
+
+      function inline(parent, text) {
+        let at = 0
+        for (const match of text.matchAll(INLINE)) {
+          const [whole, code, bold, italic, link] = match
+          if (match.index > at) {
+            parent.append(text.slice(at, match.index))
+          }
+          if (code !== undefined) {
+            parent.append(el('code', '', code))
+          } else if (bold !== undefined) {
+            inline(parent.appendChild(el('strong')), bold)
+          } else if (italic !== undefined) {
+            inline(parent.appendChild(el('em')), italic)
+          } else {
+            inline(parent, link)
+          }
+          at = match.index + whole.length
         }
-        segment.replaceChildren()
-        segment.raw.split('\n').forEach((line, index) => {
+        if (at < text.length) {
+          parent.append(text.slice(at))
+        }
+        return parent
+      }
+
+      /** Lines of one block, with a line break between them. */
+      function withBreaks(parent, rows) {
+        rows.forEach((row, index) => {
           if (index > 0) {
-            segment.append('\n')
+            parent.append(el('br'))
           }
-          const request = line.match(DESIGN_REQUEST)?.[1]?.trim()
-          if (request) {
-            const button = el('button', 'to-design', 'Copy to design')
-            button.type = 'button'
-            button.title = request
-            button.addEventListener('click', () => toDesign(request))
-            segment.append(button)
-          }
-          segment.append(line)
+          inline(parent, row.trim())
         })
+        return parent
+      }
+
+      /** In the grill, a `→ design: ` line at the start of a line, outside lists and code. */
+      function designRequest(pane, row) {
+        return pane.name === 'grill' ? row.match(DESIGN_REQUEST)?.[1]?.trim() : undefined
+      }
+
+      function startsBlock(pane, row) {
+        return (
+          !row.trim() ||
+          FENCE.test(row) ||
+          HEADING.test(row) ||
+          ITEM.test(row) ||
+          Boolean(designRequest(pane, row))
+        )
+      }
+
+      function fenced(rows, i, fence) {
+        const code = []
+        let at = i + 1
+        for (; at < rows.length; at += 1) {
+          const close = rows[at].trim()
+          if (close.startsWith(fence) && /^([`~])\1*$/.test(close)) {
+            break
+          }
+          code.push(rows[at])
+        }
+        const pre = el('pre')
+        pre.append(el('code', '', code.join('\n')))
+        return [pre, at + 1]
+      }
+
+      function list(pane, rows, i) {
+        const ordered = rows[i].match(ITEM)[1] !== undefined
+        const node = el(ordered ? 'ol' : 'ul')
+        if (ordered) {
+          node.start = Number(rows[i].match(ITEM)[1])
+        }
+        let item = null
+        let at = i
+        for (; at < rows.length; at += 1) {
+          const next = rows[at].match(ITEM)
+          if (next && (next[1] !== undefined) === ordered) {
+            item = inline(node.appendChild(el('li')), next[2])
+          } else if (!next && /^\s+\S/.test(rows[at]) && !designRequest(pane, rows[at])) {
+            item.append(el('br'))
+            inline(item, rows[at].trim())
+          } else {
+            break
+          }
+        }
+        return [node, at]
+      }
+
+      function requestLine(row, request) {
+        const node = el('div', 'request')
+        const button = el('button', 'to-design', 'Copy to design')
+        button.type = 'button'
+        button.title = request
+        button.addEventListener('click', () => toDesign(request))
+        node.append(button)
+        return inline(node, row.trim())
+      }
+
+      /** A text segment, rendered again from its raw text as each delta arrives. */
+      function renderText(pane, segment) {
+        const rows = segment.raw.split('\n')
+        const blocks = []
+        let i = 0
+        while (i < rows.length) {
+          const row = rows[i]
+          const fence = row.match(FENCE)?.[1]
+          const heading = row.match(HEADING)
+          const request = designRequest(pane, row)
+          let block = null
+          if (!row.trim()) {
+            i += 1
+          } else if (fence) {
+            ;[block, i] = fenced(rows, i, fence)
+          } else if (request) {
+            block = requestLine(row, request)
+            i += 1
+          } else if (heading) {
+            block = inline(el(`h${heading[1].length + 2}`), heading[2])
+            i += 1
+          } else if (ITEM.test(row)) {
+            ;[block, i] = list(pane, rows, i)
+          } else {
+            const paragraph = [row]
+            for (i += 1; i < rows.length && !startsBlock(pane, rows[i]); i += 1) {
+              paragraph.push(rows[i])
+            }
+            block = withBreaks(el('p'), paragraph)
+          }
+          if (block) {
+            blocks.push(block)
+          }
+        }
+        segment.replaceChildren(...blocks)
       }
 
       // ---------- events from the server ----------
@@ -413,6 +572,7 @@
           }
           const reply = el('div', 'reply')
           reply.dataset.id = event.id
+          reply.kind = event.turnKind
           if (event.turnKind === 'prime') {
             reply.append(el('div', 'meta', 'prime'))
           } else if (event.turnKind === 'rewake') {
@@ -447,7 +607,7 @@
           }
         },
         word(pane, event) {
-          if (pane.current) {
+          if (pane.current && pane.current.kind !== 'prime') {
             setWord(pane.current, event.word)
           }
         },
@@ -459,7 +619,10 @@
           pane.current = null
           const parts = []
           if (pane.name === 'design') {
-            setWord(reply, event.word ?? 'no word')
+            // The prime's `ready` isn't a request, so it gets no word.
+            if (reply.kind !== 'prime') {
+              setWord(reply, event.word ?? 'no word')
+            }
             parts.push(`first write ${seconds(event.timings.first_write_s)}`)
           }
           parts.push(`done ${seconds(event.timings.done_s)}`)
@@ -574,7 +737,8 @@
           .filter((line) => !line.startsWith('Picked: '))
           .join('\n')
           .trim()
-        input.value = `${text}\n\n${[...picks, pickLine(pick)].join('\n')}`
+        const picked = [...picks, pickLine(pick)].join('\n')
+        input.value = text ? `${text}\n\n${picked}` : picked
         input.focus()
         input.setSelectionRange(text.length, text.length)
       }
