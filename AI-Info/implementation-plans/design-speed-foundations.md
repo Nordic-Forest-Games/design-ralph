@@ -10,9 +10,9 @@ Update the row when an item starts, and add its commit when it lands.
 
 | # | Item | Status | Commit |
 |---|---|---|---|
-| 1 | Error-boundary reset | todo | |
-| 2 | Stub refresh | todo | |
-| 3 | Layout primitives | todo | |
+| 1 | Error-boundary reset | done | 57f6b32 |
+| 2 | Stub refresh | done | c1073e3 |
+| 3 | Layout primitives | done | 58cd3a5 |
 | 4 | Pick carries text and owner | todo | |
 | 5 | No-model text and token edits | todo | |
 | 6 | Overlay launcher off the Send button | todo | |
@@ -48,9 +48,11 @@ Experiment 2's code and inputs are in `reference-projects/exp2/` (`e3b/`, `resul
 **Where.** The kit; `(app)/error.tsx` in both apps, and any other `error.tsx` or `global-error.tsx`.
 
 **Done when**
-- [ ] A browser check passes 10 of 10 times: a broken write, then the fixing write 1 s later, and the fix shows with no reload (Exp 4's F8)
-- [ ] The same check fails without the change, so it really tests the bug
-- [ ] Outside design mode, `error.tsx` behaves as before
+- [x] A browser check passes 10 of 10 times: a broken write, then the fixing write 1 s later, and the fix shows with no reload (Exp 4's F8)
+- [x] The same check fails without the change, so it really tests the bug
+- [x] Outside design mode, `error.tsx` behaves as before
+
+**Found.** Only a server component's error sticks. Next's `ErrorBoundaryHandler` clears its error only when the pathname changes, and Fast Refresh remounts failed boundaries only after a client module update, while a server edit goes through `hmrRefresh`. A client component's error recovers by itself. With the reset, the fix shows 154 ms (median) after the fixing write, 10 of 10; without it, 0 of 10.
 
 ## 2. Stub refresh
 
@@ -61,9 +63,9 @@ Experiment 2's code and inputs are in `reference-projects/exp2/` (`e3b/`, `resul
 **Where.** The kit; `src/app/design-kit/stub-events/route.ts` in both apps.
 
 **Done when**
-- [ ] A browser check: change a string in a stub JSON file, and it shows without a reload
-- [ ] The route answers 404 outside design mode
-- [ ] The event stream closes when the page goes away, with no watcher left behind
+- [x] A browser check: change a string in a stub JSON file, and it shows without a reload
+- [x] The route answers 404 outside design mode
+- [x] The event stream closes when the page goes away, with no watcher left behind
 
 ## 3. Layout primitives
 
@@ -88,9 +90,9 @@ Experiment 2's code and inputs are in `reference-projects/exp2/` (`e3b/`, `resul
 **Where.** `src/components/ui/` and the `ui-gallery` route in both apps; `design-rules.md`.
 
 **Done when**
-- [ ] Each primitive renders on `ui-gallery` in both apps
-- [ ] Unit tests: each prop maps to its token, and a step outside the scale is a type error
-- [ ] `design-rules.md` points at them
+- [x] Each primitive renders on `ui-gallery` in both apps
+- [x] Unit tests: each prop maps to its token, and a step outside the scale is a type error
+- [x] `design-rules.md` points at them
 - [ ] When the Exp 4 report lands: if E15 changes the API or the verdict, note it here and follow up
 
 ## 4. Pick carries text and owner
