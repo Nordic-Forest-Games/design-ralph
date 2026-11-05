@@ -17,6 +17,8 @@ One chat per feature. The user and you design the frontend on the real app, ever
 
 Your context has to hold the whole feature, so you talk and write only the wireframe; `frontend-builder` subagents write the rest of the UI code in the background while you keep talking.
 
+If the first message starts `two-chat`, read `references/two-chat.md` first: a design chat in the other pane edits the UI, so that file replaces Stage 1 and changes setup and the finish.
+
 ## Setup
 
 1. Work on main. Run `git pull --rebase`, so the next step sees every feature that has landed.
