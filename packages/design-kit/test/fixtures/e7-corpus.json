@@ -1,0 +1,799 @@
+{
+  "notes": "Experiment 2's E7 corpus (reference-projects/exp2/inputs/e7-corpus.json), re-collected on 1c574de (Nov 5, 2026) by finding each item's element by its text and tab on the 001 route: src is today's stamp (exp2_src the old one), owner and near are what the overlay sends. All 40 items still fit the screen, so none were replaced. expect is the file the edit must change, or null when it must be refused. e7-app.json is the snapshot of the files the items touch.",
+  "corpus": [
+    {
+      "text": "ML",
+      "tab": "Preview",
+      "kind": "other",
+      "src": "packages/ui/src/components/shell/user-menu.tsx:14",
+      "owner": "AppLayout",
+      "near": [
+        "packages/ui/src/components/ui/button.tsx:21",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/layout.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:15",
+        "packages/ui/src/app/layout.tsx:14"
+      ],
+      "expect": null,
+      "why": "initials computed from the stub name in user-menu.tsx",
+      "exp2_src": "packages/ui/src/components/shell/user-menu.tsx:14:9"
+    },
+    {
+      "text": "Maja Lindqvist",
+      "tab": "Preview",
+      "kind": "stub-repeated",
+      "src": "packages/ui/src/components/shell/user-menu.tsx:17",
+      "owner": "AppLayout",
+      "near": [
+        "packages/ui/src/components/ui/button.tsx:21",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/layout.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:15",
+        "packages/ui/src/app/layout.tsx:14"
+      ],
+      "expect": null,
+      "why": "a string value found more than once in stubs/ (other states repeat it)",
+      "exp2_src": "packages/ui/src/components/shell/user-menu.tsx:17:9"
+    },
+    {
+      "text": "A Total row of 0,00 kr",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:167",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:166",
+        "packages/ui/src/components/ui/button.tsx:21",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:159",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:33"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:167:21"
+    },
+    {
+      "text": "The Total row is always there, even with nothing to add up.",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:170",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/components/ui/button.tsx:21",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:159",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:33",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:31"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:170:19"
+    },
+    {
+      "text": "Nothing",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:167",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:166",
+        "packages/ui/src/components/ui/button.tsx:21",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:159",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:33"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:167:21"
+    },
+    {
+      "text": "The page stays blank until the first line exists.",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:170",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/components/ui/button.tsx:21",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:159",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:33",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:31"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:170:19"
+    },
+    {
+      "text": "Other",
+      "tab": "Preview",
+      "kind": "literal",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:178",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/components/ui/button.tsx:21",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:159",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:33",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:31"
+      ],
+      "expect": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx",
+      "why": "JSX text directly inside the stamped element",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:178:17"
+    },
+    {
+      "text": "Which fields does the Add line form ask for?",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:104",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:33",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:31",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat-screen.tsx:15",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:28"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:104:7"
+    },
+    {
+      "text": "Description",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:119",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:118",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:117",
+        "packages/ui/src/components/ui/checkbox.tsx:25",
+        "packages/ui/src/components/ui/checkbox.tsx:16",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:108",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "label in get-transcript.json; the same string is also a literal in ui-gallery, which the auto-classifier saw first",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:119:23"
+    },
+    {
+      "text": "Recommended",
+      "tab": "Preview",
+      "kind": "prop",
+      "src": "packages/ui/src/components/ui/badge.tsx:11",
+      "owner": "QuestionCard",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:166",
+        "packages/ui/src/components/ui/button.tsx:21",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:159",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:33"
+      ],
+      "expect": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx",
+      "why": "JSX text in a parent file, passed as children into a shared component (Button, Badge)",
+      "exp2_src": "packages/ui/src/components/ui/badge.tsx:11:10"
+    },
+    {
+      "text": "Free text, shown on the line. Wraps when it is long.",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:122",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:117",
+        "packages/ui/src/components/ui/checkbox.tsx:25",
+        "packages/ui/src/components/ui/checkbox.tsx:16",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:108",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:122:21"
+    },
+    {
+      "text": "Amount",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:119",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:118",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:117",
+        "packages/ui/src/components/ui/checkbox.tsx:25",
+        "packages/ui/src/components/ui/checkbox.tsx:16",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:108",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:119:23"
+    },
+    {
+      "text": "In kr with a decimal comma. Negative amounts are refused.",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:122",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:117",
+        "packages/ui/src/components/ui/checkbox.tsx:25",
+        "packages/ui/src/components/ui/checkbox.tsx:16",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:108",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:122:21"
+    },
+    {
+      "text": "Quantity",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:119",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:118",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:117",
+        "packages/ui/src/components/ui/checkbox.tsx:25",
+        "packages/ui/src/components/ui/checkbox.tsx:16",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:108",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:119:23"
+    },
+    {
+      "text": "Send answer",
+      "tab": "Preview",
+      "kind": "prop",
+      "src": "packages/ui/src/components/ui/button.tsx:21",
+      "owner": "QuestionCard",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:146",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:33",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:31",
+        "packages/design-kit/src/stubbed.tsx:13"
+      ],
+      "expect": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx",
+      "why": "JSX text in a parent file, passed as children into a shared component (Button, Badge)",
+      "exp2_src": "packages/ui/src/components/ui/button.tsx:21:5"
+    },
+    {
+      "text": "You",
+      "tab": "Preview",
+      "kind": "literal",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/user-message.tsx:13",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/user-message.tsx:12",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:33",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:31",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat-screen.tsx:15",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:28",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16"
+      ],
+      "expect": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/user-message.tsx",
+      "why": "JSX text directly inside the stamped element",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/user-message.tsx:13:7"
+    },
+    {
+      "text": "Queued until the agent reads it",
+      "tab": "Preview",
+      "kind": "literal",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/user-message.tsx:18",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/user-message.tsx:12",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:33",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:31",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat-screen.tsx:15",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:28",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16"
+      ],
+      "expect": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/user-message.tsx",
+      "why": "JSX text directly inside the stamped element",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/user-message.tsx:18:18"
+    },
+    {
+      "text": "Stop",
+      "tab": "Preview",
+      "kind": "prop",
+      "src": "packages/ui/src/components/ui/button.tsx:21",
+      "owner": "Composer",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/composer/composer.tsx:193",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/composer/composer.tsx:168",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat-screen.tsx:15",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:28",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": "packages/ui/src/app/(app)/p/[project]/[feature]/composer/composer.tsx",
+      "why": "JSX text in a parent file, passed as children into a shared component (Button, Badge)",
+      "exp2_src": "packages/ui/src/components/ui/button.tsx:21:5"
+    },
+    {
+      "text": "Send",
+      "tab": "Preview",
+      "kind": "prop",
+      "src": "packages/ui/src/components/ui/button.tsx:21",
+      "owner": "Composer",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/composer/composer.tsx:193",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/composer/composer.tsx:168",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat-screen.tsx:15",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:28",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": "packages/ui/src/app/(app)/p/[project]/[feature]/composer/composer.tsx",
+      "why": "JSX text in a parent file, passed as children into a shared component (Button, Badge)",
+      "exp2_src": "packages/ui/src/components/ui/button.tsx:21:5"
+    },
+    {
+      "text": "Multiplies the amount, so the line total is quantity times amount.",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:122",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:117",
+        "packages/ui/src/components/ui/checkbox.tsx:25",
+        "packages/ui/src/components/ui/checkbox.tsx:16",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:108",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:122:21"
+    },
+    {
+      "text": "Date",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:119",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:118",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:117",
+        "packages/ui/src/components/ui/checkbox.tsx:25",
+        "packages/ui/src/components/ui/checkbox.tsx:16",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:108",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:119:23"
+    },
+    {
+      "text": "When the work was done. Not used in the total.",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:122",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:117",
+        "packages/ui/src/components/ui/checkbox.tsx:25",
+        "packages/ui/src/components/ui/checkbox.tsx:16",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:108",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:105",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:103",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:63",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:122:21"
+    },
+    {
+      "text": "Make the Total row bold, and keep it visible on a narrow screen.",
+      "tab": "Preview",
+      "kind": "stub",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/user-message.tsx:14",
+      "owner": "Entry",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/user-message.tsx:12",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:34",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript-frame.tsx:33",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat/transcript.tsx:31",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/chat-screen.tsx:15",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:28",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16"
+      ],
+      "expect": "packages/ui/stubs/001-feature-chat-screen/get-transcript.json",
+      "why": "a string value found once in stubs/",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/chat/user-message.tsx:14:7"
+    },
+    {
+      "text": "D1",
+      "tab": "Decisions",
+      "kind": "other",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:25",
+      "owner": "DecisionsView",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:24",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": null,
+      "why": "template `D${number}` in decisions-view.tsx",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:25:9"
+    },
+    {
+      "text": "Where do the line totals show?",
+      "tab": "Decisions",
+      "kind": "stub-repeated",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31",
+      "owner": "RecordCard",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:28",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": null,
+      "why": "a string value found more than once in stubs/ (other states repeat it)",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31:5"
+    },
+    {
+      "text": "Answer",
+      "tab": "Decisions",
+      "kind": "constant",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:34",
+      "owner": "DecisionsView",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:31",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": null,
+      "why": "field label string 'Answer' in decisions-view.tsx, passed as a prop",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:34:13"
+    },
+    {
+      "text": "On , in a \"Total\" row under the last line. The invoice list does not show totals in this feature.",
+      "tab": "Decisions",
+      "kind": "stub-markdown",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31",
+      "owner": "RecordCard",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:35",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:31",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25"
+      ],
+      "expect": null,
+      "why": "decision answer in get-decisions.json with inline code; the span holds only part of the markdown, so its own text is not a whole stub value",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31:5"
+    },
+    {
+      "text": "Why",
+      "tab": "Decisions",
+      "kind": "constant",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:34",
+      "owner": "DecisionsView",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:31",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": null,
+      "why": "'Why' in decisions-view.tsx",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:34:13"
+    },
+    {
+      "text": "The user adds lines on this page and wants to check the sum before sending the invoice.",
+      "tab": "Decisions",
+      "kind": "stub-repeated",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31",
+      "owner": "RecordCard",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:35",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:31",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25"
+      ],
+      "expect": null,
+      "why": "a string value found more than once in stubs/ (other states repeat it)",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31:5"
+    },
+    {
+      "text": "D2",
+      "tab": "Decisions",
+      "kind": "other",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:25",
+      "owner": "DecisionsView",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:24",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": null,
+      "why": "template",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:25:9"
+    },
+    {
+      "text": "agent",
+      "tab": "Decisions",
+      "kind": "prop",
+      "src": "packages/ui/src/components/ui/badge.tsx:11",
+      "owner": "DecisionsView",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:24",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/decisions-view.tsx",
+      "why": "JSX text in a parent file, passed as children into a shared component (Button, Badge)",
+      "exp2_src": "packages/ui/src/components/ui/badge.tsx:11:10"
+    },
+    {
+      "text": "How is each amount rounded before the lines are summed?",
+      "tab": "Decisions",
+      "kind": "stub-repeated",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31",
+      "owner": "RecordCard",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:28",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": null,
+      "why": "a string value found more than once in stubs/ (other states repeat it)",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31:5"
+    },
+    {
+      "text": "Each line is rounded to 2 decimals, half up, and then the rounded lines are summed.",
+      "tab": "Decisions",
+      "kind": "stub-repeated",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31",
+      "owner": "RecordCard",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:35",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:31",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25"
+      ],
+      "expect": null,
+      "why": "a string value found more than once in stubs/ (other states repeat it)",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31:5"
+    },
+    {
+      "text": "The user's words: \"the total must equal what's printed on the lines, to the öre\".",
+      "tab": "Decisions",
+      "kind": "stub-repeated",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31",
+      "owner": "RecordCard",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:35",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:31",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25"
+      ],
+      "expect": null,
+      "why": "a string value found more than once in stubs/ (other states repeat it)",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31:5"
+    },
+    {
+      "text": "D3",
+      "tab": "Decisions",
+      "kind": "other",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:25",
+      "owner": "DecisionsView",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:24",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": null,
+      "why": "template",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:25:9"
+    },
+    {
+      "text": "How is an amount written?",
+      "tab": "Decisions",
+      "kind": "stub-repeated",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31",
+      "owner": "RecordCard",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:28",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": null,
+      "why": "a string value found more than once in stubs/ (other states repeat it)",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31:5"
+    },
+    {
+      "text": "In the invoice's currency with the symbol after the number, a space between thousands and a comma before the decimals: \"1 700,00 kr\".",
+      "tab": "Decisions",
+      "kind": "stub-repeated",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31",
+      "owner": "RecordCard",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:35",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:31",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25"
+      ],
+      "expect": null,
+      "why": "a string value found more than once in stubs/ (other states repeat it)",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31:5"
+    },
+    {
+      "text": "Every invoice in the app is in one currency, and the user's invoices are Swedish.",
+      "tab": "Decisions",
+      "kind": "stub-repeated",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31",
+      "owner": "RecordCard",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:35",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:31",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25"
+      ],
+      "expect": null,
+      "why": "a string value found more than once in stubs/ (other states repeat it)",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/shared/markdown.tsx:31:5"
+    },
+    {
+      "text": "D4",
+      "tab": "Decisions",
+      "kind": "other",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:25",
+      "owner": "DecisionsView",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:24",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": null,
+      "why": "template",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:25:9"
+    },
+    {
+      "text": "Arrange",
+      "tab": "Tests",
+      "kind": "constant",
+      "src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:34",
+      "owner": "TestsView",
+      "near": [
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:31",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:23",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-list.tsx:6",
+        "packages/design-kit/src/stubbed.tsx:13",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:27",
+        "packages/ui/src/app/(app)/p/[project]/[feature]/screen-views.tsx:16",
+        "packages/ui/src/app/(app)/layout.tsx:25",
+        "packages/ui/src/app/(app)/layout.tsx:15"
+      ],
+      "expect": null,
+      "why": "'Arrange' in tests-view.tsx",
+      "exp2_src": "packages/ui/src/app/(app)/p/[project]/[feature]/pane/record-card.tsx:34:13"
+    }
+  ]
+}
