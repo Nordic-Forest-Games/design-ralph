@@ -12,6 +12,9 @@ export interface StubInfo {
 /** Cookie the overlay writes to force a stub into a state, as JSON `{ "<id>": "<state>" }`. */
 export const STUB_STATE_COOKIE = 'design-kit-stubs'
 
+/** Where the app mounts the stub refresh route (`stub-events.ts`), as `src/app<path>/route.ts`. */
+export const STUB_EVENTS_ROUTE = '/design-kit/stub-events'
+
 /** `<slug>/<name>`, both kebab-case. */
 export const STUB_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/
 

@@ -4,6 +4,7 @@ import { isDesignMode } from './mode'
 import { DesignOverlay } from './overlay'
 import { PARENT_ORIGIN_ENV, parseParentOrigin } from './pick'
 import { forcedStubStates, listStubs } from './stub'
+import { StubRefresh } from './stub-refresh'
 import { TweakProvider } from './tweaks'
 import { readTweaks } from './tweaks-file'
 
@@ -16,10 +17,10 @@ export type { TweakSpec, TweakValue } from './tweak-spec'
 export { useTweak } from './tweaks'
 
 /**
- * Wrap the root layout's children in it. In design mode it adds the tweak values and the
- * overlay; otherwise it renders the children and nothing else. The overlay posts picks to the
- * origin in `DESIGN_KIT_PARENT_ORIGIN`, read here on the server each time the layout renders, and
- * to its own origin when that is unset.
+ * Wrap the root layout's children in it. In design mode it adds the tweak values, the overlay
+ * and the stub refresh; otherwise it renders the children and nothing else. The overlay posts
+ * picks to the origin in `DESIGN_KIT_PARENT_ORIGIN`, read here on the server each time the layout
+ * renders, and to its own origin when that is unset.
  */
 export async function DesignKit({ children }: { children: ReactNode }) {
   if (!isDesignMode()) {
@@ -31,6 +32,7 @@ export async function DesignKit({ children }: { children: ReactNode }) {
     <TweakProvider initial={tweaks}>
       {children}
       <DesignOverlay stubs={stubs} states={states} parentOrigin={parentOrigin} />
+      <StubRefresh />
     </TweakProvider>
   )
 }
