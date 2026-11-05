@@ -13,10 +13,10 @@ Update the row when an item starts, and add its commit when it lands.
 | 1 | Error-boundary reset | done | 57f6b32 |
 | 2 | Stub refresh | done | c1073e3 |
 | 3 | Layout primitives | done | 58cd3a5 |
-| 4 | Pick carries text and owner | todo | |
+| 4 | Pick carries text and owner | in progress | |
 | 5 | No-model text and token edits | todo | |
 | 6 | Overlay launcher off the Send button | todo | |
-| 7 | Biome on every Edit and Write | todo | |
+| 7 | Biome on every Edit and Write | in progress | |
 
 ## Sources
 
