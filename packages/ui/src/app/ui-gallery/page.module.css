@@ -56,13 +56,6 @@
   min-width: 0;
 }
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
@@ -82,6 +75,18 @@
 
 .narrow {
   max-width: 24rem;
+}
+
+/* A fixed width and a dashed edge, so a Stack's align and pad show. */
+.specimen {
+  width: 10rem;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+/* A caller's class beats a primitive's rules: here, cells keep their own height. */
+.top {
+  align-items: start;
 }
 
 /* Skeleton sizes, as a loading part would set them from its own class. */

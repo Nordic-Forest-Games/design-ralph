@@ -10,7 +10,8 @@ These rules hold for every screen a feature chat builds. Read them once before b
 ## Build from the real thing
 
 - Use the feature's real content throughout: real names, numbers in realistic ranges, and the copy the user agreed. Placeholder text hides the layout problems that real values cause, such as long names, large numbers and empty fields.
-- Style with a CSS Module next to the component, using only the tokens in `src/styles/tokens.css`: no colour, size or shadow that isn't a token. Match spacing to the neighbouring code. The lint fails on a raw colour, but drift in spacing and type is the kind nothing else catches.
+- Lay a box out with the layout primitives in `src/components/ui/`: `Stack`, `Row`, `Grid`, `Card`, `Text`, `Heading` and `Placeholder`. Their props are token steps (`gap={3}` is `--space-3`), so spacing and type stay on the scale, and you skip the layout CSS that is most of a new box's typing. Write a CSS Module only for what they can't express.
+- Put that CSS Module next to the component, and use only the tokens in `src/styles/tokens.css`: no colour, size or shadow that isn't a token. Match spacing to the neighbouring code. The lint fails on a raw colour, but drift in spacing and type is the kind nothing else catches.
 - Build interactive parts from `src/components/ui/` (menu, combobox, select, dialog, popover, tooltip, toast, tabs). They carry the keyboard and screen-reader behavior, which a hand-rolled copy gets subtly wrong. A missing primitive is direction: report it as a question. Once it's agreed, it goes in `src/components/ui/`, built on Base UI (`@base-ui/react`).
 - Never re-implement a shared component, because a local copy drifts without anyone noticing. Extract a component into the shared library when it is used a second time, not before.
 - Visual structure is information. Number things 01/02/03 only if they really are a sequence.

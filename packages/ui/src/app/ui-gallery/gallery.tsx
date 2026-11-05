@@ -3,6 +3,7 @@ import { type ReactNode, useState } from 'react'
 import {
   Badge,
   Button,
+  Card,
   Checkbox,
   Combobox,
   type ComboboxItem,
@@ -12,24 +13,30 @@ import {
   DialogPopup,
   DialogTrigger,
   Field,
+  Grid,
+  Heading,
   Input,
   Menu,
   MenuItem,
   MenuPopup,
   MenuSeparator,
   MenuTrigger,
+  Placeholder,
   Popover,
   PopoverPopup,
   PopoverTrigger,
+  Row,
   Select,
   type SelectItem,
   Skeleton,
   Spinner,
+  Stack,
   Switch,
   Tab,
   Tabs,
   TabsList,
   TabsPanel,
+  Text,
   Textarea,
   ToastProvider,
   Tooltip,
@@ -89,13 +96,13 @@ function Gallery() {
       </header>
 
       <Section name="Button" note="primary · secondary · ghost · danger, at md and sm">
-        <Row>
+        <Row wrap>
           <Button variant="primary">Create issue</Button>
           <Button>Cancel</Button>
           <Button variant="ghost">Skip</Button>
           <Button variant="danger">Delete project</Button>
         </Row>
-        <Row>
+        <Row wrap>
           <Button variant="primary" size="sm">
             Create issue
           </Button>
@@ -107,7 +114,7 @@ function Gallery() {
             Delete project
           </Button>
         </Row>
-        <Row>
+        <Row wrap>
           <Button variant="primary" disabled>
             Disabled
           </Button>
@@ -125,7 +132,7 @@ function Gallery() {
         name="Badge"
         note="accent · neutral · success · warning · danger, always with a text label"
       >
-        <Row>
+        <Row wrap>
           <Badge tone="accent">agent</Badge>
           <Badge tone="neutral">AFK</Badge>
           <Badge tone="success">Done</Badge>
@@ -138,7 +145,7 @@ function Gallery() {
         name="Spinner"
         note="sm sits in a status row at icon size, md stands alone; always beside a text label"
       >
-        <Row>
+        <Row wrap>
           <Spinner />
           <Spinner size="md" />
         </Row>
@@ -231,7 +238,7 @@ function Gallery() {
       </Section>
 
       <Section name="Menu" note="items, separator, disabled item, danger item, long label">
-        <Row>
+        <Row wrap>
           <Menu>
             <MenuTrigger>Options</MenuTrigger>
             <MenuPopup>
@@ -272,7 +279,7 @@ function Gallery() {
       </Section>
 
       <Section name="Dialog" note="a form dialog, and a confirm dialog (also opens from the menu)">
-        <Row>
+        <Row wrap>
           <Dialog>
             <DialogTrigger>Edit project</DialogTrigger>
             <DialogPopup
@@ -328,7 +335,7 @@ function Gallery() {
       </Section>
 
       <Section name="Popover" note="non-modal details on a trigger">
-        <Row>
+        <Row wrap>
           <Popover>
             <PopoverTrigger>Build 1042</PopoverTrigger>
             <PopoverPopup title="Build 1042">
@@ -348,7 +355,7 @@ function Gallery() {
       </Section>
 
       <Section name="Tooltip" note="hover or focus the triggers">
-        <Row>
+        <Row wrap>
           <Tooltip content="Copy link">
             <Button variant="ghost" aria-label="Copy link">
               Copy
@@ -361,7 +368,7 @@ function Gallery() {
       </Section>
 
       <Section name="Toast" note="a message, a message with a description, one with an action">
-        <Row>
+        <Row wrap>
           <Button onClick={() => toast({ title: 'Changes saved' })}>Show toast</Button>
           <Button
             onClick={() =>
@@ -403,6 +410,194 @@ function Gallery() {
           <TabsPanel value="settings">Name, members and integrations.</TabsPanel>
         </Tabs>
       </Section>
+
+      <Section
+        name="Stack"
+        note="a column; gap and pad take a space step (gap={3} is --space-3); align start · center · end · stretch"
+      >
+        <Row gap={6} align="start" wrap>
+          {([1, 3, 5] as const).map((gap) => (
+            <Stack key={gap} gap={2}>
+              <Text size="xs" tone="muted">{`gap={${gap}}`}</Text>
+              <Stack gap={gap}>
+                <Card pad={2} tone="sunken">
+                  <Text size="sm">Backlog</Text>
+                </Card>
+                <Card pad={2} tone="sunken">
+                  <Text size="sm">In progress</Text>
+                </Card>
+                <Card pad={2} tone="sunken">
+                  <Text size="sm">Done</Text>
+                </Card>
+              </Stack>
+            </Stack>
+          ))}
+        </Row>
+        <Row gap={4} align="start" wrap>
+          {(['start', 'center', 'end', 'stretch'] as const).map((align) => (
+            <Stack key={align} align={align} gap={2} pad={3} className={styles.specimen}>
+              <Text size="xs" tone="muted">{`align="${align}" pad={3}`}</Text>
+              <Button size="sm">Save</Button>
+              <Button size="sm">Save and close</Button>
+            </Stack>
+          ))}
+        </Row>
+      </Section>
+
+      <Section
+        name="Row"
+        note="gap · align start · center · end · baseline · stretch · justify start · center · end · between · wrap"
+      >
+        {([1, 3, 5] as const).map((gap) => (
+          <Row key={gap} gap={gap}>
+            <Text size="xs" tone="muted">{`gap={${gap}}`}</Text>
+            <Button size="sm">Cancel</Button>
+            <Button size="sm" variant="primary">
+              Save
+            </Button>
+          </Row>
+        ))}
+        <Row align="baseline">
+          <Text size="2xl" weight="semibold">
+            128
+          </Text>
+          <Text size="sm" tone="muted">
+            open issues, on one baseline
+          </Text>
+        </Row>
+        <Card pad={3}>
+          <Row justify="between">
+            <Text weight="medium">Billing</Text>
+            <Button size="sm">Edit</Button>
+          </Row>
+        </Card>
+        <Card pad={3}>
+          <Row justify="end">
+            <Button size="sm">Cancel</Button>
+            <Button size="sm" variant="primary">
+              Publish
+            </Button>
+          </Row>
+        </Card>
+        <Row wrap className={styles.narrow}>
+          {statuses.slice(0, 6).map((status) => (
+            <Button key={status.value} size="sm">
+              {status.label}
+            </Button>
+          ))}
+        </Row>
+      </Section>
+
+      <Section
+        name="Grid"
+        note={'cols={3} for fixed columns, or min="xs" for columns that reflow; never both'}
+      >
+        <Grid cols={3} gap={3}>
+          {statuses.slice(0, 6).map((status) => (
+            <Card key={status.value} pad={3} tone="sunken">
+              <Text size="sm">{status.label}</Text>
+            </Card>
+          ))}
+        </Grid>
+        <Grid min="xs" gap={3}>
+          {people.slice(0, 8).map((person) => (
+            <Card key={person.value} pad={3}>
+              <Text size="sm" weight="medium">
+                {person.label}
+              </Text>
+            </Card>
+          ))}
+        </Grid>
+      </Section>
+
+      <Section
+        name="Card"
+        note="surface · sunken · raised · accent · success · warning · danger; pad 4 by default"
+      >
+        <Grid min="xs" gap={3}>
+          {(['surface', 'sunken', 'raised', 'accent', 'success', 'warning', 'danger'] as const).map(
+            (tone) => (
+              <Card key={tone} tone={tone}>
+                <Text size="sm" weight="medium">{`tone="${tone}"`}</Text>
+              </Card>
+            )
+          )}
+        </Grid>
+        <Row gap={3} align="start" wrap>
+          {([2, 4, 6] as const).map((pad) => (
+            <Card key={pad} pad={pad}>
+              <Text size="sm">{`pad={${pad}}`}</Text>
+            </Card>
+          ))}
+        </Row>
+      </Section>
+
+      <Section
+        name="Text"
+        note="size xs to 3xl · tone default · muted · subtle · accent · success · danger · weight normal · medium · semibold"
+      >
+        <Stack gap={2}>
+          {(['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const).map((size) => (
+            <Text key={size} size={size}>
+              {`Invoices for March, size="${size}"`}
+            </Text>
+          ))}
+        </Stack>
+        <Row gap={4} wrap>
+          {(['default', 'muted', 'subtle', 'accent', 'success', 'danger'] as const).map((tone) => (
+            <Text key={tone} tone={tone}>
+              {`tone="${tone}"`}
+            </Text>
+          ))}
+        </Row>
+        <Row gap={4} wrap>
+          {(['normal', 'medium', 'semibold'] as const).map((weight) => (
+            <Text key={weight} weight={weight}>
+              {`weight="${weight}"`}
+            </Text>
+          ))}
+        </Row>
+        <Text>
+          Updated{' '}
+          <Text as="span" weight="semibold">
+            3 minutes
+          </Text>{' '}
+          ago, with as="span" for text inside text
+        </Text>
+      </Section>
+
+      <Section name="Heading" note="level={2} renders an <h2>; the size follows the level">
+        <Stack gap={3}>
+          {([1, 2, 3, 4, 5, 6] as const).map((level) => (
+            <Heading key={level} level={level}>
+              {`Billing, level={${level}}`}
+            </Heading>
+          ))}
+        </Stack>
+      </Section>
+
+      <Section
+        name="Placeholder"
+        note="holds the place of content not built yet; height xs · sm · md · lg · xl, sm by default"
+      >
+        <Grid min="sm" gap={3} className={styles.top}>
+          <Placeholder label="Weekly sign-ups chart" height="xs">
+            <Text size="xs" tone="subtle">
+              height="xs"
+            </Text>
+          </Placeholder>
+          <Placeholder label="Map of open sites">
+            <Text size="xs" tone="subtle">
+              height="sm"
+            </Text>
+          </Placeholder>
+          <Placeholder label="Invoice preview" height="md">
+            <Text size="xs" tone="subtle">
+              height="md"
+            </Text>
+          </Placeholder>
+        </Grid>
+      </Section>
     </main>
   )
 }
@@ -419,8 +614,4 @@ function Section({ name, note, children }: { name: string; note: string; childre
       <div className={styles.demo}>{children}</div>
     </section>
   )
-}
-
-function Row({ children }: { children: ReactNode }) {
-  return <div className={styles.row}>{children}</div>
 }

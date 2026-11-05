@@ -1,0 +1,356 @@
+/*
+ * The layout primitives. Each prop value maps to one token here, through the data attribute the
+ * component sets. Every rule sits in :where(), at zero specificity, so a caller's class wins
+ * whatever order the CSS loads in.
+ */
+
+:where(.stack) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+:where(.row) {
+  display: flex;
+  min-width: 0;
+}
+
+:where(.grid) {
+  display: grid;
+  min-width: 0;
+}
+
+/* gap: the --space step */
+:where(.stack, .row, .grid):where([data-gap="1"]) {
+  gap: var(--space-1);
+}
+
+:where(.stack, .row, .grid):where([data-gap="2"]) {
+  gap: var(--space-2);
+}
+
+:where(.stack, .row, .grid):where([data-gap="3"]) {
+  gap: var(--space-3);
+}
+
+:where(.stack, .row, .grid):where([data-gap="4"]) {
+  gap: var(--space-4);
+}
+
+:where(.stack, .row, .grid):where([data-gap="5"]) {
+  gap: var(--space-5);
+}
+
+:where(.stack, .row, .grid):where([data-gap="6"]) {
+  gap: var(--space-6);
+}
+
+:where(.stack, .row, .grid):where([data-gap="7"]) {
+  gap: var(--space-7);
+}
+
+:where(.stack, .row, .grid):where([data-gap="8"]) {
+  gap: var(--space-8);
+}
+
+/* pad: the --space step */
+:where(.stack, .card):where([data-pad="1"]) {
+  padding: var(--space-1);
+}
+
+:where(.stack, .card):where([data-pad="2"]) {
+  padding: var(--space-2);
+}
+
+:where(.stack, .card):where([data-pad="3"]) {
+  padding: var(--space-3);
+}
+
+:where(.stack, .card):where([data-pad="4"]) {
+  padding: var(--space-4);
+}
+
+:where(.stack, .card):where([data-pad="5"]) {
+  padding: var(--space-5);
+}
+
+:where(.stack, .card):where([data-pad="6"]) {
+  padding: var(--space-6);
+}
+
+:where(.stack, .card):where([data-pad="7"]) {
+  padding: var(--space-7);
+}
+
+:where(.stack, .card):where([data-pad="8"]) {
+  padding: var(--space-8);
+}
+
+/* align and justify */
+:where(.stack, .row):where([data-align="start"]) {
+  align-items: flex-start;
+}
+
+:where(.stack, .row):where([data-align="center"]) {
+  align-items: center;
+}
+
+:where(.stack, .row):where([data-align="end"]) {
+  align-items: flex-end;
+}
+
+:where(.stack, .row):where([data-align="stretch"]) {
+  align-items: stretch;
+}
+
+:where(.row[data-align="baseline"]) {
+  align-items: baseline;
+}
+
+:where(.row[data-justify="start"]) {
+  justify-content: flex-start;
+}
+
+:where(.row[data-justify="center"]) {
+  justify-content: center;
+}
+
+:where(.row[data-justify="end"]) {
+  justify-content: flex-end;
+}
+
+:where(.row[data-justify="between"]) {
+  justify-content: space-between;
+}
+
+:where(.row[data-wrap]) {
+  flex-wrap: wrap;
+}
+
+/* Grid columns: a fixed count, or a least width that reflows. min() keeps a column inside a narrow screen. */
+:where(.grid[data-cols="1"]) {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+:where(.grid[data-cols="2"]) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:where(.grid[data-cols="3"]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:where(.grid[data-cols="4"]) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+:where(.grid[data-cols="5"]) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+:where(.grid[data-cols="6"]) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+:where(.grid[data-min="xs"]) {
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--space-8) * 2), 100%), 1fr));
+}
+
+:where(.grid[data-min="sm"]) {
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--space-8) * 3), 100%), 1fr));
+}
+
+:where(.grid[data-min="md"]) {
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--space-8) * 4), 100%), 1fr));
+}
+
+:where(.grid[data-min="lg"]) {
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--space-8) * 5), 100%), 1fr));
+}
+
+:where(.grid[data-min="xl"]) {
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--space-8) * 6), 100%), 1fr));
+}
+
+/* Card */
+:where(.card) {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+:where(.card[data-tone="surface"]) {
+  background-color: var(--color-surface);
+}
+
+:where(.card[data-tone="sunken"]) {
+  background-color: var(--color-surface-sunken);
+}
+
+:where(.card[data-tone="raised"]) {
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+}
+
+:where(.card[data-tone="accent"]) {
+  border-color: transparent;
+  background-color: var(--color-accent-soft);
+}
+
+:where(.card[data-tone="success"]) {
+  border-color: transparent;
+  background-color: var(--color-success-soft);
+}
+
+:where(.card[data-tone="warning"]) {
+  border-color: transparent;
+  background-color: var(--color-warning-soft);
+}
+
+:where(.card[data-tone="danger"]) {
+  border-color: transparent;
+  background-color: var(--color-danger-soft);
+}
+
+/* Text */
+:where(.text) {
+  min-width: 0;
+  margin: 0;
+}
+
+:where(.text[data-size="xs"]) {
+  font-size: var(--text-xs);
+}
+
+:where(.text[data-size="sm"]) {
+  font-size: var(--text-sm);
+}
+
+:where(.text[data-size="md"]) {
+  font-size: var(--text-md);
+}
+
+:where(.text[data-size="lg"]) {
+  font-size: var(--text-lg);
+}
+
+:where(.text[data-size="xl"]) {
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
+}
+
+:where(.text[data-size="2xl"]) {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+}
+
+:where(.text[data-size="3xl"]) {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+}
+
+:where(.text[data-tone="default"]) {
+  color: var(--color-text);
+}
+
+:where(.text[data-tone="muted"]) {
+  color: var(--color-text-muted);
+}
+
+:where(.text[data-tone="subtle"]) {
+  color: var(--color-text-subtle);
+}
+
+:where(.text[data-tone="accent"]) {
+  color: var(--color-accent);
+}
+
+:where(.text[data-tone="success"]) {
+  color: var(--color-success);
+}
+
+:where(.text[data-tone="danger"]) {
+  color: var(--color-danger);
+}
+
+:where(.text[data-weight="normal"]) {
+  font-weight: var(--weight-normal);
+}
+
+:where(.text[data-weight="medium"]) {
+  font-weight: var(--weight-medium);
+}
+
+:where(.text[data-weight="semibold"]) {
+  font-weight: var(--weight-semibold);
+}
+
+/* Heading: sized by its level */
+:where(.heading) {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+:where(h1.heading) {
+  font-size: var(--text-2xl);
+}
+
+:where(h2.heading) {
+  font-size: var(--text-xl);
+}
+
+:where(h3.heading) {
+  font-size: var(--text-lg);
+}
+
+:where(h4.heading) {
+  font-size: var(--text-md);
+}
+
+:where(h5.heading) {
+  font-size: var(--text-sm);
+}
+
+:where(h6.heading) {
+  font-size: var(--text-xs);
+}
+
+/* Placeholder: a least height, so a long label grows the box instead of spilling out */
+:where(.placeholder) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+:where(.placeholder[data-height="xs"]) {
+  min-height: calc(var(--space-8) * 2);
+}
+
+:where(.placeholder[data-height="sm"]) {
+  min-height: calc(var(--space-8) * 3);
+}
+
+:where(.placeholder[data-height="md"]) {
+  min-height: calc(var(--space-8) * 4);
+}
+
+:where(.placeholder[data-height="lg"]) {
+  min-height: calc(var(--space-8) * 5);
+}
+
+:where(.placeholder[data-height="xl"]) {
+  min-height: calc(var(--space-8) * 6);
+}
