@@ -30,6 +30,9 @@ __pycache__/
 /.pi/runtime/
 /.playwright-mcp/
 
+# two-chat prototype: session ids and turn timings
+/prototypes/two-chat/.state/
+
 # next.js and test output
 .next/
 next-env.d.ts

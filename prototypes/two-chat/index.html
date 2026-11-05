@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Two-chat prototype</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f4f1;
+        --panel: #ffffff;
+        --text: #1c1c1a;
+        --muted: #686862;
+        --line: #d9d9d3;
+        --accent: #2453c7;
+        --user: #e9eefb;
+        --warn-text: #6b4600;
+        --warn-bg: #fff1cc;
+        --word-explicit: #1d6b3a;
+        --word-open: #7a3fb8;
+        font: 14px/1.45 system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #151514;
+          --panel: #1e1e1c;
+          --text: #e7e7e2;
+          --muted: #9b9b94;
+          --line: #363632;
+          --accent: #8eaeff;
+          --user: #232a3d;
+          --warn-text: #ffd47a;
+          --warn-bg: #3b2f12;
+          --word-explicit: #7fd69e;
+          --word-open: #cfa6ff;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0.25rem 0.7rem;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--panel);
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        font: inherit;
+        color: inherit;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0.45rem 0.55rem;
+      }
+      .app {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(380px, 36rem);
+        height: 100vh;
+      }
+      .bar {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+        min-height: 2.6rem;
+        padding: 0.35rem 0.75rem;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar h2 {
+        margin: 0;
+        font-size: 14px;
+      }
+      .bar .grow {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--muted);
+      }
+      .preview {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        border-right: 1px solid var(--line);
+      }
+      .preview iframe {
+        flex: 1;
+        width: 100%;
+        border: 0;
+        background: #fff;
+      }
+      .warn {
+        padding: 0.4rem 0.75rem;
+        background: var(--warn-bg);
+        color: var(--warn-text);
+        font-size: 13px;
+      }
+      .side {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) minmax(0, 1.25fr);
+        min-height: 0;
+      }
+      .pane {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        background: var(--panel);
+      }
+      .pane + .pane {
+        border-top: 2px solid var(--line);
+      }
+      .status {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .badge {
+        border-radius: 999px;
+        padding: 0 0.5rem;
+        background: var(--accent);
+        color: var(--panel);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .log {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .user {
+        align-self: flex-end;
+        max-width: 92%;
+        padding: 0.4rem 0.6rem;
+        background: var(--user);
+        border-radius: 8px;
+      }
+      .text {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .tag {
+        margin-left: 0.4rem;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .reply {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .tool {
+        color: var(--muted);
+        font: 12px/1.4 ui-monospace, monospace;
+        overflow-wrap: anywhere;
+      }
+      .tool::before {
+        content: "· ";
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .word {
+        align-self: flex-start;
+        padding: 0 0.45rem;
+        border: 1px solid currentColor;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .word[data-word="explicit"] {
+        color: var(--word-explicit);
+      }
+      .word[data-word="open"] {
+        color: var(--word-open);
+      }
+      .note {
+        color: var(--muted);
+        font-size: 12px;
+        font-style: italic;
+      }
+      .to-design {
+        margin-right: 0.4rem;
+        padding: 0 0.45rem;
+        font-size: 12px;
+      }
+      .composer {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding: 0.6rem 0.75rem;
+        border-top: 1px solid var(--line);
+      }
+      .composer .row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      .composer .hint {
+        flex: 1;
+        color: var(--muted);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <section class="preview" aria-label="Preview">
+        <div class="bar">
+          <h2>Preview</h2>
+          <span class="grow" id="preview-url">starting…</span>
+          <button type="button" id="reload">Reload</button>
+        </div>
+        <div class="warn" id="preview-warning" hidden></div>
+        <iframe id="frame" title="Preview"></iframe>
+      </section>
+      <div class="side">
+        <section class="pane" id="design" aria-label="Design chat">
+          <div class="bar">
+            <h2>Design</h2>
+            <span class="grow status"></span>
+            <button type="button" class="stop" disabled>Stop</button>
+          </div>
+          <div class="log" aria-live="polite"></div>
+          <form class="composer">
+            <textarea rows="3" placeholder="A change to the screen. Alt-click the preview to pick an element, Shift+Alt to add one."></textarea>
+            <div class="row">
+              <span class="hint">Enter sends, Shift+Enter for a new line</span>
+              <button type="submit" class="primary">Send</button>
+            </div>
+          </form>
+        </section>
+        <section class="pane" id="grill" aria-label="Grill">
+          <div class="bar">
+            <h2>Grill</h2>
+            <span class="badge" hidden></span>
+            <span class="grow status"></span>
+            <button type="button" class="stop" disabled>Stop</button>
+          </div>
+          <div class="log" aria-live="polite"></div>
+          <form class="composer">
+            <textarea rows="6" placeholder="Talk the feature through. New design log lines go with your next message."></textarea>
+            <div class="row">
+              <span class="hint">Ctrl/Cmd+Enter sends</span>
+              <button type="submit" class="primary">Send</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+    <script>
+      const PICK_MESSAGE_TYPE = 'design-kit:pick'
+      const DESIGN_REQUEST = /^\s*→ design: (.+)$/
+      const frame = document.getElementById('frame')
+      let config = null
+
+      const panes = {}
+      for (const name of ['design', 'grill']) {
+        const root = document.getElementById(name)
+        panes[name] = {
+          name,
+          log: root.querySelector('.log'),
+          input: root.querySelector('textarea'),
+          status: root.querySelector('.status'),
+          stop: root.querySelector('.stop'),
+          form: root.querySelector('form'),
+          badge: root.querySelector('.badge'),
+          current: null,
+        }
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag)
+        if (className) {
+          node.className = className
+        }
+        if (text !== undefined) {
+          node.textContent = text
+        }
+        return node
+      }
+
+      /** Appends to a pane's log, keeping it scrolled to the end if it was there. */
+      function add(pane, node, parent = pane.log) {
+        const log = pane.log
+        const atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 40
+        parent.append(node)
+        if (atEnd) {
+          log.scrollTop = log.scrollHeight
+        }
+        return node
+      }
+
+      function rerender(pane, fn) {
+        const log = pane.log
+        const atEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 40
+        fn()
+        if (atEnd) {
+          log.scrollTop = log.scrollHeight
+        }
+      }
+
+      // ---------- grill → design ----------
+
+      function toDesign(request) {
+        const input = panes.design.input
+        input.value = input.value.trim() ? `${input.value.trimEnd()}\n${request}` : request
+        input.focus()
+      }
+
+      /** A text segment. In the grill, each `→ design: ` line gets a button. */
+      function renderText(pane, segment) {
+        if (pane.name !== 'grill') {
+          segment.textContent = segment.raw
+          return
+        }
+        segment.replaceChildren()
+        segment.raw.split('\n').forEach((line, index) => {
+          if (index > 0) {
+            segment.append('\n')
+          }
+          const request = line.match(DESIGN_REQUEST)?.[1]?.trim()
+          if (request) {
+            const button = el('button', 'to-design', 'Copy to design')
+            button.type = 'button'
+            button.title = request
+            button.addEventListener('click', () => toDesign(request))
+            segment.append(button)
+          }
+          segment.append(line)
+        })
+      }
+
+      // ---------- events from the server ----------
+
+      function setWord(reply, word) {
+        reply.word.hidden = false
+        reply.word.textContent = word
+        reply.word.dataset.word = word
+      }
+
+      function seconds(value) {
+        return value === null || value === undefined ? '–' : `${value.toFixed(1)} s`
+      }
+
+      const handlers = {
+        config(event) {
+          config = event
+          document.title = `Two-chat · ${event.slug}`
+          for (const pane of Object.values(panes)) {
+            pane.log.replaceChildren()
+            pane.current = null
+          }
+        },
+        preview(event) {
+          document.getElementById('preview-url').textContent = event.ready
+            ? event.url
+            : `waiting for ${event.url}…`
+          const warning = document.getElementById('preview-warning')
+          warning.hidden = !event.warning
+          warning.textContent = event.warning ?? ''
+          if (event.ready && frame.getAttribute('src') !== event.url) {
+            frame.src = event.url
+          }
+        },
+        status(pane, event) {
+          pane.status.textContent = event.queued
+            ? `${event.status} · ${event.queued} queued`
+            : event.status
+          pane.stop.disabled = !['working', 'priming'].includes(event.status)
+        },
+        note(pane, event) {
+          add(pane, el('div', 'note', event.text))
+        },
+        user(pane, event) {
+          const message = el('div', 'user')
+          message.dataset.id = event.id
+          message.append(el('span', 'text', event.text), el('span', 'tag queued', 'queued'))
+          add(pane, message)
+        },
+        turn(pane, event) {
+          const message = pane.log.querySelector(`.user[data-id="${event.id}"]`)
+          message?.querySelector('.queued')?.remove()
+          if (message && event.logLines) {
+            message.append(el('span', 'tag', `+ ${event.logLines} design log lines`))
+          }
+          const reply = el('div', 'reply')
+          reply.dataset.id = event.id
+          if (event.turnKind === 'prime') {
+            reply.append(el('div', 'meta', 'prime'))
+          } else if (event.turnKind === 'rewake') {
+            reply.append(el('div', 'meta', 'woken by a hook'))
+          }
+          reply.word = el('span', 'word')
+          reply.word.hidden = true
+          reply.body = el('div', 'body')
+          reply.foot = el('div', 'meta foot')
+          reply.append(reply.word, reply.body, reply.foot)
+          pane.current = add(pane, reply)
+        },
+        delta(pane, event) {
+          const reply = pane.current
+          if (!reply) {
+            return
+          }
+          rerender(pane, () => {
+            let segment = reply.body.lastElementChild
+            if (!segment?.classList.contains('text')) {
+              segment = el('div', 'text')
+              segment.raw = ''
+              reply.body.append(segment)
+            }
+            segment.raw += event.text
+            renderText(pane, segment)
+          })
+        },
+        tool(pane, event) {
+          if (pane.current) {
+            add(pane, el('div', 'tool', event.line), pane.current.body)
+          }
+        },
+        word(pane, event) {
+          if (pane.current) {
+            setWord(pane.current, event.word)
+          }
+        },
+        end(pane, event) {
+          const reply = pane.current
+          if (!reply) {
+            return
+          }
+          pane.current = null
+          const parts = []
+          if (pane.name === 'design') {
+            setWord(reply, event.word ?? 'no word')
+            parts.push(`first write ${seconds(event.timings.first_write_s)}`)
+          }
+          parts.push(`done ${seconds(event.timings.done_s)}`)
+          if (event.reason !== 'done') {
+            parts.push(event.reason)
+          }
+          if (event.error) {
+            parts.push(event.error)
+          }
+          reply.foot.textContent = parts.join(' · ')
+          reply.dataset.reason = event.reason
+        },
+        log(pane, event) {
+          const count = event.lines.length
+          pane.badge.hidden = count === 0
+          pane.badge.textContent = `${count} new log ${count === 1 ? 'line' : 'lines'}`
+          pane.badge.title = event.lines.join('\n')
+        },
+      }
+
+      function handle(event) {
+        if (event.kind === 'config' || event.kind === 'preview') {
+          handlers[event.kind](event)
+          return
+        }
+        const pane = panes[event.pane]
+        if (pane) {
+          handlers[event.kind]?.(pane, event)
+        } else if (event.kind === 'note') {
+          handlers.note(panes.design, event)
+        }
+      }
+
+      const source = new EventSource('/events')
+      source.onmessage = (message) => handle(JSON.parse(message.data))
+
+      // ---------- sending ----------
+
+      async function post(pane, action, body) {
+        const response = await fetch(`/api/${pane.name}/${action}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body ?? {}),
+        })
+        if (!response.ok) {
+          throw new Error(`${response.status} ${await response.text()}`)
+        }
+      }
+
+      async function send(pane) {
+        const text = pane.input.value.trim()
+        if (!text) {
+          return
+        }
+        pane.input.value = ''
+        try {
+          await post(pane, 'send', { text })
+        } catch (error) {
+          pane.input.value = text
+          add(pane, el('div', 'note', `not sent: ${error.message}`))
+        }
+      }
+
+      for (const pane of Object.values(panes)) {
+        pane.form.addEventListener('submit', (event) => {
+          event.preventDefault()
+          send(pane)
+        })
+        pane.stop.addEventListener('click', () => post(pane, 'stop').catch(() => {}))
+        pane.input.addEventListener('keydown', (event) => {
+          if (event.key !== 'Enter' || event.isComposing) {
+            return
+          }
+          const modifier = event.ctrlKey || event.metaKey
+          const plain = pane.name === 'design' && !event.shiftKey && !event.altKey
+          if (modifier || plain) {
+            event.preventDefault()
+            send(pane)
+          }
+        })
+      }
+
+      document.getElementById('reload').addEventListener('click', () => {
+        if (frame.getAttribute('src')) {
+          frame.src = frame.getAttribute('src')
+        }
+      })
+
+      // ---------- picks from the preview ----------
+
+      /** Slice 5's format: `Picked: <component> (<file:line>)`, its owner, then its text as JSON. */
+      function pickLine(pick) {
+        let line = `Picked: ${pick.component} (${pick.src})`
+        if (pick.owner?.src) {
+          line += ` in ${pick.owner.component} (${pick.owner.src})`
+        }
+        if (pick.text) {
+          line += ` ${JSON.stringify(pick.text)}`
+        }
+        return line
+      }
+
+      /**
+       * Picks sit below the request, one line each. Alt-click replaces the composer's picks;
+       * Shift+Alt-click adds one. The caret goes back to the end of the request.
+       */
+      function addPick(pick) {
+        const input = panes.design.input
+        const lines = input.value.split('\n')
+        const picks = pick.add ? lines.filter((line) => line.startsWith('Picked: ')) : []
+        const text = lines
+          .filter((line) => !line.startsWith('Picked: '))
+          .join('\n')
+          .trim()
+        input.value = `${text}\n\n${[...picks, pickLine(pick)].join('\n')}`
+        input.focus()
+        input.setSelectionRange(text.length, text.length)
+      }
+
+      window.addEventListener('message', (event) => {
+        const pick = event.data
+        if (
+          !config ||
+          event.source !== frame.contentWindow ||
+          event.origin !== config.previewOrigin ||
+          pick?.type !== PICK_MESSAGE_TYPE ||
+          typeof pick.src !== 'string' ||
+          typeof pick.component !== 'string'
+        ) {
+          return
+        }
+        addPick(pick)
+      })
+    </script>
+  </body>
+</html>
