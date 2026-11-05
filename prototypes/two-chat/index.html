@@ -738,7 +738,9 @@
           .join('\n')
           .trim()
         const picked = [...picks, pickLine(pick)].join('\n')
-        input.value = text ? `${text}\n\n${picked}` : picked
+        // An empty request keeps its own first line, so typing straight after a pick can't run
+        // into the Picked: line and break its format.
+        input.value = text ? `${text}\n\n${picked}` : `\n${picked}`
         input.focus()
         input.setSelectionRange(text.length, text.length)
       }

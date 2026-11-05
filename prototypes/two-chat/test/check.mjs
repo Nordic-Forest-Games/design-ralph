@@ -309,7 +309,17 @@ async function main() {
     await until('the pick reaches the empty composer', async () =>
       (await designInput.inputValue()).includes('Picked: ')
     )
-    assert.equal(await designInput.inputValue(), pickLine, 'no blank lines before a lone pick')
+    assert.equal(
+      await designInput.inputValue(),
+      `\n${pickLine}`,
+      'one empty line before a lone pick'
+    )
+    await page.keyboard.type('make it red')
+    assert.equal(
+      await designInput.inputValue(),
+      `make it red\n${pickLine}`,
+      'typing after a lone pick goes on its own line'
+    )
     await designInput.fill('make it red')
     await pickButton.click({ modifiers: ['Alt'] })
     await until('the pick reaches the composer', async () =>
