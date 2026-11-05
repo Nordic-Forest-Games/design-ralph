@@ -57,7 +57,7 @@ This plan measures whether each part works, on Claude and on Pi with GPT-6 Luna.
 | Name | Value |
 |---|---|
 | `REPO` | `/Users/ca_ai/Desktop/Projects/41.DesignRalph/Code2` |
-| `EXP` | `$REPO/TEMPFILES/experiments/exp4` (gitignored) |
+| `EXP` | `$REPO/TEMPFILES/experiments/exp4` (gitignored) during the run; the data now lives in `reference-projects/exp4` |
 | `IN`, `RES`, `SCRIPTS` | `$EXP/inputs`, `$EXP/results`, `$EXP/scripts` |
 | `WTROOT` | `/home/app/exp4-wt` |
 | `START` | The commit `HEAD` points to when the run starts (record it) |
@@ -392,9 +392,10 @@ At API prices, Claude comes to about $60–100 equivalent, mostly E17, E15, the 
 
 _Filled in by the executor._
 
-- Started:
-- Finished:
-- Steps done:
-- Verdicts:
-- Report:
-- Resume from (if stopped early):
+- Started: Nov 5, 2026, 00:54 UTC (paused 01:08, resumed 01:10)
+- Finished: Nov 5, 2026, about 02:45 UTC
+- Steps done: 1–12. E14, E16, E17 (plus an added arm C1), E18, E19, E20 and E15 all ran with their planned rows; every graded experiment has blind grades and a key in `results/grading/`
+- Verdicts: H18 passes; H19 fails (no speed-up, craft up); H20 passes for Opus `low`; H21 passes for Sonnet `low` except the output-token bar; H22 fails on recall (precision 100%); H23 fails on structure (3/4), otherwise passes; H24 passes; H25: Sonnet `low`
+- Report: `experiments-4-sonnet-sketches-in-6s.md`
+- Data: `reference-projects/exp4/` (moved from `$EXP` after the run)
+- Resume from (if stopped early): n/a

@@ -1,6 +1,6 @@
 # Experiment 1: the effort fix is the speed-up
 
-Nov 4, 2026. Feature 001's three wireframe boxes, rebuilt 27 times from the same starting code and the same locked decisions, changing one thing at a time. Plan: `AI-Info/research/front-end-speed-up/experiments/experiments-1.md`. Raw data: `TEMPFILES/experiments/exp1/` (`results/runs.jsonl`, `results/analysis.md`, `results/grading/`, one folder per run with its transcript, diff, checks and screenshot; the step log is `LOG.md`).
+Nov 4, 2026. Feature 001's three wireframe boxes, rebuilt 27 times from the same starting code and the same locked decisions, changing one thing at a time. Plan: `AI-Info/research/front-end-speed-up/experiments/experiments-1.md`. Raw data: `reference-projects/exp1/` (`results/runs.jsonl`, `results/analysis.md`, `results/grading/`, one folder per run with its transcript, diff, checks and screenshot; the step log is `LOG.md`).
 
 ## Answer
 

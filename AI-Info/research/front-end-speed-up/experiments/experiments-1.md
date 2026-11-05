@@ -32,7 +32,7 @@ Check these exist before anything else. If one is missing, regenerate it as desc
   | `refs/experiments/001/composer-end` | `3232558` | Composer built |
   | `refs/experiments/001/pre-feature`, `feature-final` | `1dd297b`, `1bd16b1` | Before and after the whole feature |
 
-- **Frozen inputs** in `TEMPFILES/experiments/exp1/inputs/`:
+- **Frozen inputs** in `TEMPFILES/experiments/exp1/inputs/` (now `reference-projects/exp1/inputs/`):
   - `briefs/original-{pane,transcript,composer}.md`: the three builders' briefs exactly as 001's chat sent them.
   - `decisions-{pane,transcript,composer}-start.md`: the decision log exactly as it was at each builder's launch (D1–D22, D1–D38, D1–D54). The commits lag the log: D31–D38 and D41–D54 were appended after the last commit and before the launch, so these files are the commit's log plus the appends replayed from the main transcript (`*-decision-appends.md`).
   - `original-transcripts/`: the three original builder transcripts (`afa2e4` pane, `a81cd4` transcript, `ad9123` composer) with their `.meta.json`, copied because Claude Code deletes old transcripts.
@@ -54,7 +54,7 @@ The three ran serially from 03:17:42 to 03:45:55: 28.2 min. Your measurement scr
 | Name | Value |
 |---|---|
 | `REPO` | `/Users/ca_ai/Desktop/Projects/41.DesignRalph/Code0` |
-| `EXP` | `$REPO/TEMPFILES/experiments/exp1` (gitignored) |
+| `EXP` | `$REPO/TEMPFILES/experiments/exp1` (gitignored) during the run; the data now lives in `reference-projects/exp1` |
 | `IN`, `RES`, `SCRIPTS` | `$EXP/inputs`, `$EXP/results`, `$EXP/scripts` |
 | `WTROOT` | `/home/app/exp1-wt` |
 | `REPORT` | `$REPO/AI-Info/research/front-end-speed-up/experiments/experiment-1-<slug>.md`, where `<slug>` is 2–4 kebab-case words naming the headline finding, chosen at write-up (e.g. `experiment-1-context-pack-halves-reads.md`; `experiment-1-partial.md` if it stopped early) |
@@ -288,4 +288,5 @@ _Filled in by the executor._
 - Batches done: all. Experiment 1 A1, B1, C1, C2, B2, A2 (18 runs); experiment 2 two reps (6 builders); variant D (3 runs); 4 blind graders. No contaminated runs, timeouts or skips
 - Verdicts: H1 passes on speed (wall −70% to −80%, thinking −86% to −97%), but one A pane run failed typecheck · H2 fails · H3 fails (reading cut 62–74%, wall barely) · H4 passes (2.82 and 4.02 min ≤ 4.26; formatters crossed ownership) · H5 report: Opus 2× slower, 3× dearer, craft 4 vs 3
 - Report: `AI-Info/research/front-end-speed-up/experiments/experiment-1-effort-fix-dominates.md`
+- Data: `reference-projects/exp1/` (moved from `$EXP` after the run)
 - Resume from (if stopped early): not needed

@@ -6,6 +6,8 @@ Start with `00-synthesis.md`, then `10-lovable-parity.md`.
 
 Experiments 3 (Nov 4, 2026) found that a warm main agent editing directly shows a small fix in 3.7 s, while routing it through a Pi + Luna quick-fix lane takes 12.5 s.
 
+Experiments 4 (Nov 5, 2026) found that a warm Sonnet `low` design-chat editor sketches an open request in 5.8 s with nothing built uninvited, and that its explicit/open sort never builds an open request in full.
+
 ## Files
 
 | File | Holds |
@@ -30,6 +32,7 @@ Experiments 3 (Nov 4, 2026) found that a warm main agent editing directly shows 
 | `experiments/experiment-1-effort-fix-dominates.md` | Experiment 1, measured: 001's boxes rebuilt at `medium` with the original brief, quoted decisions and a full context pack, three boxes in parallel, and Opus. Verdicts H1–H5, blind grades, a whole-feature estimate |
 | `experiments/experiments-2-main-agent-edits-in-3s.md` | Experiment 2, measured: a warm Opus `low` main agent with an edit contract and async check hook puts small edits on screen in 2.8 s (today's builder path: 26.5 s); the floor, new boxes, no-model write-back, and what to change |
 | `experiments/experiments-3-direct-edits-win.md` | Experiments 3: a Pi + GPT-6 Luna quick-fix lane (startup, context handed in, resolvers, turn shape, thinking level) against the warm main agent editing directly |
+| `experiments/experiments-4-sonnet-sketches-in-6s.md` | Experiments 4, measured: sketch-first with a warm design-chat editor (Opus `low`, Sonnet `low`, Luna via Pi), the explicit/open sort, ghosts, background polish per box, the design log, layout primitives and the design-kit floor; verdicts H18–H25 and the design verdict table |
 | `data/` | The analysis scripts (`*.py`) and their raw output (`*.txt`, `*.json`) the numbers come from; `usage.py` and `cost.py` give `13`'s token and cost figures |
 
 ## Sources
@@ -40,7 +43,8 @@ Experiments 3 (Nov 4, 2026) found that a warm main agent editing directly shows 
 - Lovable-parity research: the report `TEMPFILES/research/reports/Lovable parity with Ralph backend.md` (copied as `10`) and its notes in `TEMPFILES/research/research_notes/Lovable parity with Ralph backend/` (copied as `11`–`16`).
 - The effort check: session `34faf7d5`'s subagent transcripts (the probe builder), the container's PID 1 environment, `docker_setup/setup-shell.sh`, `.pi/settings.json`, `bootstrap/ralph-loop.sh` and `/home/app/.claude/settings.json`.
 - Web sources are linked inline in `05`–`07` and `10`–`16`.
-- Experiment 1: the plan `AI-Info/research/front-end-speed-up/experiments/experiments-1.md`; pinned commits `refs/experiments/001/*`; frozen inputs, scripts, per-run transcripts, diffs, checks, screenshots, grades and `LOG.md` in `TEMPFILES/experiments/exp1/`; builder transcripts of session `d13cdc21` in `~/.claude/projects/-Users-ca-ai-Desktop-Projects-41-DesignRalph-Code0/d13cdc21-2c20-4ecf-814a-3f88c2699c5c/subagents/`.
+- Experiments 4: the plan `experiments/experiments-4.md`; all data (inputs, scripts, per-run results, blind grades and keys, base-commit patches, `LOG.md`) in `reference-projects/exp4/`, moved from `TEMPFILES/experiments/exp4/`; its `README.md` maps the folder.
+- Experiment 1: the plan `AI-Info/research/front-end-speed-up/experiments/experiments-1.md`; pinned commits `refs/experiments/001/*`; frozen inputs, scripts, per-run transcripts, diffs, checks, screenshots, grades and `LOG.md` in `reference-projects/exp1/`; builder transcripts of session `d13cdc21` in `~/.claude/projects/-Users-ca-ai-Desktop-Projects-41-DesignRalph-Code0/d13cdc21-2c20-4ecf-814a-3f88c2699c5c/subagents/`.
 
 ## Keeping this README current
 

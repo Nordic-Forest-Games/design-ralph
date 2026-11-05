@@ -53,7 +53,7 @@ The targets that define a fast quick fix:
 | Name | Value |
 |---|---|
 | `REPO` | `/Users/ca_ai/Desktop/Projects/41.DesignRalph/Code2` |
-| `EXP` | `$REPO/TEMPFILES/experiments/exp3` (gitignored) |
+| `EXP` | `$REPO/TEMPFILES/experiments/exp3` (gitignored) during the run; the data now lives in `reference-projects/exp3` |
 | `IN`, `RES`, `SCRIPTS` | `$EXP/inputs`, `$EXP/results`, `$EXP/scripts` |
 | `WTROOT` | `/home/app/exp3-wt` |
 | `START` | The commit `HEAD` points to when the run starts (record it). It holds feature 001's finished chat screen |
@@ -338,4 +338,5 @@ _Filled in by the executor._
 - Steps done: all (1–11). L-min was dropped from E12: Luna has no `minimal` level, and `--thinking minimal` runs as `low`
 - Verdicts: H12 unclear (startup < 5% of a fix; P* = P4) · H13 passes (15.0 → 4.7 s) · H14 passes (RD 24/24 in ~4 ms; R* = RD) · H15 fails the gate (S-blocks 3.5 s but −1.7 items; S* = S-tool) · H16 Luna `off` (Q*) · H17 fails (MD 3.7 s vs MQ 12.5 s vs MQa 10.5 s)
 - Report: `AI-Info/research/front-end-speed-up/experiments/experiments-3-direct-edits-win.md`
+- Data: `reference-projects/exp3/` (moved from `$EXP` after the run)
 - Resume from (if stopped early): n/a

@@ -1,6 +1,6 @@
 # Experiments 2: a warm main agent puts small edits on screen in about 3 seconds
 
-Nov 4, 2026 · run by an agent alone at `c77f598`, on one VM (16 cores, 14 GB). Plan: `AI-Info/research/front-end-speed-up/experiments/experiments-2.md`. Raw data: `TEMPFILES/experiments/exp2/results/` (`runs.jsonl`, one folder per run, `analysis.md`), step log: `TEMPFILES/experiments/exp2/LOG.md`.
+Nov 4, 2026 · run by an agent alone at `c77f598`, on one VM (16 cores, 14 GB). Plan: `AI-Info/research/front-end-speed-up/experiments/experiments-2.md`. Raw data: `reference-projects/exp2/results/` (`runs.jsonl`, one folder per run, `analysis.md`), step log: `reference-projects/exp2/LOG.md`.
 
 ## Answer
 

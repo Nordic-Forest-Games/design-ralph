@@ -35,7 +35,7 @@ The targets that define "near-instant" for this plan:
 | Name | Value |
 |---|---|
 | `REPO` | `/Users/ca_ai/Desktop/Projects/41.DesignRalph/Code1` |
-| `EXP` | `$REPO/TEMPFILES/experiments/exp2` (gitignored) |
+| `EXP` | `$REPO/TEMPFILES/experiments/exp2` (gitignored) during the run; the data now lives in `reference-projects/exp2` |
 | `IN`, `RES`, `SCRIPTS` | `$EXP/inputs`, `$EXP/results`, `$EXP/scripts` |
 | `WTROOT` | `/home/app/exp2-wt` |
 | `START` | The commit `HEAD` points to when the run starts (record it). It holds feature 001's finished chat screen |
@@ -333,4 +333,5 @@ _Filled in by the executor._
 - Steps done: 1–10, all experiments (E3 + E3b, E4 96 edits, E5 64 edits, E6 12 boxes + blind grading, E7 50 write-backs)
 - Verdicts: H6 passed · H7 passed · H8 every direct lane meets the targets (Opus low fastest, Haiku cheapest) · H9 passed for contract + hook (contract alone: faster, one more failure) · H10 failed · H11 passed
 - Report: `AI-Info/research/front-end-speed-up/experiments/experiments-2-main-agent-edits-in-3s.md`
+- Data: `reference-projects/exp2/` (moved from `$EXP` after the run)
 - Resume from (if stopped early): –
