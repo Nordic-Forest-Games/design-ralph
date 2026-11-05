@@ -14,7 +14,7 @@ Update the row when an item starts, and add its commit when it lands.
 | 2 | Stub refresh | done | c1073e3 |
 | 3 | Layout primitives | done | 58cd3a5 |
 | 4 | Pick carries text and owner | in progress | |
-| 5 | No-model text and token edits | todo | |
+| 5 | No-model text and token edits | done | 7b81e24, 9720ccd |
 | 6 | Overlay launcher off the Send button | todo | |
 | 7 | Biome on every Edit and Write | in progress | |
 
@@ -132,9 +132,17 @@ Experiment 2's code and inputs are in `reference-projects/exp2/` (`e3b/`, `resul
 **Where.** The kit; the `edit` and `token` routes in both apps.
 
 **Done when**
-- [ ] A unit test runs `reference-projects/exp2/inputs/e7-corpus.json`: 0 wrong writes, at least 17 of 40 correct after 5a, and the 5 prop-text items correct after 5b. Replace items that no longer fit the screen, and say why
-- [ ] A browser check: edit a text in place, and it shows with no reload
-- [ ] Both routes answer 404 outside design mode
+- [x] A unit test runs `reference-projects/exp2/inputs/e7-corpus.json`: 0 wrong writes, at least 17 of 40 correct after 5a, and the 5 prop-text items correct after 5b. Replace items that no longer fit the screen, and say why
+- [x] A browser check: edit a text in place, and it shows with no reload
+- [x] Both routes answer 404 outside design mode
+
+**Found.**
+- **The corpus: 22 of 40 correct, 18 refused, 0 wrong.** That is 3 literal, 14 stub and 5 prop-text items. All 40 items still show on the 001 route, so none was replaced. Their stamps were collected again on `1c574de` (`test/fixtures/e7-corpus.json`), and the test runs on a frozen copy of the files they touch (`e7-app.json`).
+- **`data-src` has no column.** The line and the text are enough to find the element, and two equal texts on one line are refused. So the pick format and D104 stay as they are, and nothing clashes with item 4.
+- **The token route edits `:root` only**, because K4's sketch theme declares the colour tokens again under `[data-fidelity="sketch"]`.
+- **5b finds the call site through the owner.** The overlay sends the owner's owner from React's fibers (`edit-client.ts`), and the call site must sit in that component. The picked element's stamped ancestors tell two equal call sites apart, like the two "Send answer" buttons in `question-card.tsx`. Once item 4 lands, its `owner` can replace this fiber lookup.
+- **5c, as settled with the founder:** Alt-double-click a text to edit it in an input laid over it. The panel's Tokens group lists the picked element's tokens first (the `var()` its own rules read), then every `:root` token.
+- **Timings:** a call-site edit answers in about 60 ms warm and 400 ms on the first call, which loads Babel. A token edit answers in about 90 ms.
 
 ## 6. Overlay launcher off the Send button
 
