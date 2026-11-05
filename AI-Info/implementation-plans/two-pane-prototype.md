@@ -10,12 +10,12 @@ Update the row when an item starts, and add its commit when it lands.
 
 | # | Item | Status | Commit |
 |---|---|---|---|
-| 1 | Kit: `Sketch`, `Ghost` and the ghost route | todo | |
-| 2 | Editor role and the design log format | todo | |
-| 3 | Async check hook | todo | |
-| 4 | Grill role | todo | |
-| 5 | The page | todo | |
-| 6 | Verified end to end | todo | |
+| 1 | Kit: `Sketch`, `Ghost` and the ghost route | done | 5150c64 |
+| 2 | Editor role and the design log format | done | e9c89ec |
+| 3 | Async check hook | done | 8097b48 |
+| 4 | Grill role | done | 1702f50 |
+| 5 | The page | done | c7c1e9f |
+| 6 | Verified end to end | in progress | |
 
 ## Sources
 
@@ -66,10 +66,12 @@ Items 2–5 run in parallel, so these names are fixed here. Change one only by u
 Main already has K1 (stub refresh), K2 (error-boundary reset) and K3 (the layout primitives). Take nothing of those from the patch.
 
 **Done when**
-- [ ] A browser check: a `Button` inside a `Sketch` computes grey colours; outside it, unchanged
-- [ ] A browser check: Accept on a `Ghost` appends one log line and changes no file under `src/`; Dismiss hides it and appends its line
-- [ ] Unit tests for the route: 404 outside design mode, 400 on a bad body, `DESIGN_KIT_FEATURE` wins over the body
-- [ ] `pnpm --filter @harness/design-kit test`, the kit's e2e and `packages/ui`'s lint and typecheck pass
+- [x] A browser check: a `Button` inside a `Sketch` computes grey colours; outside it, unchanged
+- [x] A browser check: Accept on a `Ghost` appends one log line and changes no file under `src/`; Dismiss hides it and appends its line
+- [x] Unit tests for the route: 404 outside design mode, 400 on a bad body, `DESIGN_KIT_FEATURE` wins over the body
+- [x] `pnpm --filter @harness/design-kit test`, the kit's e2e and `packages/ui`'s lint and typecheck pass
+
+**Found.** The route answers 404 when `docs/features/<feature>/` doesn't exist, and appends to a missing log without a header, since the editor writes the header. `Ghost` sends a feature from the URL only on `/p/<project>/<feature>`, so elsewhere it needs `DESIGN_KIT_FEATURE`. A Base UI popup portalled to `body` opens outside the `Sketch`, so it isn't grey.
 
 ## 2. Editor role and the design log format
 
@@ -86,7 +88,9 @@ Main already has K1 (stub refresh), K2 (error-boundary reset) and K3 (the layout
 - `references/design-log.md`: the format, as *Interfaces* says.
 
 **Done when**
-- [ ] Both files exist, and the contract's changes from Experiment 4 are each one sentence with its reason
+- [x] Both files exist, and the contract's changes from Experiment 4 are each one sentence with its reason
+
+**Found.** The contract sits under its own `## Contract` heading. The first message is the filled prime block, a blank line, then the contract. A "keep it" is answered `explicit` and logged `confirmed`, so the page sees only two words. The contract grew from 289 to 384 words; Experiment 4 put about 1 s of an explicit edit down to its length, so watch the explicit timings in round 1.
 
 ## 3. Async check hook
 
@@ -98,7 +102,9 @@ Main already has K1 (stub refresh), K2 (error-boundary reset) and K3 (the layout
 - Silent on success. On failure, prints what failed to stderr and exits 2.
 
 **Done when**
-- [ ] A test of the script: without `DESIGN_EDITOR` it exits 0 without running anything; with it, a type error exits 2 with the error on stderr; an unreachable URL exits 2
+- [x] A test of the script: without `DESIGN_EDITOR` it exits 0 without running anything; with it, a type error exits 2 with the error on stderr; an unreachable URL exits 2
+
+**Found.** It checks only writes to `.ts`, `.tsx`, `.css` and `.json` under `packages/ui/`, so a design log line doesn't start a second typecheck. Only no response or a 5xx fails the fetch, and it skips the fetch when `DESIGN_EDITOR_URL` is unset. The test (`bootstrap/test_hooks.py`, `DesignEditorCheckTest`) runs against a tiny `packages/ui` in a temp folder.
 
 ## 4. Grill role
 
@@ -115,7 +121,9 @@ Main already has K1 (stub refresh), K2 (error-boundary reset) and K3 (the layout
 - Stages 2–4 run as today.
 
 **Done when**
-- [ ] `two-chat.md` exists, and `SKILL.md`'s pointer is one line
+- [x] `two-chat.md` exists, and `SKILL.md`'s pointer is one line
+
+**Found.** Every step where `SKILL.md` would brief a builder (1b, 1c, the tweak bake, a backend answer that changes the UI) becomes a `→ design:` line. `--autostash` applies to every `git pull --rebase` in two-chat mode. The grill never writes the design log.
 
 ## 5. The page
 
@@ -142,8 +150,16 @@ Main already has K1 (stub refresh), K2 (error-boundary reset) and K3 (the layout
   - Each `→ design:` line gets a button that copies it into the design composer.
 
 **Done when**
-- [ ] `node --check` passes and Biome is clean on the folder
-- [ ] With fake engines (a script that answers stream-json), a browser check: the iframe loads, a design message streams back with its word and timings, a queued message waits for the turn, Stop interrupts, and a grill message carries the new log lines
+- [x] `node --check` passes and Biome is clean on the folder
+- [x] With fake engines (a script that answers stream-json), a browser check: the iframe loads, a design message streams back with its word and timings, a queued message waits for the turn, Stop interrupts, and a grill message carries the new log lines
+
+**Found.** Run its check with `node prototypes/two-chat/test/check.mjs` (about 25 s, fake engines, a static stand-in for the preview). The page must be opened on `localhost`, because picks are posted to that origin only. Beyond the plan:
+- POSTs are taken only from a local host and the same origin, since both chats run with `--dangerously-skip-permissions`.
+- An editor whose prime reply isn't `ready` counts as unprimed, and its session id is saved only after a good prime. A resumed session that dies before any output is started fresh once, primed, and sent the lost message again.
+- A control request from the engine gets an error reply, so a turn can't hang on a question.
+- A turn the check hook starts shows as "woken by a hook".
+- Stop closes the turn after 15 s if no result comes.
+- Replies live in memory only: after a restart the sessions resume, but the panes start empty.
 
 ## 6. Verified end to end
 
