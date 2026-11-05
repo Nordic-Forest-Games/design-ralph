@@ -89,3 +89,39 @@
   --z-dialog: 60;
   --z-toast: 70;
 }
+
+/*
+ * The sketch theme. Inside a <Sketch> box (data-fidelity="sketch") every colour is a grey and
+ * depth and shape are flat, so the primitives and components/ui render as a sketch with no change
+ * to them. A sketch shows the idea; polish brings the real look back.
+ */
+[data-fidelity="sketch"] {
+  --color-bg: light-dark(oklch(98% 0 0), oklch(17% 0 0));
+  --color-surface: light-dark(oklch(99% 0 0), oklch(20% 0 0));
+  --color-surface-sunken: light-dark(oklch(95% 0 0), oklch(15% 0 0));
+  --color-surface-raised: light-dark(oklch(99% 0 0), oklch(23% 0 0));
+  --color-surface-hover: light-dark(oklch(94% 0 0), oklch(26% 0 0));
+  --color-text: light-dark(oklch(30% 0 0), oklch(90% 0 0));
+  --color-text-muted: light-dark(oklch(52% 0 0), oklch(68% 0 0));
+  --color-text-subtle: light-dark(oklch(62% 0 0), oklch(58% 0 0));
+  --color-border: light-dark(oklch(85% 0 0), oklch(35% 0 0));
+  --color-border-strong: light-dark(oklch(72% 0 0), oklch(45% 0 0));
+  --color-accent: light-dark(oklch(45% 0 0), oklch(75% 0 0));
+  --color-accent-hover: light-dark(oklch(38% 0 0), oklch(82% 0 0));
+  --color-accent-text: light-dark(oklch(100% 0 0), oklch(15% 0 0));
+  --color-accent-soft: light-dark(oklch(92% 0 0), oklch(28% 0 0));
+  --color-danger: light-dark(oklch(45% 0 0), oklch(75% 0 0));
+  --color-danger-soft: light-dark(oklch(92% 0 0), oklch(28% 0 0));
+  --color-on-danger: light-dark(oklch(100% 0 0), oklch(15% 0 0));
+  --color-success: light-dark(oklch(45% 0 0), oklch(75% 0 0));
+  --color-success-soft: light-dark(oklch(92% 0 0), oklch(28% 0 0));
+  --color-warning: light-dark(oklch(45% 0 0), oklch(75% 0 0));
+  --color-warning-soft: light-dark(oklch(92% 0 0), oklch(28% 0 0));
+  --color-focus: light-dark(oklch(45% 0 0), oklch(75% 0 0));
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}

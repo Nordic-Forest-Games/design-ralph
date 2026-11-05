@@ -13,6 +13,7 @@ import {
   DialogPopup,
   DialogTrigger,
   Field,
+  Ghost,
   Grid,
   Heading,
   Input,
@@ -29,6 +30,7 @@ import {
   Select,
   type SelectItem,
   Skeleton,
+  Sketch,
   Spinner,
   Stack,
   Switch,
@@ -597,6 +599,32 @@ function Gallery() {
             </Text>
           </Placeholder>
         </Grid>
+      </Section>
+      <Section
+        name="Sketch"
+        note="a box at sketch fidelity: everything inside renders grey and flat, with no change to the components"
+      >
+        <Sketch name="gallery-filter">
+          <Stack gap={2}>
+            <Heading level={4}>Filter decisions</Heading>
+            <Row gap={2}>
+              <Button variant="primary">Apply</Button>
+              <Button>Clear</Button>
+              <Badge tone="success">3 match</Badge>
+            </Row>
+          </Stack>
+        </Sketch>
+      </Section>
+
+      <Section
+        name="Ghost"
+        note="a suggestion shown, not built; Accept or Dismiss writes a line to the feature's design log"
+      >
+        <Ghost
+          id="gallery-empty-state"
+          label="Empty state"
+          reason="No decisions yet needs its own message."
+        />
       </Section>
     </main>
   )

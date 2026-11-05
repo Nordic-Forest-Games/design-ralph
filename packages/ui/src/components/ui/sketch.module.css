@@ -1,0 +1,21 @@
+/* Zero specificity, so the caller's class can set the box's size and spacing. */
+:where(.sketch) {
+  position: relative;
+  min-width: 0;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.label {
+  position: absolute;
+  top: calc(-1 * var(--space-2));
+  left: var(--space-2);
+  padding: 0 var(--space-1);
+  background-color: var(--color-surface);
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}

@@ -10,6 +10,7 @@
       "default": "./src/client.ts"
     },
     "./route": "./src/route.ts",
+    "./ghost": "./src/ghost-route.ts",
     "./stub-events": "./src/stub-events.ts",
     "./edit": "./src/edit.ts",
     "./next": {
