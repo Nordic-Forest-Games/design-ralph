@@ -22,7 +22,18 @@ export const OVERLAY_CSS = `
   --stub: #c026d3;
   color: var(--fg);
 }
-.dock { position: fixed; right: 16px; bottom: 16px; z-index: 2147483646; }
+/*
+ * The pill sits at the top centre, in the middle of the app's header: the bottom right is a
+ * composer's Send, the bottom left Next's dev indicator, the bottom centre the toast, and the top
+ * corners the brand and the user menu. The open panel moves to the top right, off centred content
+ * such as a sign-in form. Only the pill or the panel takes clicks, never the box around them.
+ */
+.dock {
+  position: fixed; top: 10px; inset-inline: 0; width: fit-content; margin-inline: auto;
+  z-index: 2147483646; pointer-events: none;
+}
+.dock:has(> .panel) { inset-inline: auto 16px; }
+.dock > * { pointer-events: auto; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
