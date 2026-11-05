@@ -11,6 +11,7 @@ import {
 import { AlertIcon, Button, Textarea } from '@/components/ui'
 import { sendMessageAction, stopTurnAction } from '@/lib/features/composer-actions'
 import { MAX_PICKS, sendMessageLimitError, TOO_MANY_PICKS_ERROR } from '@/lib/features/limits'
+import { samePick } from '@/lib/features/picks'
 import type { FeatureRef, PickedElement } from '@/lib/features/types'
 import { useChatSession } from '../shared/chat-session'
 import { FEATURE_SENTENCE } from '../shared/feature-sentence'
@@ -64,7 +65,7 @@ export function Composer({ feature }: { feature: FeatureRef }) {
       let next: PickedElement[]
       if (!add) {
         next = [picked]
-      } else if (picks.some((pick) => pick.src === src)) {
+      } else if (picks.some((pick) => samePick(pick, picked))) {
         next = picks
       } else {
         next = [...picks, picked]
@@ -122,7 +123,7 @@ export function Composer({ feature }: { feature: FeatureRef }) {
         setText((draft) => (draft.trim() ? `${message}\n${draft}` : message))
         setPicks((draft) => [
           ...sentPicks,
-          ...draft.filter((p) => !sentPicks.some((s) => s.src === p.src)),
+          ...draft.filter((p) => !sentPicks.some((s) => samePick(s, p))),
         ])
         setError(result.error)
       } else {
@@ -177,7 +178,7 @@ export function Composer({ feature }: { feature: FeatureRef }) {
           picks={picks}
           className={styles.picks}
           onRemove={(removed) => {
-            setPicks((current) => current.filter((p) => p.src !== removed.src))
+            setPicks((current) => current.filter((p) => !samePick(p, removed)))
             setLimitError(null)
           }}
         />
