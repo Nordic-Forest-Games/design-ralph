@@ -69,6 +69,14 @@ kbd { padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; }
   position: fixed; left: 50%; bottom: 16px; translate: -50% 0; z-index: 2147483647;
   padding: 6px 12px; border-radius: 6px; background: var(--fg); color: var(--bg);
 }
+.text-edit {
+  position: fixed; z-index: 2147483647; margin: 0; padding: 0 4px;
+  border: 2px solid var(--accent); border-radius: 3px; background: var(--bg); color: var(--fg);
+}
+details { margin-top: 4px; }
+summary { cursor: pointer; color: var(--muted); }
+.filter { width: 100%; margin: 4px 0; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
+.token input[type="text"] { font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
 .hover {
   position: fixed; z-index: 2147483645; pointer-events: none;
   outline: 2px solid var(--accent); outline-offset: 1px;

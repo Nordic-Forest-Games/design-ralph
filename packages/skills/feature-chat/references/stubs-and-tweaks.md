@@ -98,3 +98,7 @@ Bake at the end of stage 1, so main never holds a tweak:
 ## Pointing at an element
 
 In design mode, every DOM element carries `data-src="file:line"`, with the path from the workspace root (`packages/ui/src/app/page.tsx:12`). Holding Alt outlines the element under the pointer, and Alt-click copies its `file:line`. Inside a framed preview, Alt-click also posts it to the parent window as a `design-kit:pick` message (Alt+Shift adds to the selection), which the harness chat shows as chips on the message. The message goes to the origin in the `DESIGN_KIT_PARENT_ORIGIN` environment variable, which the harness sets when it starts the preview's `next dev`, and to the page's own origin when it is unset; a value that isn't an http(s) origin is an error, and a pick never goes to every origin. When the user pastes or sends one, that is the element they mean: start from that line.
+
+## Edits the user makes without you
+
+In design mode the user can change a text or a token straight from the overlay, with no model: Alt-double-click a text to edit it in place, or change a token's value in the panel's Tokens group. The kit writes the change into the source (literal JSX text, text passed into a component at its call site, a stub string that occurs once, or a `:root` declaration in `tokens.css`) and refuses anything else. So a file you read earlier may have changed under you: read it again before you edit it.

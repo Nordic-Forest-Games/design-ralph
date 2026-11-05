@@ -1,7 +1,17 @@
 'use client'
 import { useRouter } from 'next/navigation'
-import { type ReactNode, useCallback, useEffect, useRef, useState, useTransition } from 'react'
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useTransition,
+} from 'react'
 import { createPortal } from 'react-dom'
+import { callSiteOwner, ownText, stampedAncestors } from './edit-client'
+import { EDIT_ROUTE, type EditResult, TOKEN_ROUTE } from './edit-shared'
 import { OVERLAY_CSS, PAGE_CSS } from './overlay-css'
 import { postPick } from './pick'
 import { STUB_STATE_COOKIE, type StubInfo, type StubState, type StubStates } from './stub-states'
@@ -12,9 +22,11 @@ const OPEN_KEY = 'design-kit.open'
 const OUTLINE_KEY = 'design-kit.outline'
 
 /**
- * The design-mode overlay: the tweak panel, stub states, stub outlines, and alt-click to copy an
- * element's `file:line` (and, in a frame, to post it to the parent window). Lives in a shadow
- * root so the app's CSS and the panel's never meet.
+ * The design-mode overlay: the tweak panel, stub states, stub outlines, alt-click to copy an
+ * element's `file:line` (and, in a frame, to post it to the parent window), alt-double-click to
+ * edit a text in place, and the picked element's tokens. Text and token edits are written to the
+ * source with no model, through the edit routes. Lives in a shadow root so the app's CSS and the
+ * panel's never meet.
  */
 export function DesignOverlay({
   stubs,
@@ -30,6 +42,8 @@ export function DesignOverlay({
   const [root, setRoot] = useState<ShadowRoot | null>(null)
   const [hover, setHover] = useState<{ rect: DOMRect; src: string } | null>(null)
   const [toast, setToast] = useState<string | null>(null)
+  const [picked, setPicked] = useState<{ element: Element; src: string } | null>(null)
+  const [editing, setEditing] = useState<Editing | null>(null)
 
   useEffect(() => {
     const host = hostRef.current
@@ -42,7 +56,8 @@ export function DesignOverlay({
     if (!toast) {
       return
     }
-    const timer = setTimeout(() => setToast(null), 1600)
+    // A refusal's reason takes longer to read than "Copied".
+    const timer = setTimeout(() => setToast(null), toast.length > 60 ? 6000 : 1600)
     return () => clearTimeout(timer)
   }, [toast])
 
@@ -71,8 +86,28 @@ export function DesignOverlay({
       }
       event.preventDefault()
       event.stopPropagation()
+      setPicked({ element, src })
       postPick(element, src, event.shiftKey, parentOrigin)
       void copyText(src).then((copied) => setToast(copied ? `Copied ${src}` : src))
+    }
+    const onDoubleClick = (event: MouseEvent) => {
+      if (!event.altKey || inOverlay(event)) {
+        return
+      }
+      const element = sourceOf(event)
+      const src = element?.dataset.src
+      const text = element ? ownText(element) : ''
+      if (!element || !src) {
+        return
+      }
+      event.preventDefault()
+      event.stopPropagation()
+      if (!text) {
+        setToast('This element has no text of its own to edit')
+        return
+      }
+      setHover(null)
+      setEditing({ element, src, text, rect: element.getBoundingClientRect() })
     }
     const onKeyUp = (event: KeyboardEvent) => {
       if (event.key === 'Alt') {
@@ -83,12 +118,14 @@ export function DesignOverlay({
 
     document.addEventListener('mousemove', onMove, true)
     document.addEventListener('click', onClick, true)
+    document.addEventListener('dblclick', onDoubleClick, true)
     document.addEventListener('keyup', onKeyUp, true)
     window.addEventListener('blur', clear)
     window.addEventListener('scroll', clear, true)
     return () => {
       document.removeEventListener('mousemove', onMove, true)
       document.removeEventListener('click', onClick, true)
+      document.removeEventListener('dblclick', onDoubleClick, true)
       document.removeEventListener('keyup', onKeyUp, true)
       window.removeEventListener('blur', clear)
       window.removeEventListener('scroll', clear, true)
@@ -104,7 +141,18 @@ export function DesignOverlay({
           <>
             <style>{OVERLAY_CSS}</style>
             {hover && <HoverBox rect={hover.rect} src={hover.src} />}
-            <Panel stubs={stubs} initialStates={states} />
+            {editing && (
+              <TextEditor
+                editing={editing}
+                onDone={(message) => {
+                  setEditing(null)
+                  if (message) {
+                    setToast(message)
+                  }
+                }}
+              />
+            )}
+            <Panel stubs={stubs} initialStates={states} picked={picked} onMessage={setToast} />
             <output className="toast" aria-live="polite">
               {toast}
             </output>
@@ -126,7 +174,99 @@ function HoverBox({ rect, src }: { rect: DOMRect; src: string }) {
   )
 }
 
-function Panel({ stubs, initialStates }: { stubs: StubInfo[]; initialStates: StubStates }) {
+interface Editing {
+  element: Element
+  src: string
+  text: string
+  rect: DOMRect
+}
+
+async function post(route: string, body: object): Promise<EditResult> {
+  try {
+    const response = await fetch(route, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+    return (await response.json()) as EditResult
+  } catch (error) {
+    return { ok: false, reason: String(error) }
+  }
+}
+
+/**
+ * The text of the element, in an input laid over it. Enter writes it to the source through the
+ * edit route, and the page shows it on the next hot update or stub refresh; Escape or leaving the
+ * input drops it. The page's own DOM is never touched: React owns it.
+ */
+function TextEditor({ editing, onDone }: { editing: Editing; onDone(message?: string): void }) {
+  const ref = useRef<HTMLInputElement>(null)
+  const [saving, setSaving] = useState(false)
+  const style = getComputedStyle(editing.element)
+  useEffect(() => {
+    ref.current?.select()
+  }, [])
+
+  async function save() {
+    const after = ref.current?.value.trim() ?? ''
+    if (!after || after === editing.text) {
+      onDone()
+      return
+    }
+    setSaving(true)
+    const result = await post(EDIT_ROUTE, {
+      src: editing.src,
+      before: editing.text,
+      after,
+      owner: callSiteOwner(editing.element),
+      near: stampedAncestors(editing.element),
+    })
+    onDone(result.ok ? `Saved to ${result.file}` : `Not saved: ${result.reason}`)
+  }
+
+  const { rect } = editing
+  return (
+    <input
+      ref={ref}
+      className="text-edit"
+      aria-label="Edit text"
+      defaultValue={editing.text}
+      disabled={saving}
+      style={{
+        top: rect.top,
+        left: rect.left,
+        width: Math.max(rect.width, 160),
+        height: Math.max(rect.height, 24),
+        font: style.font,
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault()
+          void save()
+        } else if (event.key === 'Escape') {
+          onDone()
+        }
+      }}
+      onBlur={() => {
+        if (!saving) {
+          onDone()
+        }
+      }}
+    />
+  )
+}
+
+function Panel({
+  stubs,
+  initialStates,
+  picked,
+  onMessage,
+}: {
+  stubs: StubInfo[]
+  initialStates: StubStates
+  picked: { element: Element; src: string } | null
+  onMessage(message: string): void
+}) {
   const router = useRouter()
   const tweaks = useTweakPanel()
   const [open, setOpen] = useStoredFlag(OPEN_KEY, false)
@@ -233,9 +373,12 @@ function Panel({ stubs, initialStates }: { stubs: StubInfo[]; initialStates: Stu
           {refreshing && <p className="hint">Reloading data…</p>}
         </Group>
 
+        <Tokens picked={picked} onMessage={onMessage} />
+
         <p className="hint">
           Hold <kbd>Alt</kbd> and click an element to copy its <code>file:line</code>. In the chat's
           preview it also picks the element for your message; add <kbd>Shift</kbd> to pick several.
+          <kbd>Alt</kbd>-double-click a text to edit it.
         </p>
       </section>
     </div>
@@ -391,6 +534,108 @@ function ColorControl({
   )
 }
 
+/**
+ * The page's tokens, each value editable and written to `tokens.css`. After an Alt-click, the
+ * tokens the picked element's own CSS rules use come first.
+ */
+function Tokens({
+  picked,
+  onMessage,
+}: {
+  picked: { element: Element; src: string } | null
+  onMessage(message: string): void
+}) {
+  const [version, setVersion] = useState(0)
+  const [filter, setFilter] = useState('')
+  // biome-ignore lint/correctness/useExhaustiveDependencies: version re-reads the sheets after a save
+  const tokens = useMemo(() => rootTokens(), [version])
+  const used = useMemo(
+    () => (picked ? usedTokens(picked.element).filter((name) => tokens.has(name)) : []),
+    [picked, tokens]
+  )
+  const all = [...tokens.keys()].filter((name) => name.includes(filter.trim()))
+
+  async function save(name: string, value: string) {
+    const result = await post(TOKEN_ROUTE, { name, value })
+    onMessage(result.ok ? `Saved ${name}` : `Not saved: ${result.reason}`)
+    // The stylesheet updates on the next hot update; read the values again after it.
+    setTimeout(() => setVersion((v) => v + 1), 500)
+  }
+
+  const row = (name: string) => (
+    <TokenRow key={`${name}@${version}`} name={name} value={tokens.get(name) ?? ''} onSave={save} />
+  )
+  return (
+    <Group title="Tokens" empty="No tokens on :root.">
+      {tokens.size > 0 && (
+        <>
+          {picked && (
+            <fieldset>
+              <legend title={picked.src}>Picked element</legend>
+              {used.length > 0 ? (
+                used.map(row)
+              ) : (
+                <p className="hint">Its own CSS uses no tokens.</p>
+              )}
+            </fieldset>
+          )}
+          <details>
+            <summary>All tokens ({tokens.size})</summary>
+            <input
+              type="search"
+              className="filter"
+              aria-label="Filter tokens"
+              placeholder="Filter"
+              value={filter}
+              onChange={(event) => setFilter(event.target.value)}
+            />
+            {all.map(row)}
+          </details>
+        </>
+      )}
+    </Group>
+  )
+}
+
+function TokenRow({
+  name,
+  value,
+  onSave,
+}: {
+  name: string
+  value: string
+  onSave(name: string, value: string): void
+}) {
+  // Enter and then leaving the input is one save, not two.
+  const saved = useRef(value)
+  const commit = (input: HTMLInputElement) => {
+    const next = input.value.trim()
+    if (next && next !== saved.current) {
+      saved.current = next
+      onSave(name, next)
+    }
+  }
+  return (
+    <label className="row token">
+      <span title={name}>{name.slice(2)}</span>
+      {name.startsWith('--color-') && (
+        <span className="swatch" style={{ background: `var(${name})` }} />
+      )}
+      <input
+        type="text"
+        defaultValue={value}
+        aria-label={name}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') {
+            commit(event.currentTarget)
+          }
+        }}
+        onBlur={(event) => commit(event.currentTarget)}
+      />
+    </label>
+  )
+}
+
 function StubControl({
   info,
   state,
@@ -429,20 +674,14 @@ function groupBySlug(ids: string[], separator: string): [string, string[]][] {
   return [...groups]
 }
 
-/** Theme colour tokens: every `--color-<name>` declared on `:root`, `:host` or `html`. */
-function themeColorTokens(): string[] {
-  const names = new Set<string>()
+const ROOT_SELECTOR = /(^|,)\s*(:root|:host|html)\s*(,|$)/
+
+/** Calls `visit` on every style rule the page's stylesheets can be read for, inside @media too. */
+function eachStyleRule(visit: (rule: CSSStyleRule) => void) {
   const walk = (rules: CSSRuleList) => {
     for (const rule of Array.from(rules)) {
-      if (
-        rule instanceof CSSStyleRule &&
-        /(^|,)\s*(:root|:host|html)\s*(,|$)/.test(rule.selectorText)
-      ) {
-        for (const property of Array.from(rule.style)) {
-          if (property.startsWith('--color-')) {
-            names.add(property.slice('--color-'.length))
-          }
-        }
+      if (rule instanceof CSSStyleRule) {
+        visit(rule)
       } else if ('cssRules' in rule) {
         walk((rule as CSSGroupingRule).cssRules)
       }
@@ -455,7 +694,49 @@ function themeColorTokens(): string[] {
       // A cross-origin sheet can't be read.
     }
   }
-  return [...names].sort()
+}
+
+/** Every custom property declared on `:root`, `:host` or `html`, with its value as written. */
+function rootTokens(): Map<string, string> {
+  const tokens = new Map<string, string>()
+  eachStyleRule((rule) => {
+    if (ROOT_SELECTOR.test(rule.selectorText)) {
+      for (const property of Array.from(rule.style)) {
+        if (property.startsWith('--')) {
+          tokens.set(property, rule.style.getPropertyValue(property).trim())
+        }
+      }
+    }
+  })
+  return new Map([...tokens].sort(([a], [b]) => a.localeCompare(b)))
+}
+
+/** The tokens the element's own matching rules and inline style read with `var()`, in order. */
+function usedTokens(element: Element): string[] {
+  const names = new Set<string>()
+  const collect = (css: string) => {
+    for (const match of css.matchAll(/var\(\s*(--[\w-]+)/g)) {
+      names.add(match[1] as string)
+    }
+  }
+  eachStyleRule((rule) => {
+    try {
+      if (element.matches(rule.selectorText)) {
+        collect(rule.style.cssText)
+      }
+    } catch {
+      // A selector this browser can't match against, such as a pseudo-element.
+    }
+  })
+  collect((element as HTMLElement).style?.cssText ?? '')
+  return [...names]
+}
+
+/** Theme colour tokens: every `--color-<name>` declared on `:root`, `:host` or `html`. */
+function themeColorTokens(): string[] {
+  return [...rootTokens().keys()]
+    .filter((name) => name.startsWith('--color-'))
+    .map((name) => name.slice('--color-'.length))
 }
 
 function useStoredFlag(key: string, fallback: boolean): [boolean, (value: boolean) => void] {
