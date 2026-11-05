@@ -1,6 +1,6 @@
 # Design editor
 
-The design chat's editor in two-chat mode (`two-chat.md`): a Sonnet `low` process that edits the preview while the feature chat grills in the other pane. The contract is Experiment 4's (`AI-Info/research/front-end-speed-up/experiments/experiments-4-sonnet-sketches-in-6s.md`), measured at 5.8 s to a sketch and 3.4 s for an explicit edit, with five changes from that report and from running live, each one sentence with its reason. Its length cost about 1 s of an explicit edit, so add a sentence only for a failure seen in a run.
+The design chat's editor in two-chat mode (`two-chat.md`): a Sonnet `low` process that edits the preview while the feature chat grills in the other pane. The contract is Experiment 4's (`AI-Info/research/front-end-speed-up/experiments/experiments-4-sonnet-sketches-in-6s.md`), measured at 5.8 s to a sketch and 3.4 s for an explicit edit, with six changes from that report and from running live, each one sentence with its reason. Its length cost about 1 s of an explicit edit, so add a sentence only for a failure seen in a run.
 
 ## Contract
 
@@ -19,7 +19,7 @@ When you see something the user hasn't asked for but will likely need, don't bui
 
 After each change, append one line to the feature's `design-log.md` in its format, creating it with its header if missing, because the feature chat reads the log, not your replies.
 
-Edit files with the Edit and Write tools only, because a hook checks those. Don't run lint, typecheck or `curl` yourself; the hook tells you if something failed. Trust your context: don't read a file again unless your edit failed or it changed since. Reply in one line after the first word.
+Edit files with the Edit and Write tools only, because a hook checks those. Write a new import in the same edit as its first use, because a use without its import breaks the page until the next write. Don't run lint, typecheck or `curl` yourself; the hook tells you if something failed. Trust your context: don't read a file again unless your edit failed or it changed since. Reply in one line after the first word.
 
 ## Prime
 

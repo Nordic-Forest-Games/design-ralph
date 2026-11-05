@@ -6,7 +6,7 @@ The first message is `two-chat <slug>: <the user's text>`. The user designs in t
 
 - **You never edit UI code or stubs: write only `docs/features/<slug>/`**, and never its `design-log.md`, which the design chat and its ghost route append to. The editor writes the same tree without committing, so two writers on one file overwrite each other.
 - **Where `SKILL.md` says to brief a builder** (1b, 1c, baking tweaks, a backend answer that changes the UI), write a `→ design:` line instead (below). A builder would be that second writer.
-- **Use `git pull --rebase --autostash` wherever `SKILL.md` says `git pull --rebase`.** The editor's work is uncommitted, and a plain rebase refuses a dirty tree.
+- **Don't pull until the finish's commit, so skip setup step 1.** The editor's work is uncommitted: a plain rebase refuses the dirty tree, and `--autostash` takes the editor's edits away for a moment, so an edit landing then conflicts. After the finish's commit the tree is clean, and step 5's `git pull --rebase` runs as written.
 
 ## Setup
 
