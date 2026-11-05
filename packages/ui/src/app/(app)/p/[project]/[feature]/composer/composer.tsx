@@ -53,14 +53,21 @@ export function Composer({ feature }: { feature: FeatureRef }) {
       ) {
         return
       }
-      const { src, component, add } = event.data
+      const { src, component, add, text, owner } = event.data
+      // A preview on an older kit sends no text or owner (D116).
+      const picked: PickedElement = {
+        src,
+        component,
+        ...(text ? { text } : {}),
+        ...(owner ? { owner: { src: owner.src, component: owner.component } } : {}),
+      }
       let next: PickedElement[]
       if (!add) {
-        next = [{ src, component }]
+        next = [picked]
       } else if (picks.some((pick) => pick.src === src)) {
         next = picks
       } else {
-        next = [...picks, { src, component }]
+        next = [...picks, picked]
       }
       // The 11th pick is not added (D92).
       if (next.length > MAX_PICKS) {

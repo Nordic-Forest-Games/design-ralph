@@ -112,7 +112,20 @@
       "id": "e09",
       "text": "That works. Now the form for adding a line. It should refuse a negative amount.",
       "picks": [
-        { "src": "packages/ui/src/app/invoices/[id]/invoice-lines.tsx:48", "component": "InvoiceLines" }
+        {
+          "src": "packages/ui/src/app/invoices/[id]/invoice-lines.tsx:48",
+          "component": "InvoiceLines",
+          "text": "Design work 8 h 9 600 kr Hosting, March 1 400 kr Total 11 000 kr"
+        },
+        {
+          "src": "packages/ui/src/components/ui/button.tsx:21",
+          "component": "Button",
+          "text": "Add line",
+          "owner": {
+            "src": "packages/ui/src/app/invoices/[id]/invoice-lines.tsx:63",
+            "component": "InvoiceLines"
+          }
+        }
       ],
       "status": "read"
     },

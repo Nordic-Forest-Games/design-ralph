@@ -91,6 +91,13 @@ export interface PickedElement {
   src: string
   /** The component that rendered it: "BuilderCard". */
   component: string
+  /** Its visible text, whitespace collapsed, at most 120 characters and an "…". Absent when it has none (D116). */
+  text?: string
+  /**
+   * For an element stamped in `components/ui/`: the `file:line` of the JSX outside it that used the
+   * shared component, and the component that wrote that JSX: "QuestionCard". Absent otherwise (D116).
+   */
+  owner?: { src: string; component: string }
 }
 
 /** A message the user sent. */

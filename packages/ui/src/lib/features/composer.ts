@@ -57,10 +57,14 @@ export async function reconnectChat(feature: FeatureRef): Promise<ChatConnection
 
 /**
  * STUB: Sends the user's message, with the elements they picked, to the feature's chat agent.
- * Real: writes it to the chat session's stdin as a stream-json `user` message (the picks as
- * `Picked: <component> (<file:line>)` lines after the text, one each, D104), and returns the entry
- * the transcript now holds, `queued` when a turn is running or the session isn't connected (the message is held and
- * written once the session is back) and `read` otherwise. Refuses with "Couldn't send your
+ * Real: writes it to the chat session's stdin as a stream-json `user` message, the picks as lines
+ * after the text, one each (D116): `Picked: <component> (<file:line>)`, then
+ * ` in <owner component> (<owner file:line>)` when the pick has an owner, then its text as a JSON
+ * string when it has one, as in `Picked: Badge (packages/ui/src/components/ui/badge.tsx:11) in
+ * QuestionCard (packages/ui/src/app/(app)/p/[project]/[feature]/chat/question-card.tsx:120)
+ * "Recommended"`. Returns the entry the transcript now holds, `queued` when a turn is running or
+ * the session isn't connected (the message is held and written once the session is back) and
+ * `read` otherwise. Refuses with "Couldn't send your
  * message. Try again in a moment." when the harness can't take the message (the session manager
  * can't be reached). Refuses without a session: throws "You're signed out. Sign in again to keep
  * going." Refuses with `sendMessageLimitError(input)` from `./limits` (D92) when the text is empty or

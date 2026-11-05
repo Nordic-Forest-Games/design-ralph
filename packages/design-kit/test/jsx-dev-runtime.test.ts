@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { jsxDEV, sourceAttribute } from '../src/jsx-dev-runtime'
+import { callSiteOf, jsxDEV, sourceAttribute } from '../src/jsx-dev-runtime'
 
 const Component = () => null
 
@@ -50,5 +50,29 @@ describe('jsxDEV', () => {
 
   it('stamps nothing outside design mode', () => {
     expect(props(jsxDEV('div', {}, undefined, false, source, undefined))).toEqual({})
+  })
+
+  it("records a component element's call site by the props React hands its fiber", () => {
+    process.env.DESIGN_MODE = '1'
+    const element = jsxDEV(Component, { tone: 'accent' }, undefined, false, source, undefined)
+    expect(callSiteOf(props(element))).toBe('packages/ui/src/app/page.tsx:12')
+    // A `key` in the props makes React copy them: the copy is what the fiber gets.
+    const keyed = jsxDEV(
+      Component,
+      { key: 'a', tone: 'accent' },
+      undefined,
+      false,
+      source,
+      undefined
+    )
+    expect(callSiteOf(props(keyed))).toBe('packages/ui/src/app/page.tsx:12')
+    expect(callSiteOf(props(jsxDEV('div', {}, undefined, false, source, undefined)))).toBe(
+      undefined
+    )
+  })
+
+  it('records no call site outside design mode', () => {
+    const element = jsxDEV(Component, {}, undefined, false, source, undefined)
+    expect(callSiteOf(props(element))).toBeUndefined()
   })
 })

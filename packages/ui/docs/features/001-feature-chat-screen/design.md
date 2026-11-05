@@ -14,4 +14,4 @@ As the developer, when I open a feature in one of my projects, I want a chat bes
 - `packages/skills/prd-to-slices/scripts/create-slices.py`: reads a feature inside a package and writes repo-relative paths.
 
 ## Records
-Decisions: decisions.md (D1–D115). Stubs: 13, in prd.md's stub table. Design tests: tests.md (T1–T2). Slices: #1–#10.
+Decisions: decisions.md (D1–D116). Stubs: 13, in prd.md's stub table. Design tests: tests.md (T1–T2). Slices: #1–#10.

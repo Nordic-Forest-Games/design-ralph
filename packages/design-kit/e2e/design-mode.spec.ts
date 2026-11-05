@@ -1,8 +1,29 @@
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
 
 // Runs against templates/next-mysql in design mode, using its auth stubs.
 
 const overlay = (page: Page) => page.locator('[data-design-kit]')
+
+const TEMPLATE = path.resolve(import.meta.dirname, '../../../templates/next-mysql')
+
+/** Frames `src` over the page, and collects every message the frame posts in `window.picks`. */
+async function frameCollectingPicks(page: Page, src: string) {
+  await page.evaluate((frameSrc) => {
+    const picks: unknown[] = []
+    Object.assign(window, { picks })
+    window.addEventListener('message', (event) => picks.push(event.data))
+    const frame = document.createElement('iframe')
+    frame.src = frameSrc
+    frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:2147483647'
+    document.body.append(frame)
+  }, src)
+  return page.frameLocator('iframe')
+}
+
+const postedPicks = (page: Page) =>
+  page.evaluate(() => (window as unknown as { picks: unknown[] }).picks)
 
 async function openPanel(page: Page) {
   await overlay(page)
@@ -61,30 +82,68 @@ test('alt-click in a frame posts the pick to the parent, and shift marks it as a
   page,
 }) => {
   await page.goto('/')
-  await page.evaluate(() => {
-    const picks: unknown[] = []
-    Object.assign(window, { picks })
-    window.addEventListener('message', (event) => picks.push(event.data))
-    const frame = document.createElement('iframe')
-    frame.src = '/'
-    frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:2147483647'
-    document.body.append(frame)
-  })
-  const link = page.frameLocator('iframe').getByRole('link', { name: 'App' })
+  const link = (await frameCollectingPicks(page, '/')).getByRole('link', { name: 'App' })
   await link.click({ modifiers: ['Alt'] })
   await link.click({ modifiers: ['Alt', 'Shift'] })
-  await expect
-    .poll(() => page.evaluate(() => (window as unknown as { picks: unknown[] }).picks.length))
-    .toBe(2)
-  const picks = await page.evaluate(() => (window as unknown as { picks: unknown[] }).picks)
+  await expect.poll(async () => (await postedPicks(page)).length).toBe(2)
+  const picks = await postedPicks(page)
   expect(picks).toMatchObject([
     {
       type: 'design-kit:pick',
       src: expect.stringMatching(/layout\.tsx:\d+$/),
       component: 'AppLayout',
       add: false,
+      // next/link's <a> has no stamp, so the pick is the layout's header around it.
+      text: expect.stringContaining('App'),
     },
     { type: 'design-kit:pick', add: true },
+  ])
+  // The header is stamped in the layout, not in components/ui: it has no owner.
+  expect(picks[0]).not.toHaveProperty('owner')
+})
+
+test("a pick on a shared component names the call site that used it, and the element's text", async ({
+  page,
+}) => {
+  // The gallery is a client component. The DOM above each Button is a Row from components/ui and
+  // then the gallery's Section, so only React's owner gives the line of the <Button> itself.
+  const gallery = await readFile(path.join(TEMPLATE, 'src/app/ui-gallery/gallery.tsx'), 'utf8')
+  const lineOf = (jsx: string) => gallery.split('\n').findIndex((line) => line.includes(jsx)) + 1
+  const ownerAt = (jsx: string) => ({
+    src: `templates/next-mysql/src/app/ui-gallery/gallery.tsx:${lineOf(jsx)}`,
+    component: 'Gallery',
+  })
+
+  await page.goto('/')
+  const frame = await frameCollectingPicks(page, '/ui-gallery')
+  await frame
+    .getByRole('button', { name: 'Create issue' })
+    .first()
+    .click({ modifiers: ['Alt'] })
+  // A Button inside another shared component: MenuTrigger renders it through Base UI's `render`.
+  await frame.getByRole('button', { name: 'Options' }).click({ modifiers: ['Alt', 'Shift'] })
+  await expect.poll(async () => (await postedPicks(page)).length).toBe(2)
+
+  const button = expect.stringMatching(
+    /^templates\/next-mysql\/src\/components\/ui\/button\.tsx:\d+$/
+  )
+  expect(await postedPicks(page)).toEqual([
+    {
+      type: 'design-kit:pick',
+      src: button,
+      component: 'Button',
+      add: false,
+      text: 'Create issue',
+      owner: ownerAt('<Button variant="primary">Create issue</Button>'),
+    },
+    {
+      type: 'design-kit:pick',
+      src: button,
+      component: 'Button',
+      add: true,
+      text: 'Options',
+      owner: ownerAt('<MenuTrigger>Options</MenuTrigger>'),
+    },
   ])
 })
 
@@ -96,19 +155,9 @@ test('a pick is posted only to the origin DESIGN_KIT_PARENT_ORIGIN names', async
   // page on any other origin gets nothing: the pick is not posted to every origin.
   const { port } = new URL(baseURL ?? '')
   await page.goto(`http://parent.localhost:${port}/`)
-  await page.evaluate(() => {
-    const picks: unknown[] = []
-    Object.assign(window, { picks })
-    window.addEventListener('message', (event) => picks.push(event.data))
-    const frame = document.createElement('iframe')
-    frame.src = '/'
-    frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:2147483647'
-    document.body.append(frame)
-  })
-  const frame = page.frameLocator('iframe')
+  const frame = await frameCollectingPicks(page, '/')
   await frame.getByRole('link', { name: 'App' }).click({ modifiers: ['Alt'] })
   // The pick is posted before the source is copied, so the toast says the click was handled.
   await expect(frame.locator('[data-design-kit]').getByText(/layout\.tsx:\d+$/)).toBeVisible()
-  const picks = await page.evaluate(() => (window as unknown as { picks: unknown[] }).picks)
-  expect(picks).toEqual([])
+  expect(await postedPicks(page)).toEqual([])
 })

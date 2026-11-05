@@ -71,7 +71,7 @@ A chat screen in the harness web app at `/p/[project]/[feature]`. On the left, a
 - **Features (D88, D94, D95, D107, D108).** `getFeature` and `getLatestFeature` read the tables. `harness:add-feature <project> <repo> <feature>` inserts the project once and the feature, clones the repo at main into the working tree, installs, creates `preview_<project>_<number>` and runs the app's migrate and seed steps against it.
 - **Records (D87, D112, D38).** Parsers for `decisions.md` (`**D<n>.**` entries, `_(agent)_`), `tests.md` (`## T<n>.` sections with Arrange/Act/Assert) and `prd.md` + `slices.toml` (via `smol-toml`) in the working tree. Missing file → empty; unreadable or malformed → the function throws and the tab shows its error.
 - **Preview runtime (D85, D90, D95, D100, D101, D114).** A `PreviewRuntime` interface with a local-process implementation: `next dev` in the working tree with design mode on, a port from the pool at 5100 + RALPH_LOOP_ID × 100, the preview database's URL and `DESIGN_KIT_PARENT_ORIGIN`. Status is starting until the port answers, failed if it exits or doesn't answer in 60 s (error line: last stderr line).
-- **Chat sessions (D27, D58–D60, D65, D80, D86, D92, D96, D102, D104, D114).** An engine interface (start, resume, send user message, interrupt, answer a permission request, an event stream). A session manager keeps one engine process per feature in the registry, writes the user's messages (the first with the `/feature-chat <feature>: ` prefix, picks appended as `Picked:` lines), queues them while a turn runs, sends `interrupt` on stop, and records every event in `chat_event`. The scripted engine (D102) implements the interface for tests; the seed step selects it per feature.
+- **Chat sessions (D27, D58–D60, D65, D80, D86, D92, D96, D102, D104, D114, D116).** An engine interface (start, resume, send user message, interrupt, answer a permission request, an event stream). A session manager keeps one engine process per feature in the registry, writes the user's messages (the first with the `/feature-chat <feature>: ` prefix, picks appended as `Picked:` lines), queues them while a turn runs, sends `interrupt` on stop, and records every event in `chat_event`. The scripted engine (D102) implements the interface for tests; the seed step selects it per feature.
 - **Claude engine (D85, D89, D96, D97).** `claude -p --input-format stream-json --output-format stream-json --permission-prompt-tool stdio` with partial messages, run in the working tree on the host's login, implementing the engine interface. `AskUserQuestion` arrives as a `can_use_tool` request.
 - **Transcript and live updates (D86, D89, D99).** `getTranscript` folds a feature's `chat_event` rows into `TranscriptEntry`s per D99. An SSE route under the chat's route streams text deltas, new entries, `ChatState` and preview status changes; the screen's client components subscribe and update in place.
 - **Questions (D23, D48, D52, D100).** `answerQuestion` validates the answer against the question, answers the pending `can_use_tool` request with `updatedInput.answers` keyed by question text once all questions of the request have answers, and refuses a request that is gone with D48's message.
@@ -90,7 +90,7 @@ A chat screen in the harness web app at `/p/[project]/[feature]`. On the left, a
 | `001-feature-chat-screen/get-preview` | `getPreview` (`preview.ts`) | The preview's status from the runtime, starting it if stopped (D37, D57, D90, D101) | 4 |
 | `001-feature-chat-screen/restart-preview` | `restartPreview` (`preview.ts`) | Stop and start the feature's `next dev` (D76, D100) | 4 |
 | `001-feature-chat-screen/get-chat-state` | `getChatState` (`composer.ts`) | Turn running and connection from the session manager (D58) | 5 |
-| `001-feature-chat-screen/send-message` | `sendMessage` (`composer.ts`) | Validate (D92), write to the session, record it, queue mid-turn (D59, D96, D104) | 5 |
+| `001-feature-chat-screen/send-message` | `sendMessage` (`composer.ts`) | Validate (D92), write to the session, record it, queue mid-turn (D59, D96, D104, D116) | 5 |
 | `001-feature-chat-screen/stop-turn` | `stopTurn` (`composer.ts`) | Send `interrupt`; no-op when idle (D59, D100) | 5 |
 | `001-feature-chat-screen/get-transcript` | `getTranscript` (`transcript.ts`) | Fold `chat_event` rows into entries (D86, D99) | 6 |
 | `001-feature-chat-screen/answer-question` | `answerQuestion` (`transcript.ts`) | Answer the `can_use_tool` request (D48, D100) | 9 |
@@ -102,7 +102,7 @@ A chat screen in the harness web app at `/p/[project]/[feature]`. On the left, a
 
 ## Decision Log
 
-`decisions.md`, D1–D115. Each slice copies the entries it builds on word for word.
+`decisions.md`, D1–D116. Each slice copies the entries it builds on word for word.
 
 ## Testing Decisions
 
